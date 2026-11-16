@@ -40,6 +40,9 @@ if(PHP_VERSION_ID < 50400 && function_exists('get_magic_quotes_gpc') && get_magi
 }
 
 /* PHP 8 compatibility layer (webEdition 7 PHP 8 fix) */
+if(!defined('WE_PHP8_FIX_VERSION')){
+	define('WE_PHP8_FIX_VERSION', '1.0.0'); //version of the community PHP 8 compatibility fix for webEdition 7.0.4.0
+}
 if(!function_exists('each')){
 
 	/**

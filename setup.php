@@ -853,6 +853,13 @@ function step_installation(){
 }
 
 function step_finish(){
+	//complete we_conf_global.inc.php with all default values now (normally done on the first backend login).
+	//PHP 8: frontend requests before that login would fail on undefined constants (e.g. WE_NEW_FOLDER_MOD)
+	try{
+		we_base_preferences::check_global_config(true);
+	} catch(\Throwable $e){
+		//not critical: the first backend login does the same
+	}
 	return "The webEdition installation is now finished. It is located in the subdirectory \"/webEdition/\", you can enter webEdition by <a href=\"/webEdition/\" target=\"_blank\">clicking here</a>.
 	If you want more informations about how to use webEdition, visit our website or join the webEdition community.<br /><br />
 

@@ -23,3 +23,8 @@ services:
     volumes: ["./data/www85:/var/www/html", "../..:/backup:ro"]
     ports: ["8085:80"]
     depends_on: { db: { condition: service_healthy } }
+  php74fix:   # the PHP 8 fix running on PHP 7.4 (backwards compatibility)
+    build: { context: ./docker, args: { PHP_VERSION: "7.4" } }
+    volumes: ["./data/www74fix:/var/www/html", "../..:/backup:ro"]
+    ports: ["8075:80"]
+    depends_on: { db: { condition: service_healthy } }

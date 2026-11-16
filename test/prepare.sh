@@ -6,7 +6,7 @@ set -e
 V="$1"
 BACKUP="$2"
 export MSYS_NO_PATHCONV=1
-SVC="php$V"
+SVC="php$V"; [ "$V" = 75 ] && SVC=php74fix
 URL="http://localhost:80$V"
 mkdir -p out
 
