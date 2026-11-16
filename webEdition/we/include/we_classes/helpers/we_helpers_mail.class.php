@@ -119,7 +119,7 @@ class we_helpers_mail extends Zend_Mail{
 							$smtp_config['password'] = SMTP_PASSWORD;
 						}
 					}
-					if((SMTP_ENCRYPTION != 0 ) || SMTP_ENCRYPTION != ''){
+					if(!empty(SMTP_ENCRYPTION)){ //PHP 8: '' != 0 is true now (was false in PHP 7)
 						$smtp_config['ssl'] = SMTP_ENCRYPTION;
 					}
 					$tr = new Zend_Mail_Transport_Smtp(SMTP_SERVER, $smtp_config);

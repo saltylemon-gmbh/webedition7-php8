@@ -1,6 +1,9 @@
 # Test environment: webEdition 7.0.4 original on PHP 7.4 (reference) vs. PHP 8 fix on PHP 8.5
 name: we7php8
 services:
+  mailpit:   # local SMTP sink for formmail tests - mails never leave the test environment
+    image: axllent/mailpit:v1.21
+    ports: ["8025:8025"]
   db:
     image: mariadb:10.11
     environment:

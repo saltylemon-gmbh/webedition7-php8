@@ -33,7 +33,7 @@ we_error_handler(!isset($GLOBALS['WE_TEMPLATE_INIT']));
 require_once (WE_INCLUDES_PATH . 'conf/we_conf.inc.php');
 require_once(WE_INCLUDES_PATH . 'we_classes/we_autoloader.class.php');
 
-if(ini_set('include_path', WE_LIB_PATH . '/' . WE_APPS_PATH . '/' . ini_get('include_path')) === FALSE){
+if(ini_set('include_path', WE_LIB_PATH . PATH_SEPARATOR . WE_APPS_PATH . PATH_SEPARATOR . ini_get('include_path')) === FALSE){
 	t_e('unable to add webEdition to include path! Expect Problems!');
 }
 
