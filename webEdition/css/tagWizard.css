@@ -1,0 +1,93 @@
+/**
+ * webEdition CMS
+ *
+ * $Rev: 11901 $
+ * $Author: mokraemer $
+ * $Date: 2016-04-12 22:59:36 +0200 (Tue, 12 Apr 2016) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package    webEdition_base
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+/* This is a global config file for all scss files*/
+/*main editable elements tabs - files*/
+/* Colors */
+body.tagWizzard {
+  margin: 0px;
+  padding: 0px;
+  overflow: hidden;
+  /* add some additional stuff to wetextinput */ }
+  body.tagWizzard div {
+    margin: 0px;
+    padding: 0px 10px; }
+  body.tagWizzard #divTagName {
+    height: 35px;
+    background: #325e94;
+    color: white; }
+    body.tagWizzard #divTagName h1 {
+      margin: 0px;
+      padding: 6px 0px 0px;
+      font-size: 18px;
+      font-family: liberation_sansbold, sans-serif; }
+  body.tagWizzard #divContent {
+    overflow: auto;
+    background: white;
+    border-top: 1px solid black;
+    position: absolute;
+    bottom: 40px;
+    top: 35px;
+    left: 0px;
+    right: 0px; }
+  body.tagWizzard #divButtons {
+    height: 40px;
+    background: #a5aaae;
+    bottom: 0px;
+    height: 40px;
+    left: 0px;
+    position: absolute;
+    right: 0px; }
+  body.tagWizzard fieldset {
+    margin: 10px 0 0 0;
+    padding: 0px 0 0px 0;
+    border: 0; }
+  body.tagWizzard hr {
+    height: 1px;
+    color: black;
+    background-color: black;
+    border: 0; }
+  body.tagWizzard div.legend {
+    padding: 0;
+    margin: 10px 0 10px 0;
+    font-family: liberation_sansbold, sans-serif;
+    color: black;
+    border: 0; }
+  body.tagWizzard ul {
+    list-style: none;
+    margin: 0px;
+    padding: 0px; }
+  body.tagWizzard table.attribute td {
+    padding: 0px;
+    margin: 0px; }
+  body.tagWizzard td {
+    vertical-align: top; }
+    body.tagWizzard td.attributeName {
+      width: 150px;
+      text-align: right;
+      padding-right: 10px; }
+    body.tagWizzard td.attributeField {
+      width: 160px; }
+    body.tagWizzard td.attributeButton {
+      width: 100px; }
+  body.tagWizzard .wetextinput, body.tagWizzard .selectinput {
+    width: 100%; }

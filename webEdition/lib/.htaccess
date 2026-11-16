@@ -1,0 +1,18 @@
+<FilesMatch "\.php$">
+	<ifModule mod_authz_core.c>
+		Require all denied
+	</ifModule>
+	<ifModule !mod_authz_core.c>
+		Order Allow,Deny
+		Deny from all
+	</ifModule>
+</FilesMatch>
+<Files "TreeSuggest.php">
+	<ifModule mod_authz_core.c>
+		Require all granted
+	</ifModule>
+	<ifModule !mod_authz_core.c>
+		Order Allow,Deny
+		Allow from all
+	</ifModule>
+</Files>

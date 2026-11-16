@@ -1,0 +1,68 @@
+/**
+ * webEdition CMS
+ *
+ * $Rev: 11901 $
+ * $Author: mokraemer $
+ * $Date: 2016-04-12 22:59:36 +0200 (Tue, 12 Apr 2016) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package none
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+/* This is a global config file for all scss files*/
+/*main editable elements tabs - files*/
+/* Colors */
+#weSidebarBody {
+  background-color: #bfbfbf;
+  background-repeat: repeat;
+  margin: 0px 0px 0px 0px;
+  overflow: hidden; }
+  #weSidebarBody #weSidebarHeader {
+    overflow: hidden;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    height: 30px;
+    line-height: 30px;
+    background-color: silver;
+    font-size: 11px; }
+    #weSidebarBody #weSidebarHeader #Headline {
+      padding-left: 5px;
+      line-height: 30px;
+      vertical-align: middle;
+      float: left;
+      width: 80%;
+      font-family: liberation_sansbold, sans-serif; }
+    #weSidebarBody #weSidebarHeader #CloseButton {
+      float: right; }
+      #weSidebarBody #weSidebarHeader #CloseButton span.close {
+        color: #a9a9a9;
+        margin: 0.5em;
+        cursor: pointer; }
+        #weSidebarBody #weSidebarHeader #CloseButton span.close:hover i.fa-close {
+          color: black; }
+  #weSidebarBody #weSidebarContentDiv {
+    position: absolute;
+    top: 30px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    border-top: 1px solid black; }
+    #weSidebarBody #weSidebarContentDiv #weSidebarContent {
+      border: 0px;
+      background-color: white;
+      width: 100%;
+      height: 100%;
+      overflow: auto; }

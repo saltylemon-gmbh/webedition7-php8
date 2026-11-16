@@ -1,0 +1,28 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'all_Types'=>'Kaikki kentät',
+	'application/*'=>'Binäärinen dokumentti',
+	'application/pdf'=>'PDF file',
+	'application/x-shockwave-flash'=>'Flash -tiedosto',
+	'audio/*'=>'Audio',
+	'class_folder'=>'Hakemisto',
+	'folder'=>'Hakemisto',
+	'image/*'=>'Kuva',
+	'link'=>'Link',
+	'media/*'=>'other media files',
+	'objectFile'=>'Objekti',
+	'object'=>'Luokka',
+	'text/css'=>'Tyylitiedosto',
+	'text/htaccess'=>'.htaccess file',
+	'text/html'=>'HTML -sivu',
+	'text/js'=>'Javascript -tiedosto',
+	'text/plain'=>'Tekstisivu',
+	'text/weCollection'=>'Collection',
+	'text/weTmpl'=>'webEdition -sivupohja',
+	'text/webedition'=>'webEdition -sivu',
+	'text/xml'=>'XML -tiedosto',
+	'video/*'=>'Video movie',
+	'video/quicktime'=>'Quicktime -tiedosto',
+	'weThumbnail'=>'Thumbnail',
+);

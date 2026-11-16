@@ -1,0 +1,12 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'class'=>'Luokka',
+	'classes'=>'Luokkia',
+	'object'=>'Objekti',
+	'object_directory'=>'Objektihakemisto',
+	'objects'=>'Objekteja',
+	'open_class'=>'Luokka',
+	'open_object'=>'Objekti',
+	'unpublished_objects'=>'Julkaisemattomat objektit',
+);

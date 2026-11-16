@@ -1,0 +1,34 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'editor'=>array(
+		'edit'=>'Editar',
+		'fields'=>'Campos',
+		'information'=>'Información',
+		'meta'=>'Meta-Información',
+		'preview'=>'Vista previa',
+		'properties'=>'Properties',
+		'scheduler'=>'Planificador',
+		'search'=>'Búsqueda',
+		'workspace'=>'Área de trabajo',
+	),
+	'module'=>array(
+		'ArtAttribEdit'=>'Editar artículo',
+		'PayMethodEdit'=>'Editar tipos de pago',
+		'admin_1'=>'Documentos de artículos',
+		'admin_2'=>'Objetos de artículos',
+		'admin_3'=>'Vista general de los ingresos',
+		'admin_6'=>'Tipos de pago',
+		'artList'=>'Lista de todos los artículos: %s',
+		'data'=>'Data',
+		'orderdata'=>'Orden y data de usuario',
+		'orderlist'=>'Todas las ordenes del cliente',
+		'overview'=>'Vista general',
+		'permissions'=>'Permisos',
+		'placement'=>'Ubicación',
+		'preferences'=>'Preferences',
+		'properties'=>'Propiedades',
+		'revenueTotal'=>'Ingresos en el año %s',
+		'statistics'=>'Estadísticas',
+		'workspace'=>'Área de Trabajo',
+));

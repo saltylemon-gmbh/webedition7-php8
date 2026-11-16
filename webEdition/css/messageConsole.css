@@ -1,0 +1,68 @@
+/**
+ * webEdition CMS
+ *
+ * webEdition CMS
+ * $Rev: 12111 $
+ * $Author: mokraemer $
+ * $Date: 2016-05-19 00:23:34 +0200 (Thu, 19 May 2016) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package    webEdition_base
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+/* This is a global config file for all scss files*/
+/*main editable elements tabs - files*/
+/* Colors */
+body.messageConsoleWindow #jsMessageUl {
+  border-top: 1px solid black;
+  background: #fff;
+  margin: 0px;
+  padding: 0px; }
+  body.messageConsoleWindow #jsMessageUl li {
+    border-bottom: 1px solid black;
+    margin: 0px 0px 0px 0px;
+    padding: 1ex 0px 1ex 3em; }
+    body.messageConsoleWindow #jsMessageUl li .fa-li.fa-lg {
+      left: 0px;
+      top: auto; }
+  body.messageConsoleWindow #headlineDiv {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    height: 40px; }
+  body.messageConsoleWindow #headlineDiv div {
+    padding: 10px 0px 0px 10px; }
+  body.messageConsoleWindow #messageDiv, body.messageConsoleWindow #versionsDiv {
+    background: #fff;
+    overflow: auto;
+    position: absolute;
+    top: 40px;
+    bottom: 40px;
+    left: 0px;
+    right: 0px; }
+  body.messageConsoleWindow .dialogButtonDiv {
+    left: 0px;
+    height: 30px;
+    background: #a5aaae;
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    padding: 10px 10px 0px 0px; }
+  body.messageConsoleWindow li.imgNoticeActive {
+    color: darkgray; }
+  body.messageConsoleWindow li.imgWarningActive {
+    color: blue; }
+  body.messageConsoleWindow li.imgErrorActive {
+    color: red; }

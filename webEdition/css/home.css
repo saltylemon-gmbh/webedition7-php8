@@ -1,0 +1,211 @@
+/**
+ * webEdition CMS
+ *
+ * webEdition CMS
+ * $Rev: 12152 $
+ * $Author: mokraemer $
+ * $Date: 2016-05-24 00:28:10 +0200 (Tue, 24 May 2016) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package    webEdition_base
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+/* CSS for home screen*/
+/* This is a global config file for all scss files*/
+/*main editable elements tabs - files*/
+/* Colors */
+body {
+  background-color: #f5f5f5;
+  margin: 10px; }
+  body.noHome {
+    background: #dde7f1 url("/webEdition/images/backgrounds/blank_editor.gif") no-repeat fixed bottom right;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    text-align: center; }
+
+.errorMessage {
+  position: relative;
+  top: 250px;
+  display: block;
+  border: 1px solid #999;
+  margin: auto;
+  padding: 1px; }
+
+.rssDiv, .rssDiv * {
+  background-color: transparent; }
+
+.rssDiv a {
+  color: black;
+  text-decoration: none; }
+
+div.le_widget {
+  margin-top: 1ex;
+  margin-right: 1em;
+  position: relative;
+  top: 0px;
+  left: 0px;
+  margin-bottom: 15px;
+  line-height: 120%; }
+
+#divClone {
+  position: relative;
+  display: none; }
+
+.wildcard {
+  position: relative;
+  width: 1px;
+  height: 1px; }
+
+#widgets {
+  position: absolute;
+  top: 27px;
+  left: 45px;
+  z-index: 3; }
+  #widgets > table {
+    height: 98%; }
+    #widgets > table > tr > td {
+      vertical-align: top;
+      width: 100%;
+      text-align: left; }
+
+#le_tblWidgets {
+  table-layout: fixed; }
+  #le_tblWidgets .widgetTitle {
+    border-bottom: none;
+    min-height: 22px;
+    line-height: 20px;
+    padding: 5px 11px;
+    background: #192c3a; }
+  #le_tblWidgets .label {
+    font-size: 15px;
+    color: white;
+    font-family: liberation_sansbold, sans-serif; }
+  #le_tblWidgets div.widget {
+    border: none;
+    background: #d7dce0; }
+    #le_tblWidgets div.widget.bgc_white {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_white .widgetTitle {
+        background-color: #fff;
+        border: 1px solid #d7dce0;
+        color: #4d565d; }
+      #le_tblWidgets div.widget.bgc_white .widget_controls {
+        background: #a5aaae; }
+    #le_tblWidgets div.widget.bgc_lightCyan {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_lightCyan .widgetTitle {
+        background-color: #abc6e9; }
+      #le_tblWidgets div.widget.bgc_lightCyan .widget_controls {
+        background: #395e8d; }
+    #le_tblWidgets div.widget.bgc_blue {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_blue .widgetTitle {
+        background-color: #4675b1; }
+      #le_tblWidgets div.widget.bgc_blue .widget_controls {
+        background: #284a70; }
+    #le_tblWidgets div.widget.bgc_green {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_green .widgetTitle {
+        background-color: #82af38; }
+      #le_tblWidgets div.widget.bgc_green .widget_controls {
+        background: #2b4304; }
+    #le_tblWidgets div.widget.bgc_orange {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_orange .widgetTitle {
+        background-color: #f29638; }
+      #le_tblWidgets div.widget.bgc_orange .widget_controls {
+        background: #562e05; }
+    #le_tblWidgets div.widget.bgc_red {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_red .widgetTitle {
+        background-color: #c03a2f; }
+      #le_tblWidgets div.widget.bgc_red .widget_controls {
+        background: #410905; }
+    #le_tblWidgets div.widget.bgc_yellow {
+      background-color: #d7dce0; }
+      #le_tblWidgets div.widget.bgc_yellow .widgetTitle {
+        background-color: #ffbc00; }
+      #le_tblWidgets div.widget.bgc_yellow .widget_controls {
+        background: #705302; }
+    #le_tblWidgets div.widget td {
+      padding: 0px;
+      vertical-align: top;
+      text-align: left;
+      height: 22px; }
+      #le_tblWidgets div.widget td span {
+        cursor: pointer; }
+  #le_tblWidgets .widget_controls {
+    border-spacing: 0px;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    width: 100%;
+    height: 16px;
+    border-bottom: none;
+    font-size: 10px;
+    color: #fff;
+    padding: 3px; }
+    #le_tblWidgets .widget_controls table {
+      border-spacing: 0px; }
+    #le_tblWidgets .widget_controls span {
+      padding-left: 5px;
+      width: 2em;
+      display: inline-block; }
+    #le_tblWidgets .widget_controls .fa {
+      line-height: 23px;
+      font-size: 14px; }
+      #le_tblWidgets .widget_controls .fa:hover {
+        color: #abc6e9; }
+
+div.content {
+  text-align: left;
+  vertical-align: top;
+  padding-top: 10px;
+  padding-bottom: 11px;
+  padding-left: 11px;
+  padding-right: 11px; }
+
+td.mfdIcon, td.upbIcon, td.mdcIcon {
+  width: 20px;
+  height: 20px;
+  padding-right: 4px; }
+
+td.upbEntry {
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: pointer; }
+
+#users_online td {
+  vertical-align: middle; }
+  #users_online td.we-user {
+    font-family: liberation_sansbold, sans-serif; }
+
+td.sctFileIcon {
+  width: 34px;
+  height: 34px;
+  padding-right: 5px;
+  padding-bottom: 3px;
+  cursor: pointer; }
+  td.sctText {
+    vertical-align: middle;
+    font-family: liberation_sansbold, sans-serif;
+    cursor: pointer; }
+
+.cls_expand {
+  vertical-align: top;
+  width: 454px; }
+
+.cls_collapse {
+  vertical-align: top;
+  width: 225px; }

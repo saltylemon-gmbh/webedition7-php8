@@ -1,0 +1,25 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'accesskey'=>'Valintanäppäin',
+	'alt_text'=>'Vaihtoehtoinen teksti',
+	'anchor_invalid'=>'The given anchor is not valid. First element has to be a character. Valid characters are a-z,0-9,.,:,_,-',
+	'edit_link'=>'Muokkaa linkkiä',
+	'external_image'=>'Ulkoinen kuva',
+	'external_link'=>'Ulkoinen linkki',
+	'href_language'=>'Linkitetty dokumentti',
+	'internal_image'=>'Sisäinen kuva',
+	'internal_link'=>'Sisäinen linkki',
+	'keyboard'=>'Näppäimistö',
+	'language'=>'Kieli',
+	'link_anchor'=>'Ankkuri',
+	'link_attr'=>'Linkin määreet',
+	'link_language'=>'Linkki',
+	'link_params'=>'Parametrit',
+	'link_target'=>'Linkin kohde',
+	'new_link'=>'Uusi linkki',
+	'objectFile'=>'Objekti',
+	'tabindex'=>'Sarkainindeksi',
+	'text'=>'Teksti',
+	'title'=>'Otsikko',
+);

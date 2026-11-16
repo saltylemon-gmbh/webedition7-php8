@@ -1,0 +1,7 @@
+/webEdition/we/include/conf/*.inc.php
+/webEdition/we/include/conf/*.php
+!/webEdition/we/include/conf/*.default
+/dist/
+/test/data/
+/test/out/
+*.xml.gz

@@ -1,0 +1,67 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'banner'=>array(
+		'text'=>'Bannerverwaltung',
+		'text_short'=>'Banner',
+	),
+	'collection'=>array(
+		'text'=>'Sammlungen',
+		'text_short'=>'Sammlungen',
+	),
+	'customer'=>array(
+		'text'=>'Kundenverwaltung',
+		'text_short'=>'Kunden',
+	),
+	'editor'=>array(
+		'text'=>'Editor Plugin',
+		'text_short'=>'Editor Plugin',
+	),
+	'export'=>array(
+		'text'=>'Export',
+		'text_short'=>'Export',
+	),
+	'glossary'=>array(
+		'text'=>'Glossar',
+		'text_short'=>'Glossar',
+	),
+	'messaging'=>array(
+		'text'=>'ToDo/Messaging',
+		'text_short'=>'Mitteilungen',
+	),
+	'navigation'=>array(
+		'text'=>'Navigation',
+		'text_short'=>'Navigation',
+	),
+	'newsletter'=>array(
+		'text'=>'Newsletter',
+		'text_short'=>'Newsletter',
+	),
+	'object'=>array(
+		'text'=>'DB/Objekt Modul',
+		'text_short'=>'Objekte',
+	),
+	'schedule'=>array(
+		'text'=>'Zeitplaner',
+		'text_short'=>'Zeitplaner',
+	),
+	'shop'=>array(
+		'text'=>'Shop',
+		'text_short'=>'Shop',
+	),
+	'spellchecker'=>array(
+		'text'=>'Rechtschreibprüfung',
+		'text_short'=>'Rechtschreibprüfung',
+	),
+	'users'=>array(
+		'text'=>'Benutzerverwaltung',
+		'text_short'=>'Benutzer',
+	),
+	'voting'=>array(
+		'text'=>'Voting',
+		'text_short'=>'Voting',
+	),
+	'workflow'=>array(
+		'text'=>'Workflow',
+		'text_short'=>'Workflow',
+));

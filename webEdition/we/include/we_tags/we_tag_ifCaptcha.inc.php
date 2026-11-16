@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * webEdition CMS
+ *
+ * $Rev: 13669 $
+ * $Author: andreaswitt $
+ * $Date: 2017-03-30 10:21:43 +0200 (Thu, 30 Mar 2017) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package none
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+function we_tag_ifCaptcha(array $attribs){
+	$name = weTag_getAttribute('_name_orig', $attribs, '', we_base_request::STRING);
+	$formname = weTag_getAttribute('formname', $attribs, '', we_base_request::STRING);
+
+	if(($checkM = we_base_request::_(we_base_request::HTML, $name))){
+		if($formname && ($check = we_base_request::_(we_base_request::HTML, 'we_ui_' . $formname, '', $name))){
+			return we_captcha_captcha::check($check);
+		}
+		if(($check = we_base_request::_(we_base_request::HTML, 'we_ui_we_global_form', '', $name))){
+			return we_captcha_captcha::check($check);
+		}
+		return we_captcha_captcha::check($checkM);
+	}
+
+	return false;
+}

@@ -1,0 +1,28 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'all_Types'=>'Alle Dateien',
+	'application/*'=>'Sonstige Datei',
+	'application/pdf'=>'PDF-Datei',
+	'application/x-shockwave-flash'=>'Flash-Datei',
+	'audio/*'=>'Audio-Datei',
+	'class_folder'=>'Verzeichnis',
+	'folder'=>'Verzeichnis',
+	'image/*'=>'Bild',
+	'link'=>'Link',
+	'media/*'=>'Sonstige Medien-Dateien',
+	'objectFile'=>'Objekt',
+	'object'=>'Klasse',
+	'text/css'=>'CSS-Datei',
+	'text/htaccess'=>'.htaccess-Datei',
+	'text/html'=>'HTML-Datei',
+	'text/js'=>'Javascript-Datei',
+	'text/plain'=>'Text-Datei',
+	'text/weCollection'=>'Sammlung',
+	'text/weTmpl'=>'webEdition-Vorlage',
+	'text/webedition'=>'webEdition-Seite',
+	'text/xml'=>'XML-Datei',
+	'video/*'=>'Video-Datei',
+	'video/quicktime'=>'Quicktime-Datei',
+	'weThumbnail'=>'Miniaturansicht',
+);

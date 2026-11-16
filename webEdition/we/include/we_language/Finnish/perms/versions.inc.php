@@ -1,0 +1,7 @@
+<?php
+/** Generated language file of webEdition CMS */
+return array(
+	'RESET_VERSIONS'=>'Käyttäjä voi poistaa versioita.',
+	'SEE_VERSIONS'=>'Käyttäjä voi nähdä versioita.',
+	'perm_group_title'=>'Versiointi',
+);

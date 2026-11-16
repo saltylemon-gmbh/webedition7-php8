@@ -1,0 +1,109 @@
+/**
+ * webEdition CMS
+ *
+ * webEdition CMS
+ * $Rev: 11901 $
+ * $Author: mokraemer $
+ * $Date: 2016-04-12 22:59:36 +0200 (Tue, 12 Apr 2016) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package    webEdition_base
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+/* This is a global config file for all scss files*/
+/*main editable elements tabs - files*/
+/* Colors */
+body {
+  margin: 0px;
+  padding: 0px; }
+
+#tabContainer {
+  font-size: 11px;
+  color: #000;
+  width: 100%;
+  margin: 0px;
+  padding: 0px;
+  border: 0px;
+  overflow: hidden;
+  line-height: 30px; }
+  #tabContainer div {
+    margin: 0px;
+    padding: 0px;
+    display: inline-block;
+    cursor: pointer;
+    white-space: nowrap;
+    border-right: 1px solid #192c3a;
+    border-bottom: none;
+    padding: 0px 5px;
+    background: #4d565d;
+    color: #cacdd0; }
+    #tabContainer div.tab:hover {
+      /*			background: lighten($DarkGrey,20%);
+       color: lighten($LightGrey,20%);*/ }
+    #tabContainer div.tabActive {
+      background-color: #a5aaae;
+      color: #000; }
+  #tabContainer span.text {
+    margin: 0px;
+    padding: 0px;
+    font-size: 11px;
+    vertical-align: middle; }
+    #tabContainer span.text.notpublished, #tabContainer span.text.changed {
+      color: inherit; }
+    #tabContainer span.spacer {
+      font-size: 14px;
+      vertical-align: middle; }
+    #tabContainer span.close {
+      color: #767b81;
+      padding: 0px 0.5ex;
+      color: #cacdd0; }
+    #tabContainer span.close:hover i.fa-close {
+      color: black; }
+    #tabContainer span.status {
+      padding: 0px 0.5ex;
+      display: inline-block;
+      color: #cacdd0; }
+    #tabContainer span.status span.fileicon {
+      height: 20px;
+      color: #cacdd0; }
+      #tabContainer span.status span.fileicon .fa-th-large, #tabContainer span.status span.fileicon .fa-archive {
+        color: white; }
+    #tabContainer span.trailing {
+      font-size: 9px; }
+  #tabContainer i.modified {
+    vertical-align: super;
+    font-size: xx-small;
+    visibility: hidden;
+    color: red; }
+
+.hidden {
+  display: none; }
+
+.visible {
+  display: inline; }
+
+#multiEditorEditorFramesetsDiv {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  overflow: hidden;
+  background-color: white; }
+  #multiEditorEditorFramesetsDiv iframe {
+    margin: 0px;
+    border: 0px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0px; }

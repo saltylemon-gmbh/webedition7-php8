@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * webEdition CMS
+ *
+ * $Rev: 8103 $
+ * $Author: mokraemer $
+ * $Date: 2014-08-21 20:20:09 +0200 (Thu, 21 Aug 2014) $
+ *
+ * This source is part of webEdition CMS. webEdition CMS is
+ * free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * any later version.
+ *
+ * The GNU General Public License can be found at
+ * http://www.gnu.org/copyleft/gpl.html.
+ * A copy is found in the textfile
+ * webEdition/licenses/webEditionCMS/License.txt
+ *
+ * @category   webEdition
+ * @package none
+ * @license    http://www.gnu.org/copyleft/gpl.html  GPL
+ */
+/*
+ * @see we_app_controller_CmdAction
+ */
+
+/**
+ * Base Action Controller
+ *
+ * @category   webEdition
+ * @package none
+ * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
+ */
+class CmdController extends we_app_controller_CmdAction{
+
+}
