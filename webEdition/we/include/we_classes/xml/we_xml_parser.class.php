@@ -29,6 +29,7 @@
  * This class offers methods to read and parse a XML document and to access the
  * XML data by the XPath language.
  */
+#[\AllowDynamicProperties]
 class we_xml_parser{
 
 	/**
@@ -229,7 +230,7 @@ class we_xml_parser{
 		}
 
 		// All done, clean up.
-		xml_parser_free($parser);
+		if(PHP_VERSION_ID < 80000){ xml_parser_free($parser); }
 		return true;
 	}
 

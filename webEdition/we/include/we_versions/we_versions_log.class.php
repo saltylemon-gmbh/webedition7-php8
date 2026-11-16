@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_versions_log{
 	const VERSIONS_DELETE = 'delete';
 	const VERSIONS_RESET = 'reset';

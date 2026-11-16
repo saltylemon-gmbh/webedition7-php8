@@ -29,6 +29,7 @@
 //define('DEBUG_MEM', 1);
 //ini_set('memory_limit', '21M');
 
+#[\AllowDynamicProperties]
 class we_helpers_pdf2text{
 	const READPORTION = 512000;
 	const NL = "\n";

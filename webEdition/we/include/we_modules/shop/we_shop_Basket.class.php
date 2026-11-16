@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_shop_Basket{
 	//FIXME: this is set back to public due to some shop restrictions, see #6530, #6954
 	/**

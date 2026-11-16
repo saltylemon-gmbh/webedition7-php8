@@ -27,6 +27,7 @@
  * @package none
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 class we_core_ModelException extends Exception{
 
 }

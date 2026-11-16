@@ -34,6 +34,7 @@ if(!isset($GLOBALS['WE_BACKENDCHARSET'])){
 	$GLOBALS['WE_BACKENDCHARSET'] = 'UTF-8';
 }
 
+#[\AllowDynamicProperties]
 class we_core_Local{
 	/**
 	 * lang attribute

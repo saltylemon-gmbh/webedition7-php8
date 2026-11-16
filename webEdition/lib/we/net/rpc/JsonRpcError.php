@@ -27,6 +27,7 @@
  * return via JSON-RPC.
  */
 
+#[\AllowDynamicProperties]
 class we_net_rpc_JsonRpcError{
 	private $json;
 	private $data;

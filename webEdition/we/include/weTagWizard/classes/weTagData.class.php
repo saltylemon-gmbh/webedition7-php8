@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class weTagData{
 
 	private $Exists = false;

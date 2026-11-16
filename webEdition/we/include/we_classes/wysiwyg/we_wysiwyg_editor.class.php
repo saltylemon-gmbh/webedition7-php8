@@ -24,6 +24,7 @@
  */
 //make sure we know which browser is used
 
+#[\AllowDynamicProperties]
 class we_wysiwyg_editor{
 
 	var $name = '';

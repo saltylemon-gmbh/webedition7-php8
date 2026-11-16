@@ -15,6 +15,7 @@
  *
  */
 
+#[\AllowDynamicProperties]
 class Archive_Tar {
   /**
    * @var string Name of the Tar

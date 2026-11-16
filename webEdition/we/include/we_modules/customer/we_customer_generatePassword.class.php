@@ -23,6 +23,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
 // Class Declaration Starts:
+#[\AllowDynamicProperties]
 class we_customer_generatePassword{
 
 	var $PasswordLength; // Variable To Assign Password Length

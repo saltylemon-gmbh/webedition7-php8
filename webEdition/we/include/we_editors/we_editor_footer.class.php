@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_editor_footer{
 
 	static function fileLocked(we_root $we_doc){

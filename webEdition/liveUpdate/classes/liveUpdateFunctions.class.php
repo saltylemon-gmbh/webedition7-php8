@@ -26,6 +26,7 @@
  * This class contains all functions needed for the update process
  * TBD if we divide this class in several classes
  */
+#[\AllowDynamicProperties]
 class liveUpdateFunctions{
 	var $QueryLog = array(
 		'success' => array(),

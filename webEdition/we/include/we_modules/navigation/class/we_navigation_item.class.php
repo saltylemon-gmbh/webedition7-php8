@@ -25,6 +25,7 @@
 /**
  * simplified representation of the navigation item
  */
+#[\AllowDynamicProperties]
 class we_navigation_item{
 	var $id;
 	var $icon;

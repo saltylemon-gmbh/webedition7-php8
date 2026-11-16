@@ -12,6 +12,7 @@
  * @package none
  * @author  Geoffrey T. Dairiki <dairiki@dairiki.org>
  */
+#[\AllowDynamicProperties]
 abstract class Horde_Text_Diff_Op_Base
 {
     public $orig;

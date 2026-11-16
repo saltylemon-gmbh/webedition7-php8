@@ -31,6 +31,7 @@
   b - checks, if the user has the right to perform the requested action.
  *
  */
+#[\AllowDynamicProperties]
 abstract class permissionhandler{
 
 	public static function hasPerm($perm){

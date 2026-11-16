@@ -29,6 +29,7 @@
  * Src: https://github.com/F21/jwt/blob/master/JWT/JWT.php
  * @author Francis Chuang <francis.chuang@gmail.com>
  */
+#[\AllowDynamicProperties]
 abstract class we_helpers_jwt{
 
 	public static function encode($payload, $key, $algo = 'HS256'){

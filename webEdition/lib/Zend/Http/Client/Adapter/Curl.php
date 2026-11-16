@@ -45,6 +45,7 @@ require_once 'Zend/Http/Client/Adapter/Stream.php';
  * @copyright  Copyright (c) 2005-2015 Zend Technologies USA Inc. (http://www.zend.com)
  * @license    http://framework.zend.com/license/new-bsd     New BSD License
  */
+#[\AllowDynamicProperties]
 class Zend_Http_Client_Adapter_Curl implements Zend_Http_Client_Adapter_Interface, Zend_Http_Client_Adapter_Stream
 {
     /**
@@ -496,7 +497,7 @@ class Zend_Http_Client_Adapter_Curl implements Zend_Http_Client_Adapter_Interfac
     public function close()
     {
         if(is_resource($this->_curl)) {
-            curl_close($this->_curl);
+            if(PHP_VERSION_ID < 80000){ curl_close($this->_curl); }
         }
         $this->_curl         = null;
         $this->_connected_to = array(null, null);

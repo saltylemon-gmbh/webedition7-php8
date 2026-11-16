@@ -28,6 +28,7 @@
  *
  * Provides functions for exporting and importing backups.
  */
+#[\AllowDynamicProperties]
 class we_backup_version{
 
 	var $db;

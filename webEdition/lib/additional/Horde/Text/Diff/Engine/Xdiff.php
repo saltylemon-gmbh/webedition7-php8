@@ -13,6 +13,7 @@
  * @author  Jon Parise <jon@horde.org>
  * @package none
  */
+#[\AllowDynamicProperties]
 class Horde_Text_Diff_Engine_Xdiff
 {
     /**

@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage version
  */
+#[\AllowDynamicProperties]
 class Less_Version{
 
 	const version = '1.7.0.2';			// The current build number of less.php

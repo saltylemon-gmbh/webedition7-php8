@@ -23,6 +23,7 @@
 /**
  * Abstract XML generator adapter
  */
+#[\AllowDynamicProperties]
 abstract class Zend_XmlRpc_Generator_GeneratorAbstract
 {
     /**

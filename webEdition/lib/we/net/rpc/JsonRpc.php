@@ -20,6 +20,7 @@
  * @subpackage we_net_rpc
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 class we_net_rpc_JsonRpc{
 	const kAccessibilityPublic = "public";
 	const kAccessibilityDomain = "domain";

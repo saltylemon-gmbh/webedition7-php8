@@ -26,6 +26,7 @@
  * Baseclass for all UI relevant functions
  * all functions not found in extended classes will be redirected to their corresponding document which holds the data
  */
+#[\AllowDynamicProperties]
 abstract class we_view_base{
 	protected $doc;
 

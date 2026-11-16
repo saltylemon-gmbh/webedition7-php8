@@ -20,6 +20,7 @@
  * @subpackage we_net_LiveUpdate
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 class we_net_LiveUpdate_Session{
 
 	/**

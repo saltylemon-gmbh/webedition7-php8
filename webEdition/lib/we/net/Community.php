@@ -43,6 +43,7 @@ include_once ('Zend/Config/Xml.php');
  * @package none
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 class we_net_Community{
 
 	/**

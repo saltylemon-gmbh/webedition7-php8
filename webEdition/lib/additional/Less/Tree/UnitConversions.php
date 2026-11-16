@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage tree
  */
+#[\AllowDynamicProperties]
 class Less_Tree_UnitConversions{
 
 	public static $groups = array('length','duration','angle');

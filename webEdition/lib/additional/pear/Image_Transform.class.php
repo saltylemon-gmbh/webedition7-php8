@@ -79,6 +79,7 @@ define('IMAGE_TRANSFORM_DRIVER_FILE_MISSING', 6);
  * @link      http://pear.php.net/package/Image_Transform
  * @since     PHP 4.0
  */
+#[\AllowDynamicProperties]
 class Image_Transform
 {
     /**

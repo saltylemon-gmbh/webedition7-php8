@@ -27,6 +27,7 @@
  *
  * Provides image cropping functions.
  */
+#[\AllowDynamicProperties]
 abstract class we_base_imageCrop{
 
 	static function getJS(){

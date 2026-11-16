@@ -28,6 +28,7 @@
  * rebuild dialog and the rebuild function
  * @static
  */
+#[\AllowDynamicProperties]
 abstract class we_versions_wizard{
 
 	const DELETE_VERSIONS = 'delete_versions';

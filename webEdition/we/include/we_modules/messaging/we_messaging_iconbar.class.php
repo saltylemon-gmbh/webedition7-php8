@@ -24,6 +24,7 @@
  */
 //TODO: make weModuleIconbar.class for all Iconbars and let weMessagingIconbar inherit from it
 
+#[\AllowDynamicProperties]
 class we_messaging_iconbar{
 	private $parentFrameset;
 	private $weTransaction;

@@ -27,6 +27,7 @@
  *
  * Provides functions for exporting and importing backups.
  */
+#[\AllowDynamicProperties]
 class we_backup_binary{
 	var $db;
 	var $ClassName = __CLASS__;

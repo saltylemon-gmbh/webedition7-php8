@@ -29,6 +29,7 @@
  *
  * Description: Provides functions for creating html tags
  */
+#[\AllowDynamicProperties]
 class we_html_baseElement{
 	var $uid;
 	var $tag_name = '';

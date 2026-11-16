@@ -31,6 +31,7 @@ require_once 'Zend/Log/Filter/Priority.php';
  * @license    http://framework.zend.com/license/new-bsd     New BSD License
  * @version    $Id$
  */
+#[\AllowDynamicProperties]
 abstract class Zend_Log_Writer_Abstract implements Zend_Log_FactoryInterface
 {
     /**

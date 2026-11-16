@@ -13,6 +13,7 @@
  * @author  Milian Wolff <mail@milianw.de>
  * @package none
  */
+#[\AllowDynamicProperties]
 class Horde_Text_Diff_Engine_Shell
 {
     /**

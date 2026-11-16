@@ -26,6 +26,7 @@
 /**
  * Document Definition base class
  */
+#[\AllowDynamicProperties]
 abstract class we_banner_base{ // FIXME: base on we_ModelBase to us registerFileLink()
 
 	protected $db;

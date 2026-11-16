@@ -34,6 +34,7 @@ require_once 'Zend/Log/FactoryInterface.php';
  * @license    http://framework.zend.com/license/new-bsd     New BSD License
  * @version    $Id$
  */
+#[\AllowDynamicProperties]
 abstract class Zend_Log_Formatter_Abstract
     implements Zend_Log_Formatter_Interface, Zend_Log_FactoryInterface
 {

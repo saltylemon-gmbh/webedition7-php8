@@ -115,6 +115,7 @@ define('SERVICES_JSON_USE_TO_JSON', 64);
  * $value = $json->decode($input);
  * </code>
  */
+#[\AllowDynamicProperties]
 class Services_JSON{
 	/** WE-change!
 	 * Behavior switch for Services_JSON::encode()
@@ -881,6 +882,7 @@ if(class_exists('PEAR_Error')){
 	/**
 	 * @todo Ultimately, this class shall be descended from PEAR_Error
 	 */
+	#[\AllowDynamicProperties]
 	class Services_JSON_Error{
 
 		function __construct($message = 'unknown error', $code = null, $mode = null, $options = null, $userinfo = null){

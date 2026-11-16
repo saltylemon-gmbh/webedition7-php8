@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_captcha_captcha{
 
 	/**
@@ -51,18 +52,18 @@ abstract class we_captcha_captcha{
 			case 'jpg':
 				$type = 'image/jpeg';
 				imagejpeg($im);
-				imagedestroy($im);
+				if(PHP_VERSION_ID < 80000){ imagedestroy($im); }
 				break;
 			case 'png':
 				$type = 'image/png';
 				imagepng($im);
-				imagedestroy($im);
+				if(PHP_VERSION_ID < 80000){ imagedestroy($im); }
 				break;
 			case 'gif':
 			default:
 				$type = 'image/gif';
 				imagegif($im);
-				imagedestroy($im);
+				if(PHP_VERSION_ID < 80000){ imagedestroy($im); }
 				break;
 		}
 		return array($type, ob_get_clean());

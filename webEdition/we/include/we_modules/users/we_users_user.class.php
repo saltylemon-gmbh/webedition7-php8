@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_users_user{
 	//FIXME: make these constants (db) to enum fields
 	const TYPE_USER = 0;

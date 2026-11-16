@@ -107,6 +107,7 @@ define('XML_PARSER2_ERROR_REMOTE', 205);
  *            - a test using all expat handlers
  *            - options (folding, output charset)
  */
+#[\AllowDynamicProperties]
 class XML_Parser2
 {
     // {{{ properties
@@ -550,7 +551,7 @@ class XML_Parser2
     function free()
     {
 		if(isset($this->parser) && is_resource($this->parser)){
-			xml_parser_free($this->parser);
+			if(PHP_VERSION_ID < 80000){ xml_parser_free($this->parser); }
 			unset($this->parser);
 		}
 		if(isset($this->fp) && is_resource($this->fp)){
@@ -644,6 +645,7 @@ class XML_Parser2
 	// }}}me
 }
 
+#[\AllowDynamicProperties]
 class XML_Parser2_Exception extends Exception {
 	/**
 	 * construct a new error instance

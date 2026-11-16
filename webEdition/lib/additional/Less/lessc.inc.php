@@ -13,6 +13,7 @@
 require_once dirname(__FILE__) . '/Autoloader.php';
 Less_Autoloader::register();
 
+#[\AllowDynamicProperties]
 class lessc{
 
 	static public $VERSION = Less_Version::less_version;

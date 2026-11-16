@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class liveUpdateHttp{
 
 	static function getServerProtocol($addslashes = true){
@@ -104,7 +105,7 @@ class liveUpdateHttp{
 
 		$data = curl_exec($session);
 
-		curl_close($session);
+		if(PHP_VERSION_ID < 80000){ curl_close($session); }
 
 		return $data;
 	}

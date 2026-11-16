@@ -28,6 +28,7 @@
  * Provides functions determined to handle a list of last modified files required by
  * the 'personalized desktop'.
  */
+#[\AllowDynamicProperties]
 abstract class we_history{
 	const MAX = 50;
 

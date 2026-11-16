@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_newsletter_util{
 
 	static function unsubscribeNewsletter(we_database_base $db, $customer, $emailField, $abos, $paths, $unsubscribe_mail){

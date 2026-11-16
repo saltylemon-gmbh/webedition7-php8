@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage color
  */
+#[\AllowDynamicProperties]
 class Less_Colors {
 
 	public static $colors = array(

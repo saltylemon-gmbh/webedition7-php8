@@ -28,6 +28,7 @@
  *
  * Provides functions for creating layers that can hide and unhide.
  */
+#[\AllowDynamicProperties]
 class we_html_dynamicControls{
 	/*	 * ***********************************************************************
 	 * VARIABLES

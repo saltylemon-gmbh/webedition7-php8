@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage node
  */
+#[\AllowDynamicProperties]
 class Less_Mime{
 
 	// this map is intentionally incomplete

@@ -23,6 +23,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
 /* message protocol root class */
+#[\AllowDynamicProperties]
 abstract class we_messaging_proto /* extends we_class */{
 	const FOLDER_DONE = 13;
 	const FOLDER_REJECT = 11;

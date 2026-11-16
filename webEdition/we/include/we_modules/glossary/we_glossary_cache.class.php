@@ -26,6 +26,7 @@
  * this class implements the cache functionality for the glossary
  *
  */
+#[\AllowDynamicProperties]
 class we_glossary_cache{
 	/**
 	 * language of the cache

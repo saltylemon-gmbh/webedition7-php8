@@ -23,6 +23,7 @@
  */
 we_base_moduleInfo::isActive(we_base_moduleInfo::WORKFLOW);
 
+#[\AllowDynamicProperties]
 abstract class we_workflow_utility{
 
 	private static function getTypeForTable($table){

@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_base_file{
 	const SZ_HUMAN = 0;
 	const SZ_BYTE = 1;

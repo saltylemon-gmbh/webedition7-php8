@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage exception
  */
+#[\AllowDynamicProperties]
 class Less_Exception_Parser extends Exception{
 
 	/**

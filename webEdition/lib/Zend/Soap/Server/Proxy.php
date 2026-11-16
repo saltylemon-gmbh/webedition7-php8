@@ -20,6 +20,7 @@
  * @version    $Id:$
  */
 
+#[\AllowDynamicProperties]
 class Zend_Soap_Server_Proxy
 {
     /**

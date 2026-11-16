@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage Core
  */
+#[\AllowDynamicProperties]
 abstract class Less_Configurable {
 
 	/**

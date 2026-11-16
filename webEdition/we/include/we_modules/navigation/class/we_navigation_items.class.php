@@ -26,6 +26,7 @@
  * @license		http://www.gnu.org/copyleft/gpl.html  GPL
  * @version    	SVN: $Id$
  */
+#[\AllowDynamicProperties]
 class we_navigation_items{
 	const TEMPLATE_DEFAULT_CURRENT = 'defaultCurrent';
 	const TEMPLATE_DEFAULT_POSITION = 'defaultPosition';

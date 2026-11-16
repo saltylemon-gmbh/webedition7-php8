@@ -36,6 +36,7 @@ if(!defined('WE_THEME_NAME')){
  * @subpackage we_ui_layout
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 class we_ui_layout_Themes{
 
 	/**

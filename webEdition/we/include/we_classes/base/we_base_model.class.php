@@ -26,6 +26,7 @@
  * Definition of webEdition Base Model
  *
  */
+#[\AllowDynamicProperties]
 class we_base_model{
 	var $db;
 	var $table = '';

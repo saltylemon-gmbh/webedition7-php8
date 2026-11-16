@@ -142,5 +142,5 @@ if(!isset($GLOBALS['WE_LANGUAGE'])){
 if(!isset($GLOBALS['WE_BACKENDCHARSET'])){
 	$GLOBALS['WE_BACKENDCHARSET'] = WE_BACKENDCHARSET;
 }
-define('WE_DEFAULT_EMAIL', 'mailserver@' . $_SERVER['SERVER_NAME']);
+define('WE_DEFAULT_EMAIL', 'mailserver@' . (isset($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : 'localhost')); //SERVER_NAME is not set on CLI
 

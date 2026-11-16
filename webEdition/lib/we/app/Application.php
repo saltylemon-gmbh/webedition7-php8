@@ -37,6 +37,7 @@ require_once 'Zend/Config/Xml.php';
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  * @internal   all default properties of an applications are to be read from webEdition/lib/we/app/defaults/manifest.xml
  */
+#[\AllowDynamicProperties]
 class we_app_Application{
 
 	/**

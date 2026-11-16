@@ -27,6 +27,7 @@
  *
  * Provides functions for creating webEdition buttons.
  */
+#[\AllowDynamicProperties]
 abstract class we_base_imageEdit{
 	const IMAGE_EXTENSIONS = 'svgz';
 
@@ -480,8 +481,8 @@ abstract class we_base_imageEdit{
 				}
 			}
 		}
-		imagedestroy($imgCanvas);
-		imagedestroy($imgBlur);
+		if(PHP_VERSION_ID < 80000){ imagedestroy($imgCanvas); }
+		if(PHP_VERSION_ID < 80000){ imagedestroy($imgBlur); }
 
 		return $img;
 	}
@@ -660,7 +661,7 @@ abstract class we_base_imageEdit{
 					break;
 			}
 
-			ImageDestroy($output_gdimg);
+			if(PHP_VERSION_ID < 80000){ ImageDestroy($output_gdimg); }
 		}
 
 			return !empty($gdimg) ? array($gdimg, $outsize['width'], $outsize['height']) : array(false, -1, -1);

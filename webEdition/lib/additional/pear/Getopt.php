@@ -33,6 +33,7 @@ require_once 'PEAR.php';
  * @license  http://www.php.net/license/3_0.txt PHP 3.0
  * @link     http://pear.php.net/package/Console_Getopt
  */
+#[\AllowDynamicProperties]
 class Console_Getopt
 {
 

@@ -47,6 +47,7 @@ require_once 'Zend/Validate/Hostname.php';
  * @version    $Id$
  * @todo Implement proxy settings
  */
+#[\AllowDynamicProperties]
 abstract class Zend_Mail_Protocol_Abstract
 {
     /**

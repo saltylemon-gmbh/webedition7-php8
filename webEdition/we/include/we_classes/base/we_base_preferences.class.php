@@ -24,6 +24,7 @@
  */
 require_once(WE_INCLUDES_PATH . 'we_editors/we_preferences_config.inc.php');
 
+#[\AllowDynamicProperties]
 class we_base_preferences{
 
 	static function loadConfigs(){

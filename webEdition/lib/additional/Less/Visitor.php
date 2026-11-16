@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage visitor
  */
+#[\AllowDynamicProperties]
 class Less_Visitor{
 
 	protected $methods = array();

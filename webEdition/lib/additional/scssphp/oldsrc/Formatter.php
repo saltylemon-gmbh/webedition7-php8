@@ -17,6 +17,7 @@ namespace Leafo\ScssPhp;
  *
  * @author Leaf Corcoran <leafot@gmail.com>
  */
+#[\AllowDynamicProperties]
 abstract class Formatter
 {
     public $indentLevel;

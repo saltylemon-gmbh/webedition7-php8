@@ -19,6 +19,7 @@
  * @author  Örjan Persson <o@42mm.org>
  * @package none
  */
+#[\AllowDynamicProperties]
 class Horde_Text_Diff_Engine_String
 {
     /**

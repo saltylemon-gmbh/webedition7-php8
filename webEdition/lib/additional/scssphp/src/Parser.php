@@ -22,6 +22,7 @@ use Leafo\ScssPhp\Type;
  *
  * @author Leaf Corcoran <leafot@gmail.com>
  */
+#[\AllowDynamicProperties]
 class Parser
 {
     const SOURCE_INDEX  = -1;

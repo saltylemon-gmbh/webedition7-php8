@@ -28,6 +28,7 @@
  */
 require_once (WE_INCLUDES_PATH . 'we_tag.inc.php');
 
+#[\AllowDynamicProperties]
 abstract class we_html_forms{
 
 	/**

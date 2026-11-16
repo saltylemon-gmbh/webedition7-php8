@@ -47,6 +47,7 @@
  * 		);
  * echo $yuiSuggest->getYuiJs																											// Generieter CSS- und JS-Code
  */
+#[\AllowDynamicProperties]
 class weSuggest{
 	const DocSelector = 'docSelector';
 	const DirSelector = 'dirSelector';

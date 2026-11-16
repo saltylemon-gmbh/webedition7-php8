@@ -27,6 +27,7 @@
  * webEdition.php
  *
  */
+#[\AllowDynamicProperties]
 abstract class we_message_reporting{
 // constants for messaging!
 // these are binray checked like permissions in unix, DON'T change indexes

@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_navigation_dynList{
 
 	public static function getDocuments($doctypeid, $dirid, $categories, $catlogic, $sort, $count, $field){

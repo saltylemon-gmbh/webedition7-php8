@@ -27,6 +27,7 @@
  * This class can create a HTTP Request. It is possible to submit data to a certain web-site
  * via POST or GET.
  */
+#[\AllowDynamicProperties]
 class we_http_request{
 
 	var $http_path = '';
@@ -179,7 +180,7 @@ class we_http_request{
 		} else {
 			$this->http_response = $data;
 			$this->error = false;
-			curl_close($session);
+			if(PHP_VERSION_ID < 80000){ curl_close($session); }
 		}
 	}
 

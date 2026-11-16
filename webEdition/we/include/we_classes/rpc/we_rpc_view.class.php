@@ -26,6 +26,7 @@
  * Base class for views.
  *
  */
+#[\AllowDynamicProperties]
 class we_rpc_view{
 	var $CmdShell;
 	protected $protocol;

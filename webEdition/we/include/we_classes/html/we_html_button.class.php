@@ -27,6 +27,7 @@
  *
  * Provides functions for creating webEdition buttons.
  */
+#[\AllowDynamicProperties]
 abstract class we_html_button{
 	const WE_IMAGE_BUTTON_IDENTIFY = 'image';
 	//simple button with icon

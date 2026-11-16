@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage SourceMap
  */
+#[\AllowDynamicProperties]
 class Less_SourceMap_Base64VLQ {
 
 	/**

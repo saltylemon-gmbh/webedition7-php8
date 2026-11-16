@@ -1,5 +1,6 @@
 <?php
 
+#[\AllowDynamicProperties]
 abstract class we_base_moduleInfo{
 	const BANNER = 'banner';
 	const COLLECTION = 'collection';

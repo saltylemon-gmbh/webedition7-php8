@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_xml_composer{
 
 	static function we_xmlElement($name, $content = "", $attributes = null){

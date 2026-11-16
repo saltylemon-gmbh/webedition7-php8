@@ -29,6 +29,7 @@
  * @see dtd:http://docs.oasis-open.org/dita/v1.0.1/dtd/topic.dtd
  *
  */
+#[\AllowDynamicProperties]
 class we_wizard_codeSnippet{
 	/**
 	 * Name of the Snippet

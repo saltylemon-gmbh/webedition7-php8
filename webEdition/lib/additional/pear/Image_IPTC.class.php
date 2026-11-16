@@ -30,6 +30,7 @@
  * @copyright 2003-2004 TownNews.com
  * @version 1.5
  */
+#[\AllowDynamicProperties]
 class Image_IPTC{
 
 	/**

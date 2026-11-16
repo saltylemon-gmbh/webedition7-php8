@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_backup_wizard{
 	const BACKUP = 1;
 	const RECOVER = 2;

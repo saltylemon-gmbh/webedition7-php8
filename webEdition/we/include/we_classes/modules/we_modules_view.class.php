@@ -25,6 +25,7 @@
 /* the parent class of storagable webEdition classes */
 
 
+#[\AllowDynamicProperties]
 class we_modules_view implements we_modules_viewIF{
 	var $db;
 	var $frameset;

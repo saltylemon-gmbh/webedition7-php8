@@ -23,6 +23,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
 
+#[\AllowDynamicProperties]
 class we_sdk_namespace implements ArrayAccess,  Countable{
 
 	private $container = null;

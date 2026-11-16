@@ -31,6 +31,7 @@
  * 6. NOTE that files MUST end with .class.php
  */
 
+#[\AllowDynamicProperties]
 abstract class we_autoloader{
 
 	private static $domains = array(

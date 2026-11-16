@@ -29,6 +29,7 @@
  *
  * Description: Provides functions for creating html tags
  */
+#[\AllowDynamicProperties]
 abstract class we_html_element{
 
 	/**

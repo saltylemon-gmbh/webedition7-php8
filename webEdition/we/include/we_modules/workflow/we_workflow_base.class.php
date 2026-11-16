@@ -25,6 +25,7 @@
 /**
  * Document Definition base class
  */
+#[\AllowDynamicProperties]
 class we_workflow_base{
 	var $uid;
 	var $db;

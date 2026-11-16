@@ -32,6 +32,7 @@ require_once dirname(__FILE__) . '/SplAutoloader.php';
  * @copyright  Copyright (c) 2005-2015 Zend Technologies USA Inc. (http://www.zend.com)
  * @license    New BSD {@link http://framework.zend.com/license/new-bsd}
  */
+#[\AllowDynamicProperties]
 class Zend_Loader_StandardAutoloader implements Zend_Loader_SplAutoloader
 {
     const NS_SEPARATOR     = '\\';

@@ -23,6 +23,7 @@
  */
 
 /** the parent class of storagable webEdition classes */
+#[\AllowDynamicProperties]
 abstract class we_class{
 	//constants for retrieving data from DB
 

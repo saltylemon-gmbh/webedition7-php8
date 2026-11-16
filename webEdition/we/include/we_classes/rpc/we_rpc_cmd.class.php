@@ -29,6 +29,7 @@
  * @package none
  * @abstract
  */
+#[\AllowDynamicProperties]
 abstract class we_rpc_cmd{
 
 	const STATUS_OK = 0;

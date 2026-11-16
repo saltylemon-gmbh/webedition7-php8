@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_base_link{
 	const MAGIC_INFIX = '_we_jkhdsf_';
 	const MAGIC_INT_LINK = '_we_jkhdsf_int';

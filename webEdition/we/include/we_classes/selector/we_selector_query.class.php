@@ -25,6 +25,7 @@
 /**
  * @name we_selectorQuery
  */
+#[\AllowDynamicProperties]
 class we_selector_query{
 	/*	 * ***********************************************************************
 	 * VARIABLES

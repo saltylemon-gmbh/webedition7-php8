@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_glossary_replace{
 	const NO_GLOSSAR_TAG = 'no-glossar';
 

@@ -12,6 +12,7 @@
  *
  * @package none
  */
+#[\AllowDynamicProperties]
 class Horde_Text_Diff_Renderer
 {
     /**

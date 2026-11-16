@@ -28,6 +28,7 @@
  * rebuild dialog and the rebuild function
  * @static
  */
+#[\AllowDynamicProperties]
 abstract class we_rebuild_wizard{
 
 	/**

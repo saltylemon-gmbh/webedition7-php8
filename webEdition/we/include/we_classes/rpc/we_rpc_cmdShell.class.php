@@ -24,6 +24,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_rpc_cmdShell{
 	protected $Protocol;
 	protected $Cmd;

@@ -26,6 +26,7 @@
  * This class deals with the frames for the liveUpdate
  * Not much functionality here, just show the requested frame
  */
+#[\AllowDynamicProperties]
 class liveUpdateFrames{
 	var $Section;
 	var $Data;

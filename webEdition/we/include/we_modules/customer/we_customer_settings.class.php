@@ -28,6 +28,7 @@
 define('DATE_FORMAT', 'Y-m-d H:i:s');
 define('DATE_ONLY_FORMAT', 'Y-m-d');
 
+#[\AllowDynamicProperties]
 class we_customer_settings{
 	private $db;
 	public $customer;

@@ -18,6 +18,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_updater{
 
 	static function replayUpdateDB($specFile = ''){

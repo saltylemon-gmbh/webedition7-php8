@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage output
  */
+#[\AllowDynamicProperties]
 class Less_Output{
 
 	/**

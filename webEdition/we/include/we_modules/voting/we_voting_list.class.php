@@ -27,6 +27,7 @@
  * General Definition of WebEdition Voting
  *
  */
+#[\AllowDynamicProperties]
 class we_voting_list{
 
 	//properties

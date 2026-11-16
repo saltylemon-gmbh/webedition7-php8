@@ -33,6 +33,7 @@ require_once 'Zend/Exception.php';
  * @subpackage we_util_Sys
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 class we_util_Sys_Exception extends Exception{
 
 }

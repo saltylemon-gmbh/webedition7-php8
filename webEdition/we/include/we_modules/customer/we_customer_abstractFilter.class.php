@@ -26,6 +26,7 @@
  * Base Class for all Customer Filters (Model)
  *
  */
+#[\AllowDynamicProperties]
 abstract class we_customer_abstractFilter{
 	/*	 * no filter */
 	const OFF = 0;

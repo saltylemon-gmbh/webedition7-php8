@@ -64,6 +64,7 @@
  * ******************************************************************************
  */
 
+#[\AllowDynamicProperties]
 class paypal_class{
 
 	var $last_error;				 // holds the last error encountered

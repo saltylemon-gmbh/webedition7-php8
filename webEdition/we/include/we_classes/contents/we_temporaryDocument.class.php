@@ -28,6 +28,7 @@
  * @static
  * @package none
  */
+#[\AllowDynamicProperties]
 abstract class we_temporaryDocument{
 
 	/**

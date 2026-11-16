@@ -132,6 +132,7 @@ function we_tag_xmlnode(array $attribs){
 	return new _we_tag_xmlnode_struct($nodes_name, $feed_name);
 }
 
+#[\AllowDynamicProperties]
 class _we_tag_xmlnode_struct{
 	private $nodes_name;
 	private $feed_name;

@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_selector_file{
 	const FRAMESET = 0;
 	const FOOTER = 2;

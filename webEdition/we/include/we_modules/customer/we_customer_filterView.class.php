@@ -26,6 +26,7 @@
  * Basic view class for customer filters
  *
  */
+#[\AllowDynamicProperties]
 class we_customer_filterView{
 	/**
 	 * filter for view

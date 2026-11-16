@@ -26,6 +26,7 @@
  * Definition of WebEdition Newsletter Base
  *
  */
+#[\AllowDynamicProperties]
 class we_newsletter_base{
 	const STATUS_ERROR = -1;
 	const STATUS_SUCCESS = 0;

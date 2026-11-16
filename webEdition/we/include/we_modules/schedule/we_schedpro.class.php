@@ -23,6 +23,7 @@
  */
 we_base_moduleInfo::isActive(we_base_moduleInfo::SCHEDULER);
 
+#[\AllowDynamicProperties]
 class we_schedpro{
 	const SCHEDULE_FROM = 1; //publish
 	const SCHEDULE_TO = 2; //park

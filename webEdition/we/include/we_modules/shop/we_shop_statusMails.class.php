@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_shop_statusMails{
 	var $FieldsHidden; //an array of statusfield names not to be shown in order
 	var $FieldsHiddenCOV; //an array of statusfield names not to be shown in order

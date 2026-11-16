@@ -27,6 +27,7 @@
  *
  * Use this class to add a widget to the Cockpit.
  */
+#[\AllowDynamicProperties]
 abstract class we_base_widget{
 	static $js = '';
 

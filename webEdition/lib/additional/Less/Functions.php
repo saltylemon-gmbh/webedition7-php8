@@ -7,6 +7,7 @@
  * @subpackage function
  * @see http://lesscss.org/functions/
  */
+#[\AllowDynamicProperties]
 class Less_Functions{
 
 	public $env;

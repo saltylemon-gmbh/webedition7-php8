@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_backup_XMLParser{
 	var $parseError;
 	var $Nodes = array();
@@ -58,7 +59,7 @@ class we_backup_XMLParser{
 			return FALSE;
 		}
 
-		xml_parser_free($parser);
+		if(PHP_VERSION_ID < 80000){ xml_parser_free($parser); }
 		//$this->normalize();
 	}
 

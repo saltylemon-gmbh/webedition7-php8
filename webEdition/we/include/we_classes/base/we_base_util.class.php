@@ -31,6 +31,7 @@
  *
  * @static
  */
+#[\AllowDynamicProperties]
 abstract class we_base_util{
 	const MIME_BY_HEAD_THEN_EXTENSION = 0;
 	const MIME_BY_EXTENSION = 1;
@@ -351,7 +352,7 @@ abstract class we_base_util{
 		}
 		$response['status'] = 0;
 		$response['data'] = $data;
-		curl_close($session);
+		if(PHP_VERSION_ID < 80000){ curl_close($session); }
 
 
 		return $response;
@@ -416,7 +417,7 @@ abstract class we_base_util{
 				if(function_exists('finfo_open')){
 					$finfo = finfo_open(FILEINFO_MIME_TYPE);
 					$mime = finfo_buffer($finfo, we_base_file::loadPart($filepath, 0, 8192, $isCompressed));
-					finfo_close($finfo);
+					if(PHP_VERSION_ID < 80000){ finfo_close($finfo); }
 					if($mime){
 						return $mime;
 					}
@@ -427,7 +428,7 @@ abstract class we_base_util{
 				if(function_exists('finfo_open')){
 					$finfo = finfo_open(FILEINFO_MIME_TYPE);
 					$mime = finfo_buffer($finfo, we_base_file::loadPart($filepath, 0, 8192, $isCompressed));
-					finfo_close($finfo);
+					if(PHP_VERSION_ID < 80000){ finfo_close($finfo); }
 					if($mime || $method == self::MIME_BY_HEAD){
 						return $mime ? : false;
 					}

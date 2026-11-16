@@ -282,7 +282,7 @@ class Image_Transform_Driver_GD extends Image_Transform
             imagecopy($new_img, $this->imageHandle, $x, 0,
                 $this->new_x - $x - 1, 0, 1, $this->new_y);
         }
-        imagedestroy($this->imageHandle);
+        if(PHP_VERSION_ID < 80000){ imagedestroy($this->imageHandle); }
         $this->imageHandle = $new_img;
         return true;
     }
@@ -301,7 +301,7 @@ class Image_Transform_Driver_GD extends Image_Transform
             imagecopy($new_img, $this->imageHandle, 0, $y,
                 0, $this->new_y - $y - 1, $this->new_x, 1);
         }
-        imagedestroy($this->imageHandle);
+        if(PHP_VERSION_ID < 80000){ imagedestroy($this->imageHandle); }
         $this->imageHandle = $new_img;
 
         /* for very large images we may want to use the following
@@ -341,7 +341,7 @@ class Image_Transform_Driver_GD extends Image_Transform
         $new_img = $this->_createImage($width, $height);
 
         if (!imagecopy($new_img, $this->imageHandle, 0, 0, $x, $y, $width, $height)) {
-            imagedestroy($new_img);
+            if(PHP_VERSION_ID < 80000){ imagedestroy($new_img); }
             return PEAR::raiseError('Failed transformation: crop()',
                 IMAGE_TRANSFORM_ERROR_FAILED);
         }
@@ -538,11 +538,11 @@ class Image_Transform_Driver_GD extends Image_Transform
     {
         $this->resized = false;
         if (is_resource($this->imageHandle)) {
-            ImageDestroy($this->imageHandle);
+            if(PHP_VERSION_ID < 80000){ ImageDestroy($this->imageHandle); }
         }
         $this->imageHandle = null;
         if (is_resource($this->oldImage)){
-            ImageDestroy($this->oldImage);
+            if(PHP_VERSION_ID < 80000){ ImageDestroy($this->oldImage); }
         }
         $this->oldImage = null;
     }

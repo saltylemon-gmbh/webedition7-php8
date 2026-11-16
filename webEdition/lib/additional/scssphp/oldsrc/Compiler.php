@@ -47,6 +47,7 @@ use Leafo\ScssPhp\Parser;
  *
  * @author Leaf Corcoran <leafot@gmail.com>
  */
+#[\AllowDynamicProperties]
 class Compiler
 {
     static public $VERSION = 'v0.1.1';

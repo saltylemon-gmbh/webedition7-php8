@@ -6,6 +6,7 @@
  * @package Less
  * @subpackage autoload
  */
+#[\AllowDynamicProperties]
 class Less_Autoloader{
 	/**
 	 * Registered flag

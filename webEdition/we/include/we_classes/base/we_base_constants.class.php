@@ -22,6 +22,7 @@
  * @package constants
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_base_constants{
 
 	const MODE_NORMAL = 'normal';

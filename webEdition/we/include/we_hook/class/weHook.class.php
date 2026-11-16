@@ -26,6 +26,7 @@
 /**
  * class to handle hooks in webEdition and in applications
  */
+#[\AllowDynamicProperties]
 class weHook{
 
 	protected $action;

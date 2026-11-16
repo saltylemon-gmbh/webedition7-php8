@@ -27,6 +27,7 @@
  *
  * This class handles the users online for the personalized desktop (Cockpit).
  */
+#[\AllowDynamicProperties]
 class we_users_online{
 	var $num_uo = 0;
 	var $users = '';

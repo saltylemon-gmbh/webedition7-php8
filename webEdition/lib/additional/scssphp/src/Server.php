@@ -20,6 +20,7 @@ use Leafo\ScssPhp\Version;
  *
  * @author Leaf Corcoran <leafot@gmail.com>
  */
+#[\AllowDynamicProperties]
 class Server
 {
     /**

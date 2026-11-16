@@ -27,6 +27,7 @@
  * @abstract class for reading and writing metadata from/to media files (i.e. audio, video or image files)
  * 			The implementations are to be found in its subclasses (i.e. 'weMetaData_IPTC')
  */
+#[\AllowDynamicProperties]
 class we_metadata_metaData{
 	const ALL_BUT_STANDARD_FIELDS = 0;
 	const ONLY_STANDARD_FIELDS = 1;

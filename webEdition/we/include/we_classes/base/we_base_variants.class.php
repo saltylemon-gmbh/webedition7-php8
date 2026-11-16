@@ -62,6 +62,7 @@
   ...
  */
 
+#[\AllowDynamicProperties]
 abstract class we_base_variants{
 
 	/**

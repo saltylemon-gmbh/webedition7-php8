@@ -35,6 +35,7 @@
  * @subpackage we_app_Installer
  * @license    http://www.gnu.org/licenses/lgpl-3.0.html  LGPL
  */
+#[\AllowDynamicProperties]
 abstract class we_app_Installer_Common{
 
 	public static function executeQuery($query = ""){

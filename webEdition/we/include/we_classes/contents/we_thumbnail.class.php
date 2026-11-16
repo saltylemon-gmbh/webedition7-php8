@@ -27,6 +27,7 @@
  *
  * Provides functions for creating and handling webEdition thumbnails.
  */
+#[\AllowDynamicProperties]
 class we_thumbnail{
 	const OK = 0;
 	const USE_ORIGINAL = 1;

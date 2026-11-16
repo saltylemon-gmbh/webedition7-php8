@@ -28,6 +28,7 @@
  * @desc    This is the base class for all webEdition listviews.
  *
  */
+#[\AllowDynamicProperties]
 abstract class we_listview_base{
 
 	var $DB_WE; /* Main DB Object */

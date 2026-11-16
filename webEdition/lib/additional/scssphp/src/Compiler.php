@@ -54,6 +54,7 @@ use Leafo\ScssPhp\Util;
  *
  * @author Leaf Corcoran <leafot@gmail.com>
  */
+#[\AllowDynamicProperties]
 class Compiler
 {
     const LINE_COMMENTS = 1;

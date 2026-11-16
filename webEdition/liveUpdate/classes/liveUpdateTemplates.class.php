@@ -27,6 +27,7 @@
  * update process. The functions here are only called from templates!
  *
  */
+#[\AllowDynamicProperties]
 class liveUpdateTemplates{
 
 	/**

@@ -29,6 +29,7 @@ if(!defined('DB_DATABASE')){
 	require_once ($_SERVER['DOCUMENT_ROOT'] . '/webEdition/we/include/we_db_tools.inc.php');
 }
 
+#[\AllowDynamicProperties]
 abstract class we_database_base{
 	private static $pool = array(); //fixme: don't repool temporary tables - they require the same connection
 	protected static $conCount = 0;

@@ -24,6 +24,7 @@ if (version_compare(PHP_VERSION, '5.3.0', '<')) {
      *
      * PHP 5.2.X userland implementation of PHP's SplPriorityQueue
      */
+    #[\AllowDynamicProperties]
     class SplPriorityQueue implements Iterator , Countable 
     {
         /**

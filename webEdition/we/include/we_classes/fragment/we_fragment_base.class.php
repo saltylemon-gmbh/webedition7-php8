@@ -29,6 +29,7 @@
  * It is needed if you need to do a lot of work, which takes time
  * longer than the timeout of some servers
  */
+#[\AllowDynamicProperties]
 class we_fragment_base{
 	/**
 	 * Number of all tasks.

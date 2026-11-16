@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 class we_backup_tableAdv{
 	var $ClassName = __CLASS__;
 	var $db;

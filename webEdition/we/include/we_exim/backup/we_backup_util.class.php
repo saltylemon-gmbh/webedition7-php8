@@ -22,6 +22,7 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+#[\AllowDynamicProperties]
 abstract class we_backup_util{
 	const COMPRESSION = 'gzip';
 	const NO_COMPRESSION = 'none';
