@@ -34,14 +34,17 @@ class we_sdk_namespace implements ArrayAccess,  Countable{
 		$this->container = &$_SESSION['weS']['apps'][$name];
 	}
 
+	#[\ReturnTypeWillChange]
 	public function offsetExists($offset){
 		return isset($this->container[$offset]);
 	}
 
+	#[\ReturnTypeWillChange]
 	public function offsetGet($offset){
 		return isset($this->container[$offset]) ? $this->container[$offset] : null;
 	}
 
+	#[\ReturnTypeWillChange]
 	public function offsetSet($offset, $value){
 		if(is_null($offset)){
 			$this->container[] = $value;
@@ -50,6 +53,7 @@ class we_sdk_namespace implements ArrayAccess,  Countable{
 		}
 	}
 
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($offset){
 		unset($this->container[$offset]);
 	}
@@ -70,6 +74,7 @@ class we_sdk_namespace implements ArrayAccess,  Countable{
 		unset($this->container[$offset]);
 	}
 
+	#[\ReturnTypeWillChange]
 	public function count(){
 		return count($this->container);
 	}

@@ -415,7 +415,7 @@ top.content.editor.edfooter.location=WE().consts.dirs.WEBEDITION_DIR + "we_showM
 				}
 
 				if(!$newone && we_base_request::_(we_base_request::BOOL, 'ask')){
-					$h = getHash('SELECT Step,Offset FROM ' . NEWSLETTER_TABLE . ' WHERE ID=' . intval($this->newsletter->ID), $this->db);
+					$h = getHash('SELECT Step,`Offset` FROM ' . NEWSLETTER_TABLE . ' WHERE ID=' . intval($this->newsletter->ID), $this->db);
 
 					if($h['Step'] != 0 || $h['Offset'] != 0){
 						echo we_html_element::jsScript(JS_DIR . 'global.js', 'initWE();') .

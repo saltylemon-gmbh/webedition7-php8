@@ -72,7 +72,7 @@ class we_fileupload_resp_import extends we_fileupload_resp_base{
 		$this->saveImageEditPropsInSession();
 	}
 
-	public function setImageEditProps(){
+	public function setImageEditProps($props = array()){//PHP 8: signature must be compatible with we_fileupload::setImageEditProps()
 		$this->imageEditProps = array_merge($this->imageEditProps, array(
 			'parentID' => $this->fileVars['parentID'],
 			'sameName' => $this->fileVars['sameName'],

@@ -907,7 +907,7 @@ class liveUpdateFunctions{
 	 * @param integer $errline
 	 * @param string $errcontext
 	 */
-	static function liveUpdateErrorHandler($errno, $errstr, $errfile, $errline, $errcontext){
+	static function liveUpdateErrorHandler($errno, $errstr, $errfile, $errline, $errcontext = null){
 
 		$GLOBALS['liveUpdateError'] = array(
 			"errorNr" => $errno,

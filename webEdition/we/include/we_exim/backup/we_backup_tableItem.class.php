@@ -42,8 +42,8 @@ class we_backup_tableItem extends we_base_model{
 		$this->setKeys(self::getTableKey($this->table));
 	}
 
-	function load(array $ids, $isAdvanced = false){
-		foreach($ids as $key => $val){
+	function load($ids = array(), $isAdvanced = false){//PHP 8: signature must be compatible with we_base_model::load()
+		foreach((array) $ids as $key => $val){
 			$this->$key = $val;
 		}
 		parent::load();

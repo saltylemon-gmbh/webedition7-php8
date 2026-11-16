@@ -62,7 +62,7 @@ class we_core_Translate extends Zend_Translate{
 	 * @param  array               $options  OPTIONAL Options to use
 	 * @throws Zend_Translate_Exception
 	 */
-	public function setAdapter($adapter, $data, $locale = null, array $options = array()){
+	public function setAdapter($adapter = array(), $data = null, $locale = null, array $options = array()){
 		switch(strtolower($adapter)){
 			case 'array' :
 				$adapter = 'Zend_Translate_Adapter_Array';

@@ -1,0 +1,22 @@
+# Test environment: webEdition 7.0.4 original on PHP 7.4 (reference) vs. PHP 8 fix on PHP 8.5
+name: we7php8
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+    command: ["--sql-mode=", "--max-allowed-packet=256M", "--character-set-server=utf8mb3", "--collation-server=utf8mb3_unicode_ci"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect"]
+      interval: 5s
+      retries: 20
+  php74:
+    build: { context: ./docker, args: { PHP_VERSION: "7.4" } }
+    volumes: ["./data/www74:/var/www/html", "../..:/backup:ro"]
+    ports: ["8074:80"]
+    depends_on: { db: { condition: service_healthy } }
+  php85:
+    build: { context: ./docker, args: { PHP_VERSION: "8.5" } }
+    volumes: ["./data/www85:/var/www/html", "../..:/backup:ro"]
+    ports: ["8085:80"]
+    depends_on: { db: { condition: service_healthy } }

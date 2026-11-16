@@ -1,7 +1,8 @@
-/webEdition/we/include/conf/*.inc.php
-/webEdition/we/include/conf/*.php
 !/webEdition/we/include/conf/*.default
+*.xml.gz
 /dist/
 /test/data/
 /test/out/
-*.xml.gz
+/webEdition/we/include/conf/*.inc.php
+/webEdition/we/include/conf/*.php
+*.cookies

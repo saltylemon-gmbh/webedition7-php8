@@ -91,7 +91,7 @@ function we_error_handler($in_webEdition = true){
 
 	if((defined('WE_ERROR_HANDLER') && WE_ERROR_HANDLER)){
 		$error_level = 0 +
-			($GLOBALS['we']['errorhandler']['deprecated'] ? E_DEPRECATED | E_USER_DEPRECATED | E_STRICT : 0) +
+			($GLOBALS['we']['errorhandler']['deprecated'] ? E_DEPRECATED | E_USER_DEPRECATED | 2048/* E_STRICT */ : 0) +
 			($GLOBALS['we']['errorhandler']['notice'] ? E_NOTICE | E_USER_NOTICE : 0) +
 			($GLOBALS['we']['errorhandler']['warning'] ? E_WARNING | E_CORE_WARNING | E_COMPILE_WARNING | E_USER_WARNING : 0) +
 			($GLOBALS['we']['errorhandler']['error'] ? E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR : 0);
@@ -105,8 +105,8 @@ function we_error_handler($in_webEdition = true){
 		//disable strict & deprecated errors
 
 		$cur_error = error_reporting();
-		if(($cur_error & (E_DEPRECATED | E_STRICT) ) > 0){
-			$new_error = $cur_error & ~(E_DEPRECATED | E_STRICT);
+		if(($cur_error & (E_DEPRECATED | 2048/* E_STRICT */) ) > 0){
+			$new_error = $cur_error & ~(E_DEPRECATED | 2048/* E_STRICT */);
 			error_reporting($new_error);
 		}
 	}
@@ -139,7 +139,7 @@ function translate_error_type($type){
 			return 'User notice';
 		case E_DEPRECATED:
 			return 'Deprecated notice';
-		case E_STRICT:
+		case 2048: //E_STRICT, deprecated constant since PHP 8.4
 			return 'Strict Error';
 		case E_USER_DEPRECATED:
 			return 'User deprecated notice';
@@ -345,7 +345,7 @@ function log_error_message($type, $message, $file, $line, $skipBT = false){
 		} else {
 			$hasI = function_exists('mysqli_connect') ? 'i' : '';
 			$err = 'mysql' . $hasI . '_error';
-			$query = 'mysql' . $hasI . '_query';
+			$queryFn = 'mysql' . $hasI . '_query';
 			$insert = 'mysql' . $hasI . '_insert_id';
 			$close = 'mysql' . $hasI . '_close';
 
@@ -355,13 +355,13 @@ function log_error_message($type, $message, $file, $line, $skipBT = false){
 				$link = mysql_connect(DB_HOST, DB_USER, DB_PASSWORD) or die('Cannot log error! Could not connect: ' . $err());
 				mysql_select_db($link, DB_DATABASE) or die('Cannot log error! Could not select database.');
 			}
-			if($query($link, $query) === FALSE){
+			if($queryFn($link, $query) === FALSE){
 				mail_error_message($type, 'Cannot log error! Query failed: ' . $message, $file, $line, $skipBT);
 				//die('Cannot log error! Query failed: ' . mysql_error());
 			} else {
 				$id = $insert($link);
 				foreach($logVars as $var){
-					$query($link, 'UPDATE ' . $tbl . ' SET ' . getVariableMax($var) . ' WHERE ID=' . $id);
+					$queryFn($link, 'UPDATE ' . $tbl . ' SET ' . getVariableMax($var) . ' WHERE ID=' . $id);
 				}
 			}
 			$close($link);
@@ -437,7 +437,7 @@ function error_showDevice($type, $message, $file, $line, $skip = false){
 	}
 }
 
-function error_handler($type, $message, $file, $line, $context){
+function error_handler($type, $message, $file, $line, $context = null){
 	// Don't respond to the error if it was suppressed with a '@'
 	if(error_reporting() == 0){
 		return;

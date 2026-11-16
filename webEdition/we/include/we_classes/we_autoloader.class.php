@@ -189,10 +189,10 @@ abstract class we_autoloader{
 	public static function autoload($class_name){
 		//no we-class
 		//FIXME: this should be expected in future
-		@list($where, $domain) = explode('_', $class_name, 3);
+		list($where, $domain) = explode('_', $class_name, 3) + array(1 => null); //PHP 8: avoid undefined array key
 		switch($where){
 			case 'we':
-				@list(, $domain) = explode('_', $class_name);
+				list(, $domain) = explode('_', $class_name) + array(1 => null);
 				if(!isset(self::$domains[$domain])){
 					//				t_e('Error class domain not set in autoloader!');
 				} else {

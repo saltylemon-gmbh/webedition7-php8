@@ -59,6 +59,12 @@ if(!is_readable('./webEdition/we/include/conf/we_conf_global.inc.php')){
 if(!defined('DB_CONNECT')){
 	define('DB_CONNECT', 'mysqli_connect');
 }
+//PHP 8: undefined constants are an Error (PHP 7 used the name as string). The config is still empty during setup.
+foreach(array('TBL_PREFIX' => '', 'WE_LANGUAGE' => 'English', 'WE_BACKENDCHARSET' => 'UTF-8') as $const => $default){
+	if(!defined($const)){
+		define($const, $default);
+	}
+}
 
 include_once './webEdition/we/include/we_version.php';
 include_once './webEdition/lib/we/core/autoload.php';

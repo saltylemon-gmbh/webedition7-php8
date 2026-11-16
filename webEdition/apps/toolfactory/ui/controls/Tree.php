@@ -58,7 +58,7 @@ class toolfactory_ui_controls_Tree extends we_ui_controls_Tree{
 	 * @param string $text
 	 * @return string
 	 */
-	public function getNodeObject($id, $text, $Published, $Status){
+	public function getNodeObject($id, $text, $Published = 1, $Status = ''){
 		if(isset($Published) && $Published === 0){
 			$outClasses[] = 'unpublished';
 		}

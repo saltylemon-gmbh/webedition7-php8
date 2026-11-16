@@ -22,10 +22,10 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
-//FIXME: remove with PHP 5.5.... but currently some hosters have this still enabled.
-if(get_magic_quotes_gpc()){
+//magic quotes were removed in PHP 5.4, get_magic_quotes_gpc() was removed in PHP 8.0
+if(PHP_VERSION_ID < 50400 && function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc()){
 	$process = array(&$_GET, &$_POST, &$_COOKIE, &$_REQUEST);
-	while(list($key, $val) = each($process)){
+	foreach($process as $key => $val){
 		foreach($val as $k => $v){
 			unset($process[$key][$k]);
 			if(is_array($v)){
@@ -37,6 +37,32 @@ if(get_magic_quotes_gpc()){
 		}
 	}
 	unset($process);
+}
+
+/* PHP 8 compatibility layer (webEdition 7 PHP 8 fix) */
+if(!function_exists('each')){
+
+	/**
+	 * Polyfill for each(), removed in PHP 8.0. Same semantics incl. advancing the internal array pointer.
+	 */
+	function each(&$array){
+		if(!is_array($array) && !is_object($array)){
+			return false;
+		}
+		$key = key($array);
+		if($key === null){
+			return false;
+		}
+		$value = current($array);
+		next($array);
+		return array(1 => $value, 'value' => $value, 0 => $key, 'key' => $key);
+	}
+
+}
+
+//PHP 8.1 changed the default to throw mysqli_sql_exception on errors - webEdition expects the old error handling
+if(function_exists('mysqli_report')){
+	mysqli_report(MYSQLI_REPORT_OFF);
 }
 
 //FIMXE: remove with end of php support 5.4

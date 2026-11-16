@@ -865,8 +865,8 @@ weCollectionEdit.storage['item_-1'] = " . json_encode($this->getEmptyItem()) . "
 		return $ret;
 	}
 
-	function registerMediaLinks(array $collection = array()){
-		$this->MediaLinks = $collection ? : $this->getValidCollection();
+	function registerMediaLinks($collection = array()){//PHP 8: signature must be compatible with we_root::registerMediaLinks()
+		$this->MediaLinks = (is_array($collection) && $collection) ? $collection : $this->getValidCollection();
 
 		parent::registerMediaLinks(false, true);
 	}

@@ -249,8 +249,17 @@ _currentEditorRootFrame.frames[2].reloadContent = true;');
 			register_shutdown_function(array($this, 'handleShutdown'), $code);
 
 			//remove "use" since this is not allowed inside functions
-			$var = create_function('', '?>' . preg_replace('|use [\w,\s\\\\]*;|', '', $code) . '<?php ');
-			if(empty($var) && ( $error = error_get_last() )){
+			//syntax check only (create_function() was removed in PHP 8.0): the code is compiled into a closure which is never called
+			$var = false;
+			$error = null;
+			try{
+				$var = eval('return function(){?>' . preg_replace('|use [\w,\s\\\\]*;|', '', $code) . '<?php };');
+			} catch(\ParseError $e){
+				$error = array('type' => E_PARSE, 'message' => $e->getMessage(), 'line' => $e->getLine(), 'file' => $e->getFile());
+			} catch(\Error $e){
+				$error = array('type' => E_COMPILE_ERROR, 'message' => $e->getMessage(), 'line' => $e->getLine(), 'file' => $e->getFile());
+			}
+			if(empty($var) && ( $error || ($error = error_get_last()) )){
 				$tmp = explode("\n", $code);
 				if(!is_array($tmp)){
 					$tmp = explode("\r", $code);

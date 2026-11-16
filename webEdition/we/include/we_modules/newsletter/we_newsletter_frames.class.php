@@ -2057,7 +2057,7 @@ self.focus();');
 				top.send_body.setProgressText("title","<span style=\"color:#006699;text-weight:bold;\">' . g_l('modules_newsletter', '[finished]') . '",2);
 				updateText("' . g_l('modules_newsletter', '[campaign_ends]') . '");
 			');
-			$this->View->db->query("UPDATE " . NEWSLETTER_TABLE . " SET Step=0,Offset=0 WHERE ID=" . $this->View->newsletter->ID);
+			$this->View->db->query("UPDATE " . NEWSLETTER_TABLE . " SET Step=0,`Offset`=0 WHERE ID=" . $this->View->newsletter->ID);
 			if(!$test){
 				$this->View->newsletter->addLog("log_end_send");
 			}
@@ -2256,7 +2256,7 @@ self.focus();');
 						echo we_html_element::jsElement('updateText("' . addslashes(sprintf(g_l('modules_newsletter', '[error]') . ": " . g_l('modules_newsletter', '[mail_failed]'), $email)) . '");');
 						flush();
 					}
-					$this->View->db->query('UPDATE ' . NEWSLETTER_TABLE . ' SET Step=' . intval($egc) . ',Offset=' . intval($j) . ' WHERE ID=' . $this->View->newsletter->ID);
+					$this->View->db->query('UPDATE ' . NEWSLETTER_TABLE . ' SET Step=' . intval($egc) . ',`Offset`=' . intval($j) . ' WHERE ID=' . $this->View->newsletter->ID);
 				}
 			} elseif(!$not_malformed){
 				if(!$test && $this->View->settings["log_sending"]){

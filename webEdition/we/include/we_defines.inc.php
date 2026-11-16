@@ -22,6 +22,11 @@
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
 require_once($_SERVER['DOCUMENT_ROOT'] . '/webEdition/we/include/conf/we_conf.inc.php');
+//PHP 8.1 changed the mysqli default to throw mysqli_sql_exception on errors - webEdition expects the old error handling (return false)
+if(function_exists('mysqli_report')){
+	mysqli_report(MYSQLI_REPORT_OFF);
+}
+
 define('SERIALIZE_PHP', 'serialize');
 define('SERIALIZE_JSON', 'json');
 
@@ -118,7 +123,8 @@ define('SESSION_NAME', 'WESESSION');
  */
 if(!isset($_SERVER['REQUEST_URI'])){
 	if(!isset($_SERVER['HTTP_REQUEST_URI'])){
-		$_SERVER['HTTP_REQUEST_URI'] = getScriptName() .
+		//same as getScriptName(), which is not yet available here when called from CLI (cli/*.php)
+		$_SERVER['HTTP_REQUEST_URI'] = '/' . ltrim((isset($_SERVER['SCRIPT_FILENAME']) ? str_replace($_SERVER['DOCUMENT_ROOT'], '', $_SERVER['SCRIPT_FILENAME']) : $_SERVER['SCRIPT_NAME']), '/') .
 			(isset($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '');
 	}
 }

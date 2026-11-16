@@ -478,7 +478,7 @@ class we_webEditionDocument extends we_textContentDocument{
 		}
 	}
 
-	public function insertAtIndex(?array $only = null, array $fieldTypes = array()){
+	public function insertAtIndex(?array $only = null, ?array $fieldTypes = array()){
 		if($this->ContentType === we_base_ContentTypes::WEDOCUMENT){
 			$only = $this->getUsedElements(true);
 			//FIXME:needed for rebuild, since tags are unintialized
