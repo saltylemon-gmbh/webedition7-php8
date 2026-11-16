@@ -77,7 +77,7 @@ class we_sdk_namespace implements ArrayAccess,  Countable{
 
 	#[\ReturnTypeWillChange]
 	public function count(){
-		return count($this->container);
+		return we_compat_count($this->container);
 	}
 
 }

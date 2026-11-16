@@ -524,7 +524,7 @@ class we_shop_pager{
 				// Arrays zusammenhaengender Links zu Strings zusammenfassen
 				// Kein Funktionsaufruf, da diese auf $this->links zugreifen
 				unset($temp);
-				for($i = 0; $i < count($temp2); $i++){
+				for($i = 0; $i < we_compat_count($temp2); $i++){
 					$temp[] = join($this->delimiter3, $temp2[$i]);
 				}
 				$links = join($this->delimiter4, $temp);
@@ -557,7 +557,7 @@ class we_shop_pager{
 		$show_active_link = &$this->show_active_link;
 		$links = &$this->links;
 
-		for($i = 0; $i < count($links); $i++){
+		for($i = 0; $i < we_compat_count($links); $i++){
 			if($i == $active_page){
 				$temp = $i + 1;
 				$links[$i] = "<a href='{$link_href}{$i}'{$link_active_more}>{$link_active_bracket_left}{$link_active_text}{$temp}{$link_active_bracket_right}</a>";

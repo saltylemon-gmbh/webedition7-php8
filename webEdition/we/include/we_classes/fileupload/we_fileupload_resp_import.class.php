@@ -327,7 +327,7 @@ class we_fileupload_resp_import extends we_fileupload_resp_base{
 			// no break
 			case we_base_ContentTypes::FLASH:
 				$we_size = $we_doc->getimagesize($tempFile);
-				if(is_array($we_size) && count($we_size) >= 2){
+				if(is_array($we_size) && we_compat_count($we_size) >= 2){
 					$we_doc->setElement("width", $we_size[0], "attrib");
 					$we_doc->setElement("height", $we_size[1], "attrib");
 					$we_doc->setElement("origwidth", $we_size[0], 'attrib');

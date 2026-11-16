@@ -177,7 +177,7 @@ class we_workflow_documentStep extends we_workflow_base{
 				$this->Status = self::STATUS_APPROVED;
 			} else {
 				$num = $this->findNumOfFinishedTasks();
-				if($num == count($this->tasks)){
+				if($num == we_compat_count($this->tasks)){
 					$status = true;
 					foreach($this->tasks as $v){
 						$status &= ($v->Status == we_workflow_documentTask::STATUS_APPROVED);
@@ -223,7 +223,7 @@ class we_workflow_documentStep extends we_workflow_base{
 				$this->Status = self::STATUS_APPROVED;
 			} else {
 				$num = $this->findNumOfFinishedTasks();
-				if($num == count($this->tasks)){
+				if($num == we_compat_count($this->tasks)){
 					$status = true;
 					foreach($this->tasks as $v){
 						$status = $status && ($v->Status == we_workflow_documentTask::STATUS_APPROVED ? true : false);
@@ -277,7 +277,7 @@ class we_workflow_documentStep extends we_workflow_base{
 	}
 
 	function findTaskByUser($uID){
-		for($i = 0; $i < count($this->tasks); $i++){
+		for($i = 0; $i < we_compat_count($this->tasks); $i++){
 			$workflowTask = new we_workflow_task($this->tasks[$i]->workflowTaskID);
 			if($workflowTask->userID == $uID){
 				return $i;
@@ -288,7 +288,7 @@ class we_workflow_documentStep extends we_workflow_base{
 
 	function findNumOfFinishedTasks(){
 		$num = 0;
-		for($i = 0; $i < count($this->tasks); $i++){
+		for($i = 0; $i < we_compat_count($this->tasks); $i++){
 			if($this->tasks[$i]->Status != 0){
 				$num++;
 			}

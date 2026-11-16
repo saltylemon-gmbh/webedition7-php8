@@ -355,7 +355,7 @@ function doUnload() {
 		);
 
 		$content = array();
-		if(count($fields) > 0){
+		if(we_compat_count($fields) > 0){
 			$i = 0;
 			foreach(array_keys($fields) as $name){
 				list($valpre, $valpost) = $this->_getIndexOfValues($values, $name);
@@ -842,9 +842,9 @@ function doUnload() {
 
 		if($this->step == 1){
 			$this->_fillFiles();
-			if(count($this->files) == 0){
+			if(we_compat_count($this->files) == 0){
 				$importDirectory = rtrim(rtrim($_SERVER['DOCUMENT_ROOT'], '/') . $this->from, '/');
-				if(count(scandir($importDirectory)) <= 2){
+				if(we_compat_count(scandir($importDirectory)) <= 2){
 					return we_html_element::jsElement('alert(\'' . addslashes(g_l('importFiles', '[emptyDir]')) . '\');top.close()');
 				}
 				return we_html_element::jsElement('alert(\'' . addslashes(g_l('importFiles', '[noFiles]')) . '\');top.close();');
@@ -1067,7 +1067,7 @@ function doUnload() {
 		// replace hrefs
 		preg_match_all('/(<[^>]+href=["\']?)([^"\' >]+)([^"\'>]?[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$orig_href = $regs[2][$i];
 				$new_href = self::_makeAbsolutePath($orig_href, $sourcePath, $parentPath);
 				if($new_href != $orig_href){
@@ -1079,7 +1079,7 @@ function doUnload() {
 		// replace src (same as href!!)
 		preg_match_all('/(<[^>]+src=["\']?)([^"\' >]+)([^"\'>]?[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$orig_href = $regs[2][$i];
 				$new_href = self::_makeAbsolutePath($orig_href, $sourcePath, $parentPath);
 				if($new_href != $orig_href){
@@ -1091,12 +1091,12 @@ function doUnload() {
 		// url() in styles with style=""
 		preg_match_all('/(<[^>]+style=")([^"]+)("[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$style = $regs[2][$i];
 				$newStyle = $style;
 				preg_match_all('/(url\(\'?)([^\'\)]+)(\'?\))/i', $style, $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[2]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[2]); $z++){
 						$orig_url = $regs2[2][$z];
 						$new_url = self::_makeAbsolutePath($orig_url, $sourcePath, $parentPath);
 						if($orig_url != $new_url){
@@ -1114,12 +1114,12 @@ function doUnload() {
 		// url() in styles with style=''
 		preg_match_all('/(<[^>]+style=\')([^\']+)(\'[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$style = $regs[2][$i];
 				$newStyle = $style;
 				preg_match_all('/(url\("?)([^"\)]+)("?\))/i', $style, $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[2]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[2]); $z++){
 						$orig_url = $regs2[2][$z];
 						$new_url = self::_makeAbsolutePath($orig_url, $sourcePath, $parentPath);
 						if($orig_url != $new_url){
@@ -1137,14 +1137,14 @@ function doUnload() {
 		// url() in style tags
 		preg_match_all('/(<style[^>]*>)(.*)(<\/style>)/isU', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$style = $regs[2][$i];
 				$newStyle = $style;
 				// url() in styles with style=''
 				preg_match_all(
 					'/(url\([\'"]?)([^\'"\)]+)([\'"]?\))/iU', $style, $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[2]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[2]); $z++){
 						$orig_url = $regs2[2][$z];
 						$new_url = self::_makeAbsolutePath($orig_url, $sourcePath, $parentPath);
 						if($orig_url != $new_url){
@@ -1230,10 +1230,10 @@ function doUnload() {
 		preg_match_all('/<link ([^>]+)>/i', $templateCode, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
 			$regs2 = array();
-			for($i = 0; $i < count($regs[1]); $i++){
+			for($i = 0; $i < we_compat_count($regs[1]); $i++){
 				preg_match_all('/([^= ]+)=[\'"]?([^\'" ]+)[\'"]?/is', $regs[1][$i], $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[1]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[1]); $z++){
 						$attribs[$regs2[1][$z]] = $regs2[2][$z];
 					}
 					if(isset($attribs['rel']) && $attribs['rel'] === 'stylesheet'){
@@ -1250,7 +1250,7 @@ function doUnload() {
 		// replace external js scripts
 		preg_match_all('/<script ([^>]+)>.*<\/script>/isU', $templateCode, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[1]); $i++){
+			for($i = 0; $i < we_compat_count($regs[1]); $i++){
 				preg_match('/src=["\']?([^"\']+)["\']?/is', $regs[1][$i], $regs2);
 				if($regs2 != null){
 					$id = path_to_id($regs2[1]);
@@ -1417,7 +1417,7 @@ function doUnload() {
 		$regs = $regs2 = array();
 		preg_match_all('/(<[^>]+href=["\']?)([^"\' >]+)([^"\'>]?[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$orig_href = $regs[2][$i];
 				$new_href = self::_makeInternalLink($orig_href);
 				if($new_href != $orig_href){
@@ -1429,7 +1429,7 @@ function doUnload() {
 		// replace src (same as href!!)
 		preg_match_all('/(<[^>]+src=["\']?)([^"\' >]+)([^"\'>]?[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$orig_href = $regs[2][$i];
 				$new_href = self::_makeInternalLink($orig_href);
 				if($new_href != $orig_href){
@@ -1441,12 +1441,12 @@ function doUnload() {
 		// url() in styles with style=""
 		preg_match_all('/(<[^>]+style=")([^"]+)("[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$style = $regs[2][$i];
 				$newStyle = $style;
 				preg_match_all('/(url\(\'?)([^\'\)]+)(\'?\))/i', $style, $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[2]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[2]); $z++){
 						$orig_url = $regs2[2][$z];
 						$new_url = self::_makeInternalLink($orig_url);
 						if($orig_url != $new_url){
@@ -1464,12 +1464,12 @@ function doUnload() {
 		// url() in styles with style=''
 		preg_match_all('/(<[^>]+style=\')([^\']+)(\'[^>]*>)/i', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$style = $regs[2][$i];
 				$newStyle = $style;
 				preg_match_all('/(url\("?)([^"\)]+)("?\))/i', $style, $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[2]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[2]); $z++){
 						$orig_url = $regs2[2][$z];
 						$new_url = self::_makeInternalLink($orig_url);
 						if($orig_url != $new_url){
@@ -1487,13 +1487,13 @@ function doUnload() {
 		// url() in style tags
 		preg_match_all('/(<style[^>]*>)(.*)(<\/style>)/isU', $content, $regs, PREG_PATTERN_ORDER);
 		if($regs != null){
-			for($i = 0; $i < count($regs[2]); $i++){
+			for($i = 0; $i < we_compat_count($regs[2]); $i++){
 				$style = $regs[2][$i];
 				$newStyle = $style;
 				// url() in styles with style=''
 				preg_match_all('/(url\([\'"]?)([^\'"\)]+)([\'"]?\))/iU', $style, $regs2, PREG_PATTERN_ORDER);
 				if($regs2 != null){
-					for($z = 0; $z < count($regs2[2]); $z++){
+					for($z = 0; $z < we_compat_count($regs2[2]); $z++){
 						$orig_url = $regs2[2][$z];
 						$new_url = self::_makeInternalLink($orig_url);
 						if($orig_url != $new_url){

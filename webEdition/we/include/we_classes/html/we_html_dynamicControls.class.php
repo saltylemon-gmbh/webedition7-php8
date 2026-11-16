@@ -77,7 +77,7 @@ class we_html_dynamicControls{
 		// Build array of all groups
 		foreach(array_keys($groups) as $groups_key){
 			// Filter out groups not to be shown
-			$count_filters = count($filter);
+			$count_filters = we_compat_count($filter);
 			$show_group = true;
 
 			// Check, if current group is in groups not to be shown
@@ -161,7 +161,7 @@ function toggle_all() {
 		$content = $this->js_fold_checkbox_groups($groups, $filter, $use_with_user_module);
 
 		// Count the number of groups to be displayed
-		$visible_groups = count($groups) - count($filter);
+		$visible_groups = we_compat_count($groups) - we_compat_count($filter);
 
 		// Initialize the counter for number of seperators being painted later
 		$seperator_counter = 0;
@@ -169,7 +169,7 @@ function toggle_all() {
 		// Go through all groups to be displayed
 		foreach($groups as $groups_key => $groups_value){
 			// Filter out groups not to be shown
-			$count_filters = count($filter);
+			$count_filters = we_compat_count($filter);
 			$show_group = true;
 
 			// Check, if current group is in groups not to be shown
@@ -294,7 +294,7 @@ function toggle_all() {
 		$content = $this->js_fold_checkbox_groups($groups, $filter, $use_with_user_module);
 
 		// Count the number of groups to be displayed
-		$visible_groups = count($groups) - count($filter);
+		$visible_groups = we_compat_count($groups) - we_compat_count($filter);
 
 		// Initialize the counter for number of seperators being painted later
 		$seperator_counter = 0;
@@ -302,7 +302,7 @@ function toggle_all() {
 		// Go through all groups to be displayed
 		foreach($groups as $groups_key => $groups_value){
 			// Filter out groups not to be shown
-			$count_filters = count($filter);
+			$count_filters = we_compat_count($filter);
 			$show_group = true;
 
 			// Check, if current group is in groups not to be shown
@@ -386,7 +386,7 @@ function toggle_all() {
 	<td style="text-align:left;vertical-align:top;padding-bottom:15px;"><span  id="headline_' . $i . '" class="weMultiIconBoxHeadline">' . $c["headline"] . '</span></td>
 	<td class="defaultfont">' . $c["html"] . '</td>
 </tr>';
-					if($i < (count($multiboxes[$groups_key]) - 1) && (!isset($c["noline"]))){
+					if($i < (we_compat_count($multiboxes[$groups_key]) - 1) && (!isset($c["noline"]))){
 						$contentTable[$main_titles[$groups_key]] .= '<tr><td colspan="2"><div style="border-top: 1px solid #AFB0AF;margin:10px 0 10px 0;clear:both;"></div></td></tr>';
 					}
 				}

@@ -43,7 +43,7 @@ weSearch.conf = {
 	we_transaction: "' . ($this->Model?$this->Model->transaction:0) . '",
 	editorBodyFrame : window,
 	ajaxURL: WE().consts.dirs.WEBEDITION_DIR+"rpc.php",
-	rows: ' . (isset($_REQUEST['searchFields' . we_search_view::SEARCH_DOCLIST]) ? count($_REQUEST['searchFields' . we_search_view::SEARCH_DOCLIST]) - 1 : 0) . ',
+	rows: ' . (isset($_REQUEST['searchFields' . we_search_view::SEARCH_DOCLIST]) ? we_compat_count($_REQUEST['searchFields' . we_search_view::SEARCH_DOCLIST]) - 1 : 0) . ',
 	tab: 0,
 	modelClassName: "placeholder",
 	modelID: "placeholder",
@@ -206,7 +206,7 @@ WE().consts.g_l.weSearch = {
 		$currentSetView = $this->Model->getProperty('currentSetView');
 		$we_PathLength = 30;
 
-		$resultCount = count($result);
+		$resultCount = we_compat_count($result);
 		$content = array();
 
 		for($f = 0; $f < $resultCount; $f++){
@@ -300,7 +300,7 @@ WE().consts.g_l.weSearch = {
 
 				$defined_fields = we_metadata_metaData::getDefinedMetaDataFields();
 				$metafields = array();
-				$fieldcount = min(6, count($defined_fields));
+				$fieldcount = min(6, we_compat_count($defined_fields));
 				for($i = 0; $i < $fieldcount; $i++){
 					$tagName = $defined_fields[$i]["tag"];
 
@@ -349,7 +349,7 @@ WE().consts.g_l.weSearch = {
 		foreach($content as $i => $c){
 			$out .= '<div style="margin-left:0px" class="defaultfont">' . (!empty($c["html"]) ? $c["html"] : "") . '</div>';
 
-			if($i < (count($content) - 1)){
+			if($i < (we_compat_count($content) - 1)){
 				$out .= '<div style="border-top: 1px solid #AFB0AF;margin:10px 0 10px 0;clear:both;"></div>';
 			}
 		}

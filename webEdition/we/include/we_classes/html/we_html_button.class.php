@@ -120,7 +120,7 @@ abstract class we_html_button{
 
 		restart:
 		$all = explode(':', $name, 2);
-		list($type, $names) = count($all) == 1 ? array('', '') : $all;
+		list($type, $names) = we_compat_count($all) == 1 ? array('', '') : $all;
 		// Check if the button is a text button or an image button
 		$value = '';
 		if($on_click){
@@ -160,7 +160,7 @@ abstract class we_html_button{
 				//get name for title
 				list($name, $names) = explode(',', $names, 2);
 				$fas = explode(',', $names);
-				if(count($fas) > 1){
+				if(we_compat_count($fas) > 1){
 					$class.=' multiicon';
 				}
 				$value = '';

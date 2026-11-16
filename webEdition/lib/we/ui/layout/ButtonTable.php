@@ -73,7 +73,7 @@ class we_ui_layout_ButtonTable extends we_ui_layout_Table{
 		if($this->getHorizontalPadding()){
 			foreach($this->_cellHTML as $rowIndex => $cols){
 				foreach(array_keys($cols) as $colIndex){
-					$columns = count($cols) - 1;
+					$columns = we_compat_count($cols) - 1;
 					if($columns !== $colIndex){
 						$this->setCellAttributes(array('style' => 'padding-right:' . $this->getHorizontalPadding() . 'px'), $colIndex, $rowIndex);
 					}

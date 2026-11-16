@@ -262,7 +262,7 @@ class we_ui_layout_HeadlineIconTable extends we_ui_abstract_AbstractElement{
 
 			$rowHTML = '<div style="margin-left:' . $this->_marginLeft . 'px" id="div_' . $this->_id . '_' . $i . '">' . $row->getHTML() . '</div>' . (($client->getBrowser() == we_ui_Client::kBrowserIE) ? '<br>' : '');
 			$html .= $rowHTML;
-			if($i < (count($this->_rows) - 1) && ($row->hasLine())){
+			if($i < (we_compat_count($this->_rows) - 1) && ($row->hasLine())){
 				$html .= '<div class="we_ui_layout_HeadlineIconTable_Rule"></div>';
 			} else {
 				$html .= '<div class="we_ui_layout_HeadlineIconTable_Space"></div>';

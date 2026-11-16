@@ -554,9 +554,9 @@ class we_object extends we_document{
 
 		$t = array();
 		$i = 0;
-		$position = count($sort);
+		$position = we_compat_count($sort);
 		foreach($sort as $ident => $identpos){
-			if($ident == $identifier && $i < count($sort) - 1){
+			if($ident == $identifier && $i < we_compat_count($sort) - 1){
 				$position = $i;
 			}
 			if($i == $position + 1){
@@ -579,9 +579,9 @@ class we_object extends we_document{
 
 		$t = array();
 		$i = 0;
-		$position = count($reversed);
+		$position = we_compat_count($reversed);
 		foreach($reversed as $ident => $identpos){
-			if($ident == $identifier && $i < count($reversed) - 1){
+			if($ident == $identifier && $i < we_compat_count($reversed) - 1){
 				$position = $i;
 			}
 			if($i == $position + 1){
@@ -622,14 +622,14 @@ class we_object extends we_document{
 					$t[$ident] = $identpos;
 				} elseif($pos == $identpos){
 					$t[$ident] = $identpos;
-					$t[$identifier] = count($sort);
+					$t[$identifier] = we_compat_count($sort);
 				} elseif($pos < $identpos){
 					$t[$ident] = $identpos;
 				}
 			}
 			$sort = $t;
 		} else {
-			$sort[$identifier] = count($sort);
+			$sort[$identifier] = we_compat_count($sort);
 		}
 		$this->setElement("we_sort", $sort);
 	}
@@ -667,7 +667,7 @@ class we_object extends we_document{
 				$sort[$ident] --;
 			}
 		}
-		$this->setElement("Sortgesamt", count($sort));
+		$this->setElement("Sortgesamt", we_compat_count($sort));
 ### end move elements ####
 
 		$this->setElement("we_sort", ($sort ? : array()));
@@ -755,7 +755,7 @@ class we_object extends we_document{
 				$regs = $vals = array();
 				$all = $this->DB_WE->table_names(OBJECT_X_TABLE . '%');
 				$count = 0;
-				while($count < count($all)){
+				while($count < we_compat_count($all)){
 					if($all[$count]["table_name"] != OBJECT_FILES_TABLE && $all[$count]["table_name"] != OBJECT_FILES_TABLE){
 						if(preg_match('/^(.+)_(\d+)$/', $all[$count]["table_name"], $regs)){
 							if($this->ID != $regs[2]){
@@ -873,7 +873,7 @@ class we_object extends we_document{
 				$vals = array();
 				$all = $this->DB_WE->table_names(OBJECT_X_TABLE . "%");
 				$count = 0;
-				while($count < count($all)){
+				while($count < we_compat_count($all)){
 					if($all[$count]['table_name'] != OBJECT_FILES_TABLE && $all[$count]['table_name'] != OBJECT_FILES_TABLE){
 						if(preg_match('/^(.+)_(\d+)$/', $all[$count]['table_name'], $regs)){
 							if(($path = f('SELECT Path FROM ' . OBJECT_TABLE . ' WHERE ID=' . intval($regs[2]), '', $this->DB_WE))){
@@ -1790,7 +1790,7 @@ class we_object extends we_document{
 		$newTmplArr = $newDefaultArr = $newArr = array();
 
 //    check if workspace exists - correct templates if neccessary !!
-		for($i = 0; $i < count($arr); $i++){
+		for($i = 0; $i < we_compat_count($arr); $i++){
 			if(we_base_file::isWeFile($arr[$i], FILE_TABLE, $this->DB_WE)){
 				$newArr[] = $arr[$i];
 				if(in_array($arr[$i], $defaultArr)){
@@ -1892,7 +1892,7 @@ class we_object extends we_document{
 		$workspaces = explode(',', trim($this->Workspaces, ','));
 		$defaultWorkspaces = explode(',', trim($this->DefaultWorkspaces, ','));
 		$Templates = explode(',', trim($this->Templates, ','));
-		for($i = 0; $i < count($workspaces); $i++){
+		for($i = 0; $i < we_compat_count($workspaces); $i++){
 			if($workspaces[$i] == $id){
 				unset($workspaces[$i]);
 				if(in_array($id, $defaultWorkspaces)){
@@ -1935,10 +1935,10 @@ class we_object extends we_document{
 				$this->CSS = $vals[$name];
 			}
 			if(isset($vals[$name]) && is_array($vals[$name])){
-				$this->setElement($name . "count", ((!empty($vals[$name]["meta"])) ? (count($vals[$name]["meta"]) - 1) : 0));
+				$this->setElement($name . "count", ((!empty($vals[$name]["meta"])) ? (we_compat_count($vals[$name]["meta"]) - 1) : 0));
 				if(isset($vals[$name]["meta"]) && is_array($vals[$name]["meta"])){
 					$keynames = array_keys($vals[$name]["meta"]);
-					for($ll = 0; $ll <= count($vals[$name]["meta"]); $ll++){
+					for($ll = 0; $ll <= we_compat_count($vals[$name]["meta"]); $ll++){
 						$this->setElement($name . "defaultkey" . $ll, (isset($keynames[$ll]) ? $keynames[$ll] : ""));
 						$this->setElement($name . "defaultvalue" . $ll, (isset($keynames[$ll]) ? $vals[$name]["meta"][$keynames[$ll]] : ""));
 					}
@@ -2044,13 +2044,13 @@ class we_object extends we_document{
 		if($name === 'Templates_0'){
 			$this->Templates = "";
 			$wsp = makeArrayFromCSV($this->Workspaces);
-			$cnt = count($wsp);
+			$cnt = we_compat_count($wsp);
 			for($i = 0; $i < $cnt; $i++){
 				$this->Templates .= we_base_request::_(we_base_request::INT, "we_" . $this->Name . "_Templates_" . $i) . ',';
 			}
 			$this->Templates = trim($this->Templates, ',');
 			$this->DefaultWorkspaces = '';
-			for($i = 0; $i < count($wsp); $i++){
+			for($i = 0; $i < we_compat_count($wsp); $i++){
 				if(we_base_request::_(we_base_request::INT, 'we_' . $this->Name . '_DefaultWorkspaces_' . $i) !== false){
 					$this->DefaultWorkspaces .= $wsp[$i] . ',';
 				}
@@ -2222,7 +2222,7 @@ class we_object extends we_document{
 	function registerMediaLinks($temp = false, $linksReady = false){// FIXME: publish is obsolete for classes
 		$serializedArray = is_array($this->SerializedArray) ? $this->SerializedArray : array();
 		foreach($serializedArray as $k => $v){
-			if(count(($typeName = explode('_', $k, 2))) > 1){
+			if(we_compat_count(($typeName = explode('_', $k, 2))) > 1){
 				switch($typeName[0]){
 					case 'binary':
 					case 'flashmovie':

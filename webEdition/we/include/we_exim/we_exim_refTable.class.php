@@ -159,7 +159,7 @@ class we_exim_refTable{
 
 	function getLast(){
 		if($this->Storage){
-			return $this->Storage[count($this->Storage) - 1];
+			return $this->Storage[we_compat_count($this->Storage) - 1];
 		}
 		return null;
 	}
@@ -178,7 +178,7 @@ class we_exim_refTable{
 	}
 
 	public function getCount(){
-		return count($this->Storage);
+		return we_compat_count($this->Storage);
 	}
 
 	function getNewOwnerID($id){

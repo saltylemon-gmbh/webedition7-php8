@@ -65,7 +65,7 @@ WE().consts.g_l.versions={
 	deleteVersions:"' . g_l('versions', '[deleteVersions]') . '",
 	notChecked: "' . we_message_reporting::prepareMsgForJS(g_l('versions', '[notChecked]')) . '",
 };
-var rows = ' . (isset($_REQUEST['searchFields']) ? count($_REQUEST['searchFields']) - 1 : 0) . ';
+var rows = ' . (isset($_REQUEST['searchFields']) ? we_compat_count($_REQUEST['searchFields']) - 1 : 0) . ';
 var transaction="' . $GLOBALS['we_transaction'] . '";
 var doc={
 	ID:' . intval($GLOBALS['we_doc']->ID) . ',
@@ -117,7 +117,7 @@ var searchClass={
 	<td>' . we_class::hiddenTrans() . '</td>
 </tr>';
 
-		for($i = 0; $i < count($currentSearchFields); $i++){
+		for($i = 0; $i < we_compat_count($currentSearchFields); $i++){
 
 			$button = we_html_button::create_button(we_html_button::TRASH, "javascript:delRow(" . $i . ");", true, "", "", "", "", false);
 			$search = we_html_tools::htmlSelect("search[" . $i . "]", $this->searchclass->getModFields(), 1, (isset($currentSearch[$i]) ? $currentSearch[$i] : ""), false, array('class' => "defaultfont", 'style' => "width:190px;", 'id' => 'search[' . $i . ']'));
@@ -297,7 +297,7 @@ var searchClass={
 		$where = $this->searchclass->getWhere($this->Model);
 
 		$versions = we_versions_version::loadVersionsOfId($id, $table, $where);
-		$resultCount = count($versions);
+		$resultCount = we_compat_count($versions);
 		$_SESSION['weS']['versions']['foundItems'] = $resultCount;
 
 		if($resultCount > 0){
@@ -462,7 +462,7 @@ var searchClass={
 
 		$out = '<table cellpadding="5" style="width:100%" id="contentTable">';
 
-		$anz = count($content);
+		$anz = we_compat_count($content);
 		$x = $searchstart + $anzahl;
 
 		if($x > $anz){

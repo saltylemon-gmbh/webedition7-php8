@@ -134,14 +134,14 @@ class we_search_exp extends we_search_base{
 						$array[$ident][] = '';
 						break;
 					default :
-						$count = count($array[$ident]) - 1;
+						$count = we_compat_count($array[$ident]) - 1;
 						$array[$ident][$count] .= $word;
 				}
 				$word = '';
 			}
 		}
 
-		$array[$ident][count($array[$ident]) - 1] .= $word;
+		$array[$ident][we_compat_count($array[$ident]) - 1] .= $word;
 
 		return $array;
 	}
@@ -264,7 +264,7 @@ class we_search_exp extends we_search_base{
 			$word = array();
 			$conditions = array();
 			foreach($token as $op){
-				if(count($op) < 3){
+				if(we_compat_count($op) < 3){
 					$word[] = ' ' . $op['operand1'] . ' ';
 				} else {
 					$word[] = $op['operand1'] . ' ' . $op['operator'] . ' "' . addslashes($op['operand2']) . '"';

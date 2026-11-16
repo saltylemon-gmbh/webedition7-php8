@@ -174,12 +174,12 @@ _currentEditorRootFrame.frames[2].reloadContent = true;');
 	}
 
 	private static function findIfEnd($tags, $nr){
-		if($nr == count($tags)){
+		if($nr == we_compat_count($tags)){
 			return -1;
 		}
 		$foo = array();
 		$regs = array();
-		for($i = $nr; $i < count($tags); $i++){
+		for($i = $nr; $i < we_compat_count($tags); $i++){
 			if(preg_match('%<(/?)we:if([[:alpha:]]+)( *[[:alpha:]]+ *= *"[^"]*")* */?>?%i', $tags[$i], $regs)){
 				if($regs[1] != '/'){
 					$foo[$regs[2]] = isset($foo[$regs[2]]) ? $foo[$regs[2]] + 1 : 1;
@@ -198,7 +198,7 @@ _currentEditorRootFrame.frames[2].reloadContent = true;');
 	}
 
 	private static function checkElsetags($tags){
-		for($i = 0; $i < count($tags); $i++){
+		for($i = 0; $i < we_compat_count($tags); $i++){
 			if(strpos($tags[$i], '<we:else') !== false){
 				$ifStart = self::findIfStart($tags, $i);
 				if($ifStart == -1){
@@ -592,7 +592,7 @@ we_templateInit();?>';
 			$path[$id] = $data[1];
 		}
 
-		return array(count($elems), we_html_tools::htmlFormElementTable($this->htmlSelect('TemplateUsedTemplates', $path, 1, '', false, array('style' => 'margin-right: 20px;')), '', 'left', 'defaultfont', '', we_html_button::create_button(we_html_button::EDIT, "javascript:WE().layout.weEditorFrameController.openDocument('" . FILE_TABLE . "', document.we_form.elements['TemplateUsedTemplates'].value, '" . we_base_ContentTypes::WEDOCUMENT . "');") .
+		return array(we_compat_count($elems), we_html_tools::htmlFormElementTable($this->htmlSelect('TemplateUsedTemplates', $path, 1, '', false, array('style' => 'margin-right: 20px;')), '', 'left', 'defaultfont', '', we_html_button::create_button(we_html_button::EDIT, "javascript:WE().layout.weEditorFrameController.openDocument('" . FILE_TABLE . "', document.we_form.elements['TemplateUsedTemplates'].value, '" . we_base_ContentTypes::WEDOCUMENT . "');") .
 				we_html_button::create_button(we_html_button::VIEW, "javascript:top.openBrowser(document.we_form.elements['TemplateUsedTemplates'].value);")
 		));
 	}
@@ -618,7 +618,7 @@ we_templateInit();?>';
 			$path[$id] = $data[1];
 		}
 
-		return array(count($elems), we_html_tools::htmlFormElementTable($this->htmlSelect('TemplateUsedByTemplates', $path, 1, '', false, array('style' => 'margin-right: 20px;')), '', 'left', 'defaultfont', '', we_html_button::create_button(we_html_button::EDIT, "javascript:WE().layout.weEditorFrameController.openDocument('" . TEMPLATES_TABLE . "', document.we_form.elements['TemplateUsedByTemplates'].value, '" . we_base_ContentTypes::TEMPLATE . "');") .
+		return array(we_compat_count($elems), we_html_tools::htmlFormElementTable($this->htmlSelect('TemplateUsedByTemplates', $path, 1, '', false, array('style' => 'margin-right: 20px;')), '', 'left', 'defaultfont', '', we_html_button::create_button(we_html_button::EDIT, "javascript:WE().layout.weEditorFrameController.openDocument('" . TEMPLATES_TABLE . "', document.we_form.elements['TemplateUsedByTemplates'].value, '" . we_base_ContentTypes::TEMPLATE . "');") .
 				we_html_button::create_button(we_html_button::VIEW, "javascript:top.openBrowser(document.we_form.elements['TemplateUsedByTemplates'].value);")
 		));
 	}

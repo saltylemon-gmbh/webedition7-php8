@@ -424,7 +424,7 @@ abstract class we_textContentDocument extends we_textDocument{
 			$cf[] = $parent;
 			$parent = str_replace('\\', '/', dirname($parent));
 		}
-		for($i = (count($cf) - 1); $i >= 0; $i--){
+		for($i = (we_compat_count($cf) - 1); $i >= 0; $i--){
 			we_base_file::createLocalFolderByPath($cf[$i]);
 		}
 		$doc = $this->i_getDocumentToSave();

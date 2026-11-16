@@ -90,7 +90,7 @@ function we_tag_customerResetPassword(array $attribs, $content = '', $internal =
 		default:
 			return parseError('no type set');
 		case 'direct':
-			if(count($required) < 2){
+			if(we_compat_count($required) < 2){
 				return parseError('For security reasons: in direct mode, attribute <b>required</b> needs at least two different fields!');
 			}
 			if(!checkPwds($pwdRegex) || !($uid = checkRequired($required, $loadFields))){
@@ -105,7 +105,7 @@ function we_tag_customerResetPassword(array $attribs, $content = '', $internal =
 			break;
 		case 'email'://no preset password
 		case 'emailPassword'://preset Password
-			if(count($required) < 1){
+			if(we_compat_count($required) < 1){
 				return parseError('For security reasons: in email mode, attribute <b>required</b> needs at least one field!');
 			}
 			$customerEmailField = weTag_getAttribute('customerEmailField', $attribs, '', we_base_request::STRING);

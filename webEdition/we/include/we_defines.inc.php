@@ -22,10 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
 require_once($_SERVER['DOCUMENT_ROOT'] . '/webEdition/we/include/conf/we_conf.inc.php');
-//PHP 8.1 changed the mysqli default to throw mysqli_sql_exception on errors - webEdition expects the old error handling (return false)
-if(function_exists('mysqli_report')){
-	mysqli_report(MYSQLI_REPORT_OFF);
-}
+//PHP 8 compatibility layer (polyfills, mysqli error mode) - must be available before anything else
+require_once(__DIR__ . '/fixOldPhp.inc.php');
 
 define('SERIALIZE_PHP', 'serialize');
 define('SERIALIZE_JSON', 'json');

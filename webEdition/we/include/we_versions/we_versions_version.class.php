@@ -1250,7 +1250,7 @@ class we_versions_version{
 									break;
 								case 'documentScheduler':
 //TODO: imi: check if count() is ok (do we allways have two arrays?)
-									if(count($document['schedArr']) != count($lastEntryField)){
+									if(we_compat_count($document['schedArr']) != we_compat_count($lastEntryField)){
 										$diff['schedArr'] = true;
 									} elseif(!empty($document['schedArr'])){
 										$newData = $document['schedArr'];
@@ -1571,7 +1571,7 @@ class we_versions_version{
 // create old folder if it does not exists
 					$folders = explode('/', $resetArray["Path"]);
 					foreach($folders as $k => $v){
-						if($k != 0 && $k != (count($folders) - 1)){
+						if($k != 0 && $k != (we_compat_count($folders) - 1)){
 
 							$parentID = (isset($_SESSION['weS']['versions']['lastPathID'])) ? $_SESSION['weS']['versions']['lastPathID'] : 0;
 							$folder = (defined('OBJECT_FILES_TABLE') && addTblPrefix(stripTblPrefix($resetArray['documentTable'])) == OBJECT_FILES_TABLE ?

@@ -56,6 +56,8 @@ if(!is_readable('./webEdition/we/include/conf/we_conf.inc.php')){
 if(!is_readable('./webEdition/we/include/conf/we_conf_global.inc.php')){
 	copy('./webEdition/we/include/conf/we_conf_global.inc.php.default', './webEdition/we/include/conf/we_conf_global.inc.php');
 }
+//load an already written config first (from step 8 on), so the defaults below don't collide with it ("Constant already defined")
+require_once './webEdition/we/include/conf/we_conf.inc.php';
 if(!defined('DB_CONNECT')){
 	define('DB_CONNECT', 'mysqli_connect');
 }

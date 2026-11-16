@@ -216,7 +216,7 @@ EO_SCRIPT;
 
 		$select = we_html_element::htmlHiddens(array(
 				$name . 'Control' => we_base_request::_(we_base_request::RAW, $name . 'Control', 0),
-				$name . 'Count' => (isset($data) ? count($data) : '0')
+				$name . 'Count' => (isset($data) ? we_compat_count($data) : '0')
 			)) .
 			($headline ? '<div class="defaultfont">' . $headline . '</div>' : '') .
 			'<div id="' . $name . 'MultiEdit" style="overflow:auto;background-color:white;padding:5px;width:' . $this->width . 'px; height: 120px; border: #AAAAAA solid 1px;margin-bottom:5px;"></div>' .

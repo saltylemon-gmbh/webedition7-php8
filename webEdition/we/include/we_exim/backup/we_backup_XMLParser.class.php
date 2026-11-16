@@ -184,7 +184,7 @@ class we_backup_XMLParser{
 	}
 
 	function next(){
-		if($this->Handle < (count($this->Nodes) - 1)){
+		if($this->Handle < (we_compat_count($this->Nodes) - 1)){
 			$this->Handle++;
 		} else {
 			return null;

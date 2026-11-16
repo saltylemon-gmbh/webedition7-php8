@@ -141,7 +141,7 @@ class we_helpers_mail extends Zend_Mail{
 		}
 
 
-		if(is_array($to) && count($to) > 0){
+		if(is_array($to) && we_compat_count($to) > 0){
 			foreach($to as $_to){
 				$_to = $this->parseEmailUser($_to);
 				$this->addTo($_to['email'], $_to['name']);
@@ -151,7 +151,7 @@ class we_helpers_mail extends Zend_Mail{
 			$this->addTo($_to['email'], $_to['name']);
 		}
 
-		if(is_array($reply) && count($reply) > 0){
+		if(is_array($reply) && we_compat_count($reply) > 0){
 			foreach($reply as $_reply){
 				$_reply = $this->parseEmailUser($_reply);
 				$this->setReplyTo($_reply['email'], $_reply['name']);
@@ -173,7 +173,7 @@ class we_helpers_mail extends Zend_Mail{
 	}
 
 	public function setCC($toCC){
-		if(is_array($toCC) && count($toCC) > 0){
+		if(is_array($toCC) && we_compat_count($toCC) > 0){
 			foreach($toCC as $_toCC){
 				$_toCC = $this->parseEmailUser($_toCC);
 				$this->addCc($_toCC['email'], $_toCC['name']);
@@ -230,7 +230,7 @@ class we_helpers_mail extends Zend_Mail{
 	}
 
 	public function addAddressList($list){
-		if(is_array($list) && count($list) > 0){
+		if(is_array($list) && we_compat_count($list) > 0){
 			foreach($list as $_to){
 				$_to = $this->parseEmailUser($_to);
 				$this->addTo($_to['email'], $_to['name']);
@@ -420,7 +420,7 @@ class we_helpers_mail extends Zend_Mail{
 	 * @param Array $vars
 	 */
 	public function setClassVars($vars){
-		if(is_array($vars) && count($vars) > 0){
+		if(is_array($vars) && we_compat_count($vars) > 0){
 			foreach($vars as $var => $val){
 				$this->set($var, $val);
 			}

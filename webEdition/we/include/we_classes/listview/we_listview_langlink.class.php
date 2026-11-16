@@ -188,7 +188,7 @@ class we_listview_langlink extends we_listview_base{
 		}
 		$this->foundlinks = $tmpFoundlinks;
 
-		$this->anz_all = count($this->foundlinks);
+		$this->anz_all = we_compat_count($this->foundlinks);
 		$this->anz = $this->anz_all;
 		$this->count = 0;
 	}

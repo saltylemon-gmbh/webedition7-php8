@@ -45,7 +45,7 @@ function we_tag_listdir(array $attribs){
 		$GLOBALS['lv']->Path = $we_locfile['Path'];
 		$GLOBALS['we_position']['listdir'] = array(
 			'position' => $pos + 1,
-			'size' => count($files),
+			'size' => we_compat_count($files),
 			'field' => $we_locfile['Text'],
 			'id' => $we_locfile['ID'],
 			'path' => $we_locfile['Path']);

@@ -60,6 +60,41 @@ if(!function_exists('each')){
 
 }
 
+if(!function_exists('we_compat_count')){
+
+	/**
+	 * count() with PHP 7 semantics: PHP 8 throws a TypeError for non-countable values,
+	 * PHP 7 returned 0 for null and 1 for any other non-countable value.
+	 */
+	function we_compat_count($value, $mode = COUNT_NORMAL){
+		if(is_array($value) || $value instanceof Countable){
+			return count($value, $mode);
+		}
+		return $value === null ? 0 : 1;
+	}
+
+}
+
+if(!function_exists('we_compat_filter_string')){
+
+	/**
+	 * Replacement for filter_var($v, FILTER_SANITIZE_STRING [, FILTER_FLAG_NO_ENCODE_QUOTES]),
+	 * the filter is deprecated since PHP 8.1. Same behaviour: strip tags, encode ' and " as &#39; / &#34;.
+	 */
+	function we_compat_filter_string($value, $encodeQuotes = true){
+		if(PHP_VERSION_ID < 80100){
+			return filter_var($value, constant('FILTER_SANITIZE_STRING'), ($encodeQuotes ? 0 : FILTER_FLAG_NO_ENCODE_QUOTES));
+		}
+		if(is_array($value) || (is_object($value) && !method_exists($value, '__toString'))){
+			return false;
+		}
+		//the filter also treats "< tag" (whitespace after <) as a tag, strip_tags() does not
+		$value = strip_tags(preg_replace('/<\s+/', '<', (string) $value));
+		return $encodeQuotes ? str_replace(array("'", '"'), array('&#39;', '&#34;'), $value) : $value;
+	}
+
+}
+
 //PHP 8.1 changed the default to throw mysqli_sql_exception on errors - webEdition expects the old error handling
 if(function_exists('mysqli_report')){
 	mysqli_report(MYSQLI_REPORT_OFF);

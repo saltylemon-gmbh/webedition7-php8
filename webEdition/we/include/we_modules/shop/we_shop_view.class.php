@@ -443,7 +443,7 @@ function submitForm(target,action,method) {
 		</tr>';
 				}
 				// add custom fields
-				if(isset($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD]) && is_array($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD]) && count($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD])){
+				if(isset($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD]) && is_array($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD]) && we_compat_count($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD])){
 
 					$caField = '';
 					foreach($shopArticleObject[WE_SHOP_ARTICLE_CUSTOM_FIELD] as $key => $value){
@@ -755,7 +755,7 @@ function CalendarChanged(calObject) {
 						if(is_array($fields)){
 							foreach($fields as $field){
 								$fieldData = explode('=', $field);
-								if(is_array($fieldData) && count($fieldData) == 2){
+								if(is_array($fieldData) && we_compat_count($fieldData) == 2){
 									$customFieldsTmp[trim($fieldData[0])] = trim($fieldData[1]);
 								}
 							}
@@ -848,7 +848,7 @@ function CalendarChanged(calObject) {
 
 				asort($shopArticles);
 				$MAX_PER_PAGE = 10;
-				$AMOUNT_ARTICLES = count($shopArticles);
+				$AMOUNT_ARTICLES = we_compat_count($shopArticles);
 
 				$page = we_base_request::_(we_base_request::INT, 'page', 0);
 
@@ -948,7 +948,7 @@ function CalendarChanged(calObject) {
 					$model->initByID($id);
 					$variantData = we_base_variants::getVariantData($model, '-');
 
-					if(count($variantData) > 1){
+					if(we_compat_count($variantData) > 1){
 						foreach($variantData as $cur){
 							list($key) = each($cur);
 							if($key != '-'){

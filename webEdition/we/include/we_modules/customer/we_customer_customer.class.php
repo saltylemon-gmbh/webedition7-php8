@@ -165,13 +165,13 @@ class we_customer_customer extends we_base_model{
 		if(!isset($this->persistent_slots)){
 			return;
 		}
-		$sortarray = ($mysort ? makeArrayFromCSV($mysort) : range(0, count($this->persistent_slots) - 1));
+		$sortarray = ($mysort ? makeArrayFromCSV($mysort) : range(0, we_compat_count($this->persistent_slots) - 1));
 
-		if(count($sortarray) != count($this->persistent_slots)){
-			if(count($sortarray) == count($this->persistent_slots) - 1){
+		if(we_compat_count($sortarray) != we_compat_count($this->persistent_slots)){
+			if(we_compat_count($sortarray) == we_compat_count($this->persistent_slots) - 1){
 				$sortarray[] = max($sortarray) + 1;
 			} else {
-				$sortarray = range(0, count($this->persistent_slots) - 1);
+				$sortarray = range(0, we_compat_count($this->persistent_slots) - 1);
 			}
 		}
 		$orderedarray = array_combine($sortarray, $this->persistent_slots);

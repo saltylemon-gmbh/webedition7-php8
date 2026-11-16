@@ -481,7 +481,7 @@ class we_backup_object extends we_object{
 
 			$metas = array_keys($metadata['meta']);
 			$consider = array_diff($metas, $this->_ObjectBaseElements);
-			$consider = array_combine(range(0, count($consider) - 1), $consider);
+			$consider = array_combine(range(0, we_compat_count($consider) - 1), $consider);
 			$neworder = array();
 			foreach($order as $oval){
 				$zw = $this->getFieldPrefix($oval) . '_' . $oval;
@@ -491,13 +491,13 @@ class we_backup_object extends we_object{
 					t_e('warning', __METHOD__ . ' ' . $ctable . ' (' . $this->Text . ')  No Field-Prefix found in for ' . $oval);
 				}
 			}
-			if(count($neworder) != count($consider)){
-				if(count($neworder) > count($consider)){
+			if(we_compat_count($neworder) != we_compat_count($consider)){
+				if(we_compat_count($neworder) > we_compat_count($consider)){
 					$thedifference = array_diff($neworder, $consider);
-					t_e('warning', __METHOD__ . ' ' . $ctable . ' (' . $this->Text . ')  Order-Array (' . count($neworder) . ') has larger length than generated Fields Array (' . count($consider) . '), Missing: (' . implode(',', $thedifference) . ') Order-Array:(' . implode(',', $neworder) . ') Fields-Array:(' . implode(',', $consider) . ') ');
+					t_e('warning', __METHOD__ . ' ' . $ctable . ' (' . $this->Text . ')  Order-Array (' . we_compat_count($neworder) . ') has larger length than generated Fields Array (' . we_compat_count($consider) . '), Missing: (' . implode(',', $thedifference) . ') Order-Array:(' . implode(',', $neworder) . ') Fields-Array:(' . implode(',', $consider) . ') ');
 				} else {
 					$thedifference = array_diff($consider, $neworder);
-					t_e('warning', __METHOD__ . ' ' . $ctable . ' (' . $this->Text . ')  Order-Array (' . count($neworder) . ') has smaller length than generated Fields Array (' . count($consider) . '), Missing: (' . implode(',', $thedifference) . ') Order-Array:(' . implode(',', $neworder) . ') Fields-Array:(' . implode(',', $consider) . ') ');
+					t_e('warning', __METHOD__ . ' ' . $ctable . ' (' . $this->Text . ')  Order-Array (' . we_compat_count($neworder) . ') has smaller length than generated Fields Array (' . we_compat_count($consider) . '), Missing: (' . implode(',', $thedifference) . ') Order-Array:(' . implode(',', $neworder) . ') Fields-Array:(' . implode(',', $consider) . ') ');
 				}
 			} else {
 				$neworder = array_flip($neworder);
@@ -541,11 +541,11 @@ class we_backup_object extends we_object{
 		$metas = array_keys($metadata['meta']);
 		$consider = array_diff($metas, $this->_ObjectBaseElements);
 		$theKeys = explode(',', $this->strOrder);
-		if(count($theKeys) != count($consider)){
+		if(we_compat_count($theKeys) != we_compat_count($consider)){
 			$this->resetOrder();
 			$theKeys = explode(',', $this->strOrder);
 		}
-		if(count($theKeys) == count($consider)){
+		if(we_compat_count($theKeys) == we_compat_count($consider)){
 			$consider = array_combine($theKeys, $consider);
 			$isOK = true;
 			foreach($fields as $field){

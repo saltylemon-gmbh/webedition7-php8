@@ -419,7 +419,7 @@ class we_thumbnail{
 	public static function getimagesize($filename){
 		$arr = @getimagesize($filename);
 
-		if(isset($arr) && is_array($arr) && (count($arr) >= 4) && $arr[0] && $arr[1]){
+		if(isset($arr) && is_array($arr) && (we_compat_count($arr) >= 4) && $arr[0] && $arr[1]){
 			return $arr;
 		}
 		return (we_base_imageEdit::gd_version() ?
@@ -615,7 +615,7 @@ class we_thumbnail{
 	private function checkAndGetImageSizeIfNeeded(){
 		if(!($this->imageWidth && $this->imageHeight)){
 			$arr = $this->getimagesize(WEBEDITION_PATH . '../' . $this->imagePath);
-			if(count($arr) >= 2){
+			if(we_compat_count($arr) >= 2){
 				$this->imageWidth = $arr[0];
 				$this->imageHeight = $arr[1];
 			}

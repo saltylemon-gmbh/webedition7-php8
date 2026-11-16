@@ -52,7 +52,7 @@ class we_html_select extends we_html_baseCollection{
 	 * @return		int
 	 */
 	function getOptionNum(){
-		return (count($this->childs) - 1);
+		return (we_compat_count($this->childs) - 1);
 	}
 
 	/**
@@ -141,7 +141,7 @@ class we_html_select extends we_html_baseCollection{
 			if($optid == 0){
 				$optid = -1;
 			}
-			if(count($this->childs) >= $optid + 1){
+			if(we_compat_count($this->childs) >= $optid + 1){
 				$array_pre = array_slice($this->childs, 0, ($optid + 1));
 				$array_pre[] = $new_opt;
 				$array_post = array_slice($this->childs, ($optid + 1));

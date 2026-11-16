@@ -29,7 +29,7 @@ $mode = $_SESSION['weS']['we_mode'];
 $uid = $_SESSION['user']['ID'];
 session_write_close();
 
-if(!isset($aCols) || count($aCols) < 5){
+if(!isset($aCols) || we_compat_count($aCols) < 5){
 	$aCols = explode(';', $aProps[3]);
 }
 $sTypeBinary = $aCols[0];

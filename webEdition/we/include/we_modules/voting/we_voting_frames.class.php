@@ -171,7 +171,7 @@ answers_edit.SetImageIDText("' . g_l('modules_voting', '[imageID_text]') . '");
 answers_edit.SetMediaIDText("' . g_l('modules_voting', '[mediaID_text]') . '");
 answers_edit.SetSuccessorIDText("' . g_l('modules_voting', '[successorID_text]') . '");';
 
-		for($j = 0; $j < count($this->View->voting->QASet[0]['answers']); $j++){
+		for($j = 0; $j < we_compat_count($this->View->voting->QASet[0]['answers']); $j++){
 			$variant_js .= 'answers_edit.addItem("2");';
 		}
 
@@ -837,7 +837,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 		$content = array();
 
 		$count = 15;
-		$size = count($log);
+		$size = we_compat_count($log);
 
 		$nextprev = "";
 
@@ -949,7 +949,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 		$content = array();
 
 		$count = 15;
-		$size = count($log);
+		$size = we_compat_count($log);
 
 		$nextprev = "";
 
@@ -1071,7 +1071,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 		$content = array();
 
 		$count = 15;
-		$size = count($log);
+		$size = we_compat_count($log);
 
 		$nextprev = "";
 

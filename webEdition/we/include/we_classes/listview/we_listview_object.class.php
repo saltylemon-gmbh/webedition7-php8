@@ -237,8 +237,8 @@ class we_listview_object extends we_listview_objectBase{
 			}
 			if(($dat = $this->f(we_base_constants::WE_VARIANTS_ELEMENT_NAME))){
 				$variants = we_unserialize($dat);
-				if(is_array($variants) && count($variants) > 0){
-					$this->DB_WE->Record['we_WE_SHOPVARIANTS'] = count($variants);
+				if(is_array($variants) && we_compat_count($variants) > 0){
+					$this->DB_WE->Record['we_WE_SHOPVARIANTS'] = we_compat_count($variants);
 				}
 			}
 			// for seeMode #5317

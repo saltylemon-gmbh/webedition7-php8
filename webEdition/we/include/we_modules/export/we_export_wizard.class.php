@@ -948,10 +948,10 @@ top.footer.location="' . $this->frameset . '?pnt=footer&step=7";');
 
 				if(!empty($finalDocs)){
 					$start_export = true;
-					$hiddens .= we_html_element::htmlHidden("all", count($finalDocs));
+					$hiddens .= we_html_element::htmlHidden("all", we_compat_count($finalDocs));
 				} else if(!empty($finalObjs)){
 					$start_export = true;
-					$hiddens .= we_html_element::htmlHidden("all", count($finalObjs));
+					$hiddens .= we_html_element::htmlHidden("all", we_compat_count($finalObjs));
 
 					/* } else if ((count($finalTempl) > 0 && $extype==we_import_functions::TYPE_WE_XML) || (count($finalClasses) > 0  && $extype==we_import_functions::TYPE_WE_XML)) {
 					  $start_export = true; */
@@ -998,14 +998,14 @@ if (top.footer.setProgress){
 				$exports = 0;
 
 				if(isset($remaining_docs) && !empty($remaining_docs)){
-					$exports = count($remaining_docs);
+					$exports = we_compat_count($remaining_docs);
 					$file_create = ($exports == $all);
 					$file_complete = ($exports == 1);
 
 					we_export_functions::exportDocument($remaining_docs[0], $file_format, $filename, ($export_local ? "###temp###" : $path), $file_create, $file_complete, $cdata);
 				} else if(isset($remaining_objs) && !empty($remaining_objs)){
 					if(defined('OBJECT_FILES_TABLE')){
-						$exports = count($remaining_objs);
+						$exports = we_compat_count($remaining_objs);
 						we_export_functions::exportObject($remaining_objs[0], $file_format, $filename, ($export_local ? "###temp###" : $path), ($exports == $all), $exports == 1, $cdata, $csv_delimiter, $csv_enclose, $csv_lineend, ($csv_fieldnames == 1) && ($all == $exports));
 					}
 				}
@@ -1101,7 +1101,7 @@ if (top.footer.setProgress){
 					$xmlExIm->setOptions($this->exportVars);
 					$xmlExIm->prepareExport($ids);
 					$_SESSION['weS']['exportVars_session']['RefTable'] = $xmlExIm->RefTable;
-					$all = count($xmlExIm->RefTable);
+					$all = we_compat_count($xmlExIm->RefTable);
 					$exports = 0;
 					$_SESSION['weS']['exportVars_session']['filename'] = ($export_local ? TEMP_PATH . $filename : $_SERVER['DOCUMENT_ROOT'] . $path . $filename);
 //FIXME set export type in getHeader

@@ -608,7 +608,7 @@ class we_navigation_navigation extends we_base_model{
 						);
 
 						if($rules){
-							$items[(count($items) - 1)]['currentRule'] = we_navigation_rule::getWeNavigationRule(
+							$items[(we_compat_count($items) - 1)]['currentRule'] = we_navigation_rule::getWeNavigationRule(
 											'defined_' . ($dyn['field'] ? : $dyn['text']), $nav->ID, $nav->SelectionType, $nav->FolderID, $nav->DocTypeID, $nav->ClassID, $nav->CategoryIDs, $nav->WorkspaceID, $href, false);
 						}
 					}

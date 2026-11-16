@@ -156,7 +156,7 @@ abstract class we_backup_util{
 
 	public static function getImportPercent(){
 		if(isset($_SESSION['weS']['weBackupVars']['files_to_delete_count'])){
-			$rest1 = intval($_SESSION['weS']['weBackupVars']['files_to_delete_count']) - count($_SESSION['weS']['weBackupVars']['files_to_delete']);
+			$rest1 = intval($_SESSION['weS']['weBackupVars']['files_to_delete_count']) - we_compat_count($_SESSION['weS']['weBackupVars']['files_to_delete']);
 			$rest2 = intval($_SESSION['weS']['weBackupVars']['files_to_delete_count']);
 		} else {
 			$rest1 = 0;
@@ -191,7 +191,7 @@ abstract class we_backup_util{
 
 		if(isset($_SESSION['weS']['weBackupVars']['extern_files'])){
 			$all += intval($_SESSION['weS']['weBackupVars']['extern_files_count']);
-			$done += intval($_SESSION['weS']['weBackupVars']['extern_files_count']) - count($_SESSION['weS']['weBackupVars']['extern_files']);
+			$done += intval($_SESSION['weS']['weBackupVars']['extern_files_count']) - we_compat_count($_SESSION['weS']['weBackupVars']['extern_files']);
 		}
 
 		$percent = round(($done / $all) * 100, ($all > 50000 ? 2 : 1));
@@ -248,7 +248,7 @@ abstract class we_backup_util{
 		$do = true;
 
 		do{
-			if(++$_SESSION['weS']['weBackupVars']['current_table_id'] < count($tables)){
+			if(++$_SESSION['weS']['weBackupVars']['current_table_id'] < we_compat_count($tables)){
 // get real table name from database
 				$table = $tables[$_SESSION['weS']['weBackupVars']['current_table_id']]['table_name'];
 
@@ -375,7 +375,7 @@ abstract class we_backup_util{
 // get all table names from database
 		$tables = $_SESSION['weS']['weBackupVars']['allTables'];
 
-		if($current_id < count($tables)){
+		if($current_id < we_compat_count($tables)){
 			$table = $tables[$current_id]['table_name'];
 			if(self::getDefaultTableName($table) === false){
 				return false;

@@ -262,7 +262,7 @@ class we_import_updater extends we_exim_XMLExIm{
 
 				case 'we_object':
 					if(preg_match('|' . we_object::QUERY_PREFIX . '([0-9])+([a-zA-Z]*[0-9]*)|', $k, $regs)){
-						if(count($regs) > 2 && isset($object->elements[we_object::QUERY_PREFIX . $regs[1] . $regs[2]])){
+						if(we_compat_count($regs) > 2 && isset($object->elements[we_object::QUERY_PREFIX . $regs[1] . $regs[2]])){
 							$ref = $this->RefTable->getRef(
 								array(
 									'OldID' => $regs[1],
@@ -281,7 +281,7 @@ class we_import_updater extends we_exim_XMLExIm{
 		unset($element);
 
 		// update object for embedded object
-		if(isset($new_elements) && count($new_elements)){
+		if(isset($new_elements) && we_compat_count($new_elements)){
 			foreach($del_elements as $delid){
 				unset($object->elements[$delid]);
 			}
@@ -379,7 +379,7 @@ class we_import_updater extends we_exim_XMLExIm{
 		$new = $del = $regs = array();
 		foreach($object->SerializedArray as $elkey => $elvalue){
 			if(preg_match('|' . we_object::QUERY_PREFIX . '([0-9])+|', $elkey, $regs)){
-				if(count($regs) > 1){
+				if(we_compat_count($regs) > 1){
 					$ref = $this->RefTable->getRef(
 						array(
 							'OldID' => $regs[1],

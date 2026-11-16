@@ -1096,7 +1096,7 @@ function build_dialog($selected_setting = 'ui'){
 			$select_box = new we_html_select(array('class' => 'weSelect', 'name' => 'locale_temp_locales', 'size' => 10, 'id' => 'locale_temp_locales', 'style' => 'width: 340px'));
 			$select_box->addOptions($locales);
 
-			$enabled_buttons = (count($locales) > 0);
+			$enabled_buttons = (we_compat_count($locales) > 0);
 
 
 			// Create edit list
@@ -1368,7 +1368,7 @@ for(i=0;i<elements.length; ++i){
 				//array('class'=>'editor editor_codemirror2','headline' => g_l('prefs', '[editor_docuclick]'), 'html' => $template_editor_docuintegration_code, 'space' => we_html_multiIconBox::SPACE_MED2),
 			);
 
-			return create_dialog("settings_editor_predefined", $settings, count($settings), g_l('prefs', '[show_predefined]'), g_l('prefs', '[hide_predefined]'));
+			return create_dialog("settings_editor_predefined", $settings, we_compat_count($settings), g_l('prefs', '[show_predefined]'), g_l('prefs', '[hide_predefined]'));
 
 		case "recipients":
 			if(!we_base_preferences::userIsAllowed('FORMMAIL_VIAWEDOC')){

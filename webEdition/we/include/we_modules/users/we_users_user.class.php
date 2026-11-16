@@ -1623,7 +1623,7 @@ function delElement(elvalues,elem) {
 				if(!$path){
 					$foo = get_def_ws($k);
 					$fooA = makeArrayFromCSV($foo);
-					$value = (count($fooA) ? $fooA[0] : 0);
+					$value = (we_compat_count($fooA) ? $fooA[0] : 0);
 					$path = id_to_path($value);
 				}
 

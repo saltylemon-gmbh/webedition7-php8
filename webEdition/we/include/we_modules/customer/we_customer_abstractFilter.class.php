@@ -363,7 +363,7 @@ abstract class we_customer_abstractFilter{
 			$cur = trim(str_replace('__WE_COMMA__', ',', $cur));
 		}
 		$value = explode(',', $value);
-		return count(array_intersect($value, $arr)) > 0;
+		return we_compat_count(array_intersect($value, $arr)) > 0;
 	}
 
 	/**

@@ -280,8 +280,8 @@ function setTab(tab) {
 			we_html_element::htmlHiddens(array(
 				'CategoriesControl' => we_base_request::_(we_base_request::INT, 'CategoriesCount', 0),
 				'SortControl' => we_base_request::_(we_base_request::INT, 'SortCount', 0),
-				'CategoriesCount' => (isset($this->Model->Categories) ? count($this->Model->Categories) : 0),
-				'SortCount' => (isset($this->Model->Sort) ? count($this->Model->Sort) : 0))) .
+				'CategoriesCount' => (isset($this->Model->Categories) ? we_compat_count($this->Model->Categories) : 0),
+				'SortCount' => (isset($this->Model->Sort) ? we_compat_count($this->Model->Sort) : 0))) .
 			'<div style="display: block;">' .
 			(permissionhandler::hasPerm('EDIT_DYNAMIC_NAVIGATION') ?
 				we_html_tools::htmlSelect('Selection', array(
@@ -598,8 +598,8 @@ var hasClassSubDirs = {' . implode(',', $classHasSubDirsJS) . '};') . '
 		$selection_block = we_html_element::htmlHiddens(array(
 				'CategoriesControl' => we_base_request::_(we_base_request::INT, 'CategoriesCount', 0),
 				'SortControl' => we_base_request::_(we_base_request::INT, 'SortCount', 0),
-				'CategoriesCount' => (isset($this->Model->Categories) ? count($this->Model->Categories) : '0'),
-				'SortCount' => (isset($this->Model->Sort) ? count($this->Model->Sort) : '0'))) . '
+				'CategoriesCount' => (isset($this->Model->Categories) ? we_compat_count($this->Model->Categories) : '0'),
+				'SortCount' => (isset($this->Model->Sort) ? we_compat_count($this->Model->Sort) : '0'))) . '
 <div style="display: block;">
 	<div style="display:block;">' .
 			we_html_tools::htmlSelect('Selection', array(

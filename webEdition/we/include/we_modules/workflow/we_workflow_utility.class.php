@@ -170,7 +170,7 @@ abstract class we_workflow_utility{
 			return false;
 		}
 		$i = $doc->findLastActiveStep();
-		return (($i <= 0) || ($i < count($doc->steps) - 1) || ($doc->steps[$i]->findNumOfFinishedTasks() < count($doc->steps[$i]->tasks)) ?
+		return (($i <= 0) || ($i < we_compat_count($doc->steps) - 1) || ($doc->steps[$i]->findNumOfFinishedTasks() < we_compat_count($doc->steps[$i]->tasks)) ?
 				false : true);
 	}
 
@@ -295,7 +295,7 @@ abstract class we_workflow_utility{
 				$workflowStep = new we_workflow_step($db->f('stepID'));
 				if($workflowStep->timeAction == 1){
 					$ret.='(ID: ' . $workflowDocument->ID . ') ';
-					if($workflowDocument->findLastActiveStep() >= count($workflowDocument->steps) - 1){
+					if($workflowDocument->findLastActiveStep() >= we_compat_count($workflowDocument->steps) - 1){
 						if($workflowDocument->workflow->LastStepAutoPublish){
 							$workflowDocument->autopublish($userID, g_l('modules_workflow', '[auto_published]'), true);
 							$ret.= g_l('modules_workflow', '[auto_published]') . "\n";

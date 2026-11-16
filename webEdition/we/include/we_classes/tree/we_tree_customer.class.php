@@ -213,8 +213,8 @@ top.content.treeData.add(new top.content.node(attribs));' .
 			}
 		}
 
-		$level = count($pidarr);
-		$levelcount = count($grouparr);
+		$level = we_compat_count($pidarr);
+		$levelcount = we_compat_count($grouparr);
 		$select = array_filter($select);
 
 		$grp = implode(',', array_slice($grouparr, 0, $level + 1));
@@ -222,7 +222,7 @@ top.content.treeData.add(new top.content.node(attribs));' .
 		$db->query('SELECT ' . $settings->treeTextFormatSQL . ' AS treeFormat,ID,LoginDenied,Forename,Surname' .
 			($select ? ',' . implode(',', $select) : '' ) . ' FROM ' . CUSTOMER_TABLE .
 			(!permissionhandler::hasPerm("ADMINISTRATOR") && $_SESSION['user']['workSpace'][CUSTOMER_TABLE] ? ' WHERE ' . $_SESSION['user']['workSpace'][CUSTOMER_TABLE] : '') .
-			' GROUP BY ' . $grp . (count($grouparr) ? ($level ? ',ID' : '') : 'ID') . (count($havingarr) ? ' HAVING ' . implode(' AND ', $havingarr) : '') . ' ORDER BY ' . implode(',', $orderarr) . self::getSortOrder($settings, ($orderarr ? ',' : '')) . (($level == $levelcount && $segment) ? ' LIMIT ' . $offset . ',' . $segment : ''));
+			' GROUP BY ' . $grp . (we_compat_count($grouparr) ? ($level ? ',ID' : '') : 'ID') . (we_compat_count($havingarr) ? ' HAVING ' . implode(' AND ', $havingarr) : '') . ' ORDER BY ' . implode(',', $orderarr) . self::getSortOrder($settings, ($orderarr ? ',' : '')) . (($level == $levelcount && $segment) ? ' LIMIT ' . $offset . ',' . $segment : ''));
 
 		$items = $foo = array();
 		$gname = '';
@@ -238,7 +238,7 @@ top.content.treeData.add(new top.content.node(attribs));' .
 
 				$groupTotal = f('SELECT COUNT(ID) FROM ' . CUSTOMER_TABLE . ' WHERE ' . $grp . '="' . $db->escape($gname) . '"' .
 					(!permissionhandler::hasPerm('ADMINISTRATOR') && $_SESSION['user']['workSpace'][CUSTOMER_TABLE] ? ' AND ' . $_SESSION['user']['workSpace'][CUSTOMER_TABLE] : '') .
-					(count($havingarr) ? ' HAVING ' . implode(' AND ', $havingarr) : ''));
+					(we_compat_count($havingarr) ? ' HAVING ' . implode(' AND ', $havingarr) : ''));
 
 				$items[] = array(
 					'id' => str_replace("\'", '*****quot*****', $gid),

@@ -76,7 +76,7 @@ if($sessionName && $id){
 		$response = '{"ResultSet":{"Result":[';
 
 		if($nodes){
-			$nodesCount = count($nodes);
+			$nodesCount = we_compat_count($nodes);
 
 			$m = 0;
 			foreach($nodes as $k => $v){

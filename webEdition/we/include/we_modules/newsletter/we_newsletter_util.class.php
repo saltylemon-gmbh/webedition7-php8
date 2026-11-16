@@ -66,7 +66,7 @@ abstract class we_newsletter_util{
 		foreach($abos as $abo){
 			$fieldDefault = (isset($customerFields[$abo]['default']) ? $customerFields[$abo]['default'] : '');
 			$fieldDefaults = explode(',', $fieldDefault);
-			$aboNeg = is_array($fieldDefaults) && count($fieldDefaults) > 1 ? $fieldDefaults[0] : '';
+			$aboNeg = is_array($fieldDefaults) && we_compat_count($fieldDefaults) > 1 ? $fieldDefaults[0] : '';
 
 			$dbAbo = $hash[$abo];
 			if(!empty($dbAbo) || $dbAbo != $aboNeg){
@@ -474,11 +474,11 @@ abstract class we_newsletter_util{
 			}
 
 			switch(true){
-				case is_array($setVals) && count($setVals) > 1 :
+				case is_array($setVals) && we_compat_count($setVals) > 1 :
 					$setDefault = $setVals[0];
 					$setVal = $setVals[1];
 					break;
-				case is_array($setVals) && (count($setVals) == 1) :
+				case is_array($setVals) && (we_compat_count($setVals) == 1) :
 					$setDefault = '';
 					$setVal = $setVals[0];
 					break;

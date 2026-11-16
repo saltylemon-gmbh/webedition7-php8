@@ -337,7 +337,7 @@ class toolfactory_models_Default extends we_app_Model{
 					$path = dirname($_newname);
 					$pathteile = explode("/", $path);
 					$path = "";
-					for($i = 1; $i < count($pathteile); $i++){
+					for($i = 1; $i < we_compat_count($pathteile); $i++){
 						$path .= "/" . $pathteile[$i];
 						if(!is_dir($path)){
 							mkdir($path);

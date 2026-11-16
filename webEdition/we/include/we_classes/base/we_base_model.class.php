@@ -109,11 +109,11 @@ class we_base_model{
 		switch($this->table){
 			case LINK_TABLE:
 				if($this->nHash){
-					$this->nHash = md5($this->Name, true);
+					$this->nHash = md5((string) $this->Name, true);
 				}
 				break;
 			case CONTENT_TABLE:
-				$this->dHash = md5($this->Dat, true);
+				$this->dHash = md5((string) $this->Dat, true);
 				break;
 		}
 

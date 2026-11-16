@@ -110,7 +110,7 @@ class we_search_search extends we_search_base{
 					}
 					$result[$k]['SiteTitle'] = "";
 				}
-				$_SESSION['weS']['weSearch']['foundItems' . $whichSearch] = count($result);
+				$_SESSION['weS']['weSearch']['foundItems' . $whichSearch] = we_compat_count($result);
 			}
 		} elseif(
 			($model->IsFolder != 1 && ( ($whichSearch === we_search_view::SEARCH_DOCS && $tab === 1) || ($whichSearch === we_search_view::SEARCH_TMPL && $tab === 2) || ($whichSearch === we_search_view::SEARCH_ADV && $tab === 3)) || ($whichSearch === we_search_view::SEARCH_MEDIA && $tab === 5) ) ||
@@ -840,7 +840,7 @@ class we_search_search extends we_search_base{
 					//$obj_table = strtolower($obj_table);
 					$tableInfo = $db->metadata($obj_table);
 					$fields = array();
-					for($c = 0; $c < count($tableInfo); $c++){
+					for($c = 0; $c < we_compat_count($tableInfo); $c++){
 						if(preg_match('/(.+?)_(.*)/', $tableInfo[$c]['name'], $regs)){
 							if($regs[1] != 'OF' && $regs[1] != 'variant'){
 								$fields[] = array(

@@ -43,7 +43,7 @@ if($transaction){ // clean session
 	}
 }
 
-for($i = 0; $i < count($ids); $i++){
+for($i = 0; $i < we_compat_count($ids); $i++){
 	if($tables[$i] && !empty($ids[$i])){
 		$queries[$tables[$i]][] = $ids[$i];
 	}

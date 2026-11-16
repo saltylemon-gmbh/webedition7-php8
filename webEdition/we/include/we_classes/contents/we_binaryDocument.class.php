@@ -253,7 +253,7 @@ class we_binaryDocument extends we_document{
 
 		// second we build all input fields for them and take
 		// the elements of this imageDocument as values:
-		$fieldcount = count($defined_fields);
+		$fieldcount = we_compat_count($defined_fields);
 		$content = new we_html_table(array("class" => 'default', "style" => "margin-top:4px;"), $fieldcount, 5);
 		$mdcontent = '';
 		for($i = 0; $i < $fieldcount; $i++){
@@ -316,7 +316,7 @@ class we_binaryDocument extends we_document{
 				'' :
 				g_l('metadata', '[supported_types]') . ': ' .
 				'<a href="javascript:parent.frames.editHeader.weTabs.setActiveTab(\'tab_2\');we_cmd(\'switch_edit_page\',2,\'' . $GLOBALS['we_transaction'] . '\');">' .
-				(count($mdtypes) > 0 ? implode(', ', $mdtypes) : g_l('metadata', '[none]')) .
+				(we_compat_count($mdtypes) > 0 ? implode(', ', $mdtypes) : g_l('metadata', '[none]')) .
 				'</a>');
 
 		$fileUpload = new we_fileupload_ui_wedoc($this->ContentType);
@@ -366,14 +366,14 @@ class we_binaryDocument extends we_document{
 		$num = 0;
 		$limit = 20;
 		foreach($groups as $group){
-			$cna = isset($notaccessibles[$group]) && is_array($notaccessibles[$group]) ? count($notaccessibles[$group]) : 0;
-			$ca = (isset($accessibles[$group]) && is_array($accessibles[$group]) ? count($accessibles[$group]) : 0) + $cna;
+			$cna = isset($notaccessibles[$group]) && is_array($notaccessibles[$group]) ? we_compat_count($notaccessibles[$group]) : 0;
+			$ca = (isset($accessibles[$group]) && is_array($accessibles[$group]) ? we_compat_count($accessibles[$group]) : 0) + $cna;
 			$num += $ca;
 			$values[$group . ' (' . ($ca) . ($cna ? ', davon ' . $cna . ' ' . g_l('weClass', '[medialinks_unaccessible]') . '' : '') . ')'] = we_html_tools::OPTGROUP;
 			$cc = 0;
 			foreach((isset($accessibles[$group]) && is_array($accessibles[$group]) ? $accessibles[$group] : array()) as $v){
 				if($cc++ >= $limit){
-					$values[-1] = '[ + ' . (count($accessibles[$group]) - $limit) . ' ' . g_l('weClass', '[medialinks_more]') . ' ]';
+					$values[-1] = '[ + ' . (we_compat_count($accessibles[$group]) - $limit) . ' ' . g_l('weClass', '[medialinks_more]') . ' ]';
 					break;
 				}
 				$element = preg_replace('|NN[0-9]\]+$|', 'NN]', $v['element']);

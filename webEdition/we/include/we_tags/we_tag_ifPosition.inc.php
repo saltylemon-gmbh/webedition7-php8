@@ -125,7 +125,7 @@ function we_tag_ifPosition(array $attribs){
 
 	$type = weTag_getAttribute('type', $attribs, '', we_base_request::STRING);
 	$positionArray = explode(',', weTag_getAttribute('position', $attribs, '', we_base_request::STRING));
-	$size = count($positionArray);
+	$size = we_compat_count($positionArray);
 	$operator = weTag_getAttribute('operator', $attribs, '', we_base_request::STRING);
 
 	switch($type){

@@ -34,7 +34,7 @@ class we_object_search extends we_search_base{
 	function __construct(){
 		parent::__construct();
 		if(isset($sessDat) && is_array($sessDat)){
-			for($i = 0; $i <= count($sessDat); $i++){
+			for($i = 0; $i <= we_compat_count($sessDat); $i++){
 				if(isset($sessDat[$i])){
 					$v = $sessDat[$i];
 					$this->{$sessDat[$i]} = $v;
@@ -44,7 +44,7 @@ class we_object_search extends we_search_base{
 	}
 
 	function init($sessDat = ""){
-		for($i = 0; $i <= count($sessDat); $i++){
+		for($i = 0; $i <= we_compat_count($sessDat); $i++){
 			if(isset($sessDat[$i])){
 				$v = $sessDat[$i];
 				$this->{$sessDat[$i]} = $v;
@@ -89,7 +89,7 @@ class we_object_search extends we_search_base{
 			foreach($tableInfoFields as $cur){
 				if($cur["name"] != 'ID' && substr($cur["name"], 0, 3) != "OF_" && stripos($cur["name"], we_objectFile::TYPE_MULTIOBJECT) !== 0 && stripos($cur["name"], "object") !== 0){
 					$regs = explode('_', $cur["name"], 2);
-					if(count($regs) == 2){
+					if(we_compat_count($regs) == 2){
 						$opts .= '<option value="' . $cur["name"] . '" '
 							. (($select == $cur["name"]) ? "selected" : "") . '>'
 							. $regs[1] . '</option>';
@@ -99,7 +99,7 @@ class we_object_search extends we_search_base{
 			}
 		}
 
-		if(count($all)){
+		if(we_compat_count($all)){
 			$opts = '<option value="' . implode(',', $all) . '">' . g_l('modules_object', '[allFields]') . '</option>' . $opts;
 		}
 		$onchange = (substr($select, 0, 4) != "meta" && substr($select, 0, 4) != "date" && substr($select, 0, 8) != "checkbox" ? 'onchange="changeit(this.value);"' : 'onchange="changeitanyway(this.value);"');

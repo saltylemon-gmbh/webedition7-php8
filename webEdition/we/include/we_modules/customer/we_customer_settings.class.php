@@ -156,7 +156,7 @@ class we_customer_settings{
 			$this->EditSort = $this->properties['EditSort'];
 		} else {
 			$orderedarray = $this->customer->persistent_slots;
-			$sortarray = range(0, count($orderedarray) - 1);
+			$sortarray = range(0, we_compat_count($orderedarray) - 1);
 			$this->EditSort = implode(',', $sortarray);
 		}
 

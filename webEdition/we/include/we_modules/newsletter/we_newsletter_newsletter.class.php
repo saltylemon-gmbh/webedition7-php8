@@ -154,7 +154,7 @@ class we_newsletter_newsletter extends we_newsletter_base{
 			$group->NewsletterID = $this->ID;
 			$group->save();
 		}
-		$count_group = count($this->groups);
+		$count_group = we_compat_count($this->groups);
 		$groups = array();
 		foreach($this->blocks as $block){
 			$groups = makeArrayFromCSV($block->Groups);
@@ -295,7 +295,7 @@ class we_newsletter_newsletter extends we_newsletter_base{
 	 */
 	function addBlock($where = -1){
 		if($where != -1){
-			if($where > count($this->blocks) - 1){
+			if($where > we_compat_count($this->blocks) - 1){
 				$this->blocks[] = new we_newsletter_block();
 			} else {
 				$temp = array();

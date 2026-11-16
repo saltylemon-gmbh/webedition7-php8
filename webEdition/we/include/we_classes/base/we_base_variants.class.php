@@ -180,7 +180,7 @@ abstract class we_base_variants{
 
 	public static function getNumberOfVariants(&$model){
 		return (isset($model->elements[we_base_constants::WE_VARIANTS_ELEMENT_NAME]) && is_array($model->elements[we_base_constants::WE_VARIANTS_ELEMENT_NAME]['dat']) ?
-				count($model->elements[we_base_constants::WE_VARIANTS_ELEMENT_NAME]['dat']) :
+				we_compat_count($model->elements[we_base_constants::WE_VARIANTS_ELEMENT_NAME]['dat']) :
 				0);
 	}
 
@@ -514,7 +514,7 @@ abstract class we_base_variants{
 			$elements = we_unserialize($elements);
 		}
 
-		$newPos = count($elements);
+		$newPos = we_compat_count($elements);
 
 		if($newPos > 0){
 

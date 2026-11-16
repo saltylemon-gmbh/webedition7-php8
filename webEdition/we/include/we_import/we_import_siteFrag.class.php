@@ -36,7 +36,7 @@ class we_import_siteFrag extends we_fragment_base{
 
 	function doTask(){
 		$path = substr($this->data["path"], strlen($_SERVER['DOCUMENT_ROOT']));
-		$progress = intval((100 / count($this->alldata)) * $this->currentTask);
+		$progress = intval((100 / we_compat_count($this->alldata)) * $this->currentTask);
 		$progressText = we_base_util::shortenPath($path, 30);
 
 		if($this->data["contentType"] === "post/process"){

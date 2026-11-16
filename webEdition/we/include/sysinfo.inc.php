@@ -127,7 +127,7 @@ function getConnectionTypes(){
 	}
 	if(is_callable('curl_exec')){
 		$connectionTypes[] = "curl";
-		if(count($connectionTypes) == 1){
+		if(we_compat_count($connectionTypes) == 1){
 			$connectionTypeUsed = "curl";
 		}
 	}
@@ -175,7 +175,7 @@ foreach($phpextensions as &$extens){
 $phpextensionsMissing = array();
 $phpextensionsMin = array('ctype', 'date', 'dom', 'filter', 'iconv', 'libxml', 'mysqli', 'pcre', 'Reflection', 'session', 'SimpleXML', 'SPL', 'standard', 'tokenizer', 'xml', 'zlib');
 
-if(count($phpextensions) > 3){
+if(we_compat_count($phpextensions) > 3){
 	foreach($phpextensionsMin as $exten){
 		if(!in_array(strtolower($exten), $phpextensions, true)){
 			$phpextensionsMissing[] = $exten;

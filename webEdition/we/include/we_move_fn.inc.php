@@ -62,7 +62,7 @@ function checkMoveItem($DB_WE, $targetDirectoryID, $id, $table, &$items2move){
 
 	$text = $row['Text'];
 	$temp = explode('/', $row['Path']);
-	$rootdir = (count($temp) < 2 ? '/' : '/' . $temp[1]);
+	$rootdir = (we_compat_count($temp) < 2 ? '/' : '/' . $temp[1]);
 
 	// add the item to the item names which could be moved
 	$items2move[] = $text;

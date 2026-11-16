@@ -563,7 +563,7 @@ function weWriteBreadCrumb(BreadCrumb){
 					break;
 
 				case "folder":
-					if(isset($folderFolders) && is_array($folderFolders) && count($folderFolders)){
+					if(isset($folderFolders) && is_array($folderFolders) && we_compat_count($folderFolders)){
 						foreach($folderFolders as $fId => $fxVal){
 							$previewFields["folders"]["data"][] = array(
 								"caption" => $fId,
@@ -571,7 +571,7 @@ function weWriteBreadCrumb(BreadCrumb){
 							);
 						}
 					}
-					if(isset($folderFiles) && is_array($folderFiles) && count($folderFiles)){
+					if(isset($folderFiles) && is_array($folderFiles) && we_compat_count($folderFiles)){
 						foreach($folderFiles as $fId => $fxVal){
 							$previewFields["files"]["data"][] = array(
 								"caption" => $fId,

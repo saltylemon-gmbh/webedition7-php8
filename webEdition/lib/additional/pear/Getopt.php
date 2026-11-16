@@ -270,7 +270,7 @@ class Console_Getopt
 	 */
     protected static function _parseLongOption($arg, $long_options, &$opts, &$args, $skip_unknown)
     {
-		@list($opt, $opt_arg) = explode('=', $arg, 2);
+		list($opt, $opt_arg) = explode('=', $arg, 2) + array(1 => null);
 		$opt_len = strlen($opt);
 
 		for($i = 0; $i < count($long_options); $i++){

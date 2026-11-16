@@ -36,7 +36,7 @@ function we_isFieldNotEmpty(array $attribs){
 	switch($type){
 		case 'calendar' :
 			if(isset($GLOBALS['lv']->calendar_struct)){
-				if($GLOBALS['lv']->calendar_struct['date'] < 0 || count($GLOBALS['lv']->calendar_struct['storage']) < 1){
+				if($GLOBALS['lv']->calendar_struct['date'] < 0 || we_compat_count($GLOBALS['lv']->calendar_struct['storage']) < 1){
 					return false;
 				}
 				switch($orig_match){
@@ -124,7 +124,7 @@ function we_isFieldNotEmpty(array $attribs){
 		default :
 			$tmp = we_unserialize($GLOBALS['lv']->f($match), '', true);
 			if(is_array($tmp)){
-				return count($tmp) > 0;
+				return we_compat_count($tmp) > 0;
 			}
 		//no break;
 	}

@@ -233,8 +233,8 @@ class we_http_request{
 		//  first build body of request, then headers
 		$body = '';
 
-		$sizeFiles = count($this->files);
-		$sizeVars = count($this->vars);
+		$sizeFiles = we_compat_count($this->files);
+		$sizeVars = we_compat_count($this->vars);
 
 		$path = $this->http_path;
 

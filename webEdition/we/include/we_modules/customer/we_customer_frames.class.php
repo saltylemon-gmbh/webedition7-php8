@@ -400,7 +400,7 @@ function setTab(tab) {
 				$result = $this->View->getSearchResults($k, $max_res);
 			}
 
-			$foundItems = count($result);
+			$foundItems = we_compat_count($result);
 
 			foreach($result as $id => $text){
 				$select->addOption($id, $text);

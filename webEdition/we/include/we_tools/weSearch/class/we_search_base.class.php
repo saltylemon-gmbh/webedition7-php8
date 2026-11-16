@@ -64,7 +64,7 @@ class we_search_base{
 		$sql = array();
 		foreach($searchfields as $i => $searchfield){
 			$regs = explode('_', $searchfield, 2);
-			switch(count($regs) == 2 ? $regs[0] : ''){
+			switch(we_compat_count($regs) == 2 ? $regs[0] : ''){
 				case 'checkbox':
 					$sql[] = $this->sqlwhere($searchfield, '=' . intval($this->db->escape($searchname[$i])) . ' ');
 					break;

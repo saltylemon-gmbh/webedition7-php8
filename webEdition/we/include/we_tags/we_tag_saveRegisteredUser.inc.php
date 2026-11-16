@@ -215,8 +215,8 @@ function we_saveCustomerImages(){
 
 				$tmp_Filename = $imgName . '_' . we_base_file::getUniqueId() . '_' . preg_replace('/[^A-Za-z0-9._-]/', '', $_FILES['WE_SF_IMG_DATA']['name'][$imgName]);
 				$tmp = explode('.', $tmp_Filename);
-				$extension = '.' . $tmp[count($tmp) - 1];
-				unset($tmp[count($tmp) - 1]);
+				$extension = '.' . $tmp[we_compat_count($tmp) - 1];
+				unset($tmp[we_compat_count($tmp) - 1]);
 				$fileName = implode('.', $tmp);
 				$text = $fileName . $extension;
 

@@ -331,7 +331,7 @@ class we_selector_query{
 	 */
 	function addCondition($condition){
 		if(is_array($condition)){
-			$arrayIndex = count($this->condition);
+			$arrayIndex = we_compat_count($this->condition);
 			$this->condition[$arrayIndex]['queryOperator'] = $condition[0];
 			$this->condition[$arrayIndex]['conditionOperator'] = $condition[1];
 			$this->condition[$arrayIndex]['field'] = $condition[2];

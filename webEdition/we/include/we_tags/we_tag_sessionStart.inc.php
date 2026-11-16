@@ -121,7 +121,7 @@ function we_tag_sessionStart(array $attribs){
 		)));
 	}
 	//remove sessions consisting only of webuser[registered]
-	if(!empty($_SESSION['webuser']) && count($_SESSION['webuser']) == 1){
+	if(!empty($_SESSION['webuser']) && we_compat_count($_SESSION['webuser']) == 1){
 		unset($_SESSION['webuser']);
 	}
 	return '';

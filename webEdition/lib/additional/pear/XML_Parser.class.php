@@ -267,7 +267,7 @@ class XML_Parser2
 	 */
     function _initHandlers()
     {
-		if(!is_resource($this->parser)){
+		if(!(is_resource($this->parser) || is_object($this->parser))){
 			return false;
 		}
 
@@ -328,7 +328,7 @@ class XML_Parser2
 		} else {
 			$xp = @xml_parser_create($this->srcenc);
 		}
-		if(is_resource($xp)){
+		if((is_resource($xp) || is_object($xp))){
 			if($this->tgtenc !== null){
                 if (!@xml_parser_set_option($xp, XML_OPTION_TARGET_ENCODING, 
                     $this->tgtenc)
@@ -527,7 +527,7 @@ class XML_Parser2
 	 */
     function parseString($data, $eof = false)
     {
-		if(!isset($this->parser) || !is_resource($this->parser)){
+		if(!isset($this->parser) || !(is_resource($this->parser) || is_object($this->parser))){
 			$this->reset();
 		}
 
@@ -550,7 +550,7 @@ class XML_Parser2
 	 * */
     function free()
     {
-		if(isset($this->parser) && is_resource($this->parser)){
+		if(isset($this->parser) && (is_resource($this->parser) || is_object($this->parser))){
 			if(PHP_VERSION_ID < 80000){ xml_parser_free($this->parser); }
 			unset($this->parser);
 		}
@@ -660,7 +660,7 @@ class XML_Parser2_Exception extends Exception {
 	 * @access   public
 	 */
     public function __construct($msgorparser = 'unknown error', $code = 0) {
-		if(is_resource($msgorparser)){
+		if((is_resource($msgorparser) || is_object($msgorparser))){
 			$code = xml_get_error_code($msgorparser);
             $msgorparser = sprintf('%s at XML input line %d:%d',
                 xml_error_string($code),

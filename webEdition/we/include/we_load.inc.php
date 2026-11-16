@@ -149,10 +149,10 @@ function getItems($table, $ParentID, $offset = 0, $segment = 0, $collectionIDs =
 	}
 
 	if($table === VFILE_TABLE){
-		if(count($docCollectionIDs = array_unique($docCollectionIDs))){
+		if(we_compat_count($docCollectionIDs = array_unique($docCollectionIDs))){
 			getItems(FILE_TABLE, 0, 0, 0, $docCollectionIDs, $docCollections);
 		}
-		if(count($objCollectionIDs = array_unique($objCollectionIDs))){
+		if(we_compat_count($objCollectionIDs = array_unique($objCollectionIDs))){
 			getItems(OBJECT_FILES_TABLE, 0, 0, 0, $objCollectionIDs, $objCollections);
 		}
 	}

@@ -256,7 +256,7 @@ function delete_thumbnail() {" .
 			);
 			foreach($options as $k => $v){
 				if(isset($v[2][we_thumbnail::OPTION_DEFAULT])){
-					$v[2][we_thumbnail::OPTION_DEFAULT][0] = ($id == -1) || ((count(array_intersect(array_keys($v[2]), $allData['Options']))) === 0);
+					$v[2][we_thumbnail::OPTION_DEFAULT][0] = ($id == -1) || ((we_compat_count(array_intersect(array_keys($v[2]), $allData['Options']))) === 0);
 				}
 
 				$thumbnail_option_table[$k] = new we_html_table(array('class' => 'editorThumbnailsOptions'), $v[0], $v[1]);

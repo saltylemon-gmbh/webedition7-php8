@@ -158,7 +158,7 @@ class we_workflow_document extends we_workflow_base{
 
 	function nextStep($index = -1, $desc = "", $uid = 0){
 		if($index > -1){
-			if($index < count($this->steps) - 1){
+			if($index < we_compat_count($this->steps) - 1){
 				$this->steps[$index + 1]->start($desc);
 			} else {
 				$this->finishWorkflow(0, $uid);
@@ -194,7 +194,7 @@ class we_workflow_document extends we_workflow_base{
 	 *
 	 */
 	function createNextStep($stepKey, $uid = 0){
-		if($stepKey >= count($this->steps)){
+		if($stepKey >= we_compat_count($this->steps)){
 			// no more steps, finish workflow
 			return $this->finishWorkflow(0, $uid);
 		}
@@ -208,7 +208,7 @@ class we_workflow_document extends we_workflow_base{
 	 *
 	 */
 	function findLastActiveStep(){
-		for($i = count($this->steps) - 1; $i >= 0; $i--){
+		for($i = we_compat_count($this->steps) - 1; $i >= 0; $i--){
 			if($this->steps[$i]->startDate > 0){
 				return $i;
 			}

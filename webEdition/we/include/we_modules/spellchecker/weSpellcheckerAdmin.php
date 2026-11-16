@@ -113,7 +113,7 @@ $tab_2 = we_html_tools::htmlDialogLayout('
 
 $_username = $_SESSION['user']['Username'];
 $_replacement = array('\\', '/', ':', '*', '?', '<', '>', '|', '"');
-for($i = 0; $i < count($_replacement); $i++){
+for($i = 0; $i < we_compat_count($_replacement); $i++){
 	$_username = str_replace($_replacement[$i], 'MASK' . $i, $_username);
 }
 

@@ -690,7 +690,7 @@ function callBack(){
 								$recs[$key] = $value;
 							}
 						}
-						$isSingleNode = (count($recs) == 1);
+						$isSingleNode = (we_compat_count($recs) == 1);
 						$hasChildNode = (!empty($recs));
 					}
 					if($xmlWellFormed && $hasChildNode){
@@ -1063,7 +1063,7 @@ function doNext(){
 				"filename" => $file_name,
 				"export_to" => $export_to,
 				"path" => $path,
-				"all" => count($customers),
+				"all" => we_compat_count($customers),
 				"cmd" => "do_export",
 				"step" => 4));
 
@@ -1162,7 +1162,7 @@ function doNext(){
 			);
 
 
-		$exports = count($customers);
+		$exports = we_compat_count($customers);
 		$percent = max(min(($all ? (int) ((($all - $exports + 2) / $all) * 100) : 0), 100), 0);
 
 

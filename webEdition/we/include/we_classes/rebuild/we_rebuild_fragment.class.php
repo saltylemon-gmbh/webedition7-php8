@@ -48,7 +48,7 @@ class we_rebuild_fragment extends we_fragment_base{
 	}
 
 	function updateProgressBar(){
-		$percent = round((100 / count($this->alldata)) * (1 + $this->currentTask));
+		$percent = round((100 / we_compat_count($this->alldata)) * (1 + $this->currentTask));
 		echo we_html_element::jsElement('if(parent.wizbusy.document.getElementById("progr")){
 	parent.wizbusy.document.getElementById("progr").style.display="";
 };

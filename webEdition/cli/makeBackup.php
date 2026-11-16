@@ -314,7 +314,7 @@ if(!isset($_SESSION['weS']['weBackupVars']) || empty($_SESSION['weS']['weBackupV
 			print "\nExporting to " . $_backup_filename . "\n";
 		}
 
-		if(isset($_SESSION['weS']['weBackupVars']['extern_files']) && count($_SESSION['weS']['weBackupVars']['extern_files']) > 0){
+		if(isset($_SESSION['weS']['weBackupVars']['extern_files']) && we_compat_count($_SESSION['weS']['weBackupVars']['extern_files']) > 0){
 
 			if($_REQUEST['verbose']){
 				print "Exporting extern files...\n";

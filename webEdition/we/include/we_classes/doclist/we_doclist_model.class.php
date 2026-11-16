@@ -142,7 +142,7 @@ class we_doclist_model extends we_search_modelBase{
 			$this->setViewDoclistSearch = we_base_request::_(we_base_request::STRING, 'we_cmd', $this->setViewDoclistSearch, 'setView' . $this->whichSearch);
 			$this->searchstartDoclistSearch = we_base_request::_(we_base_request::INT, 'we_cmd', $this->searchstartDoclistSearch, 'searchstart' . $this->whichSearch);
 			$this->anzahlDoclistSearch = we_base_request::_(we_base_request::INT, 'we_cmd', $this->anzahlDoclistSearch, 'anzahl' . $this->whichSearch);
-			$this->height = count($this->searchFieldsDoclistSearch);
+			$this->height = we_compat_count($this->searchFieldsDoclistSearch);
 
 			// reindex search arrays
 			$this->searchDoclistSearch = array_merge($this->searchDoclistSearch);

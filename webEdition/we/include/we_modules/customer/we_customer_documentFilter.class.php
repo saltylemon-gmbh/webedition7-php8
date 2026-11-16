@@ -233,7 +233,7 @@ class we_customer_documentFilter extends we_customer_abstractFilter{
 			$checkFields[] = 'modelType';
 		}
 
-		for($i = 0; $i < count($checkFields); $i++){
+		for($i = 0; $i < we_compat_count($checkFields); $i++){
 			$fn = 'get' . ucfirst($checkFields[$i]);
 			if($filter1->$fn($i) != $filter2->$fn($i)){
 				return false;

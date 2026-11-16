@@ -340,7 +340,7 @@ if($we_doc->ContentType == we_base_ContentTypes::TEMPLATE){
 
 	$tagselect = '<select onkeydown="return openTagWizWithReturn(event?event:window.event)" class="defaultfont" style="width: 250px; height: 100px;" size="7" ondblclick="edit_wetag(this.value);" name="tagSelection" id="tagSelection" onchange="WE().layout.button.enable(document, \'btn_direction_right_applyCode\')">';
 
-	for($i = 0; $i < count($allWeTags); $i++){
+	for($i = 0; $i < we_compat_count($allWeTags); $i++){
 		$tagselect .= '
 	<option value="' . $allWeTags[$i] . '">' . $allWeTags[$i] . '</option>';
 	}

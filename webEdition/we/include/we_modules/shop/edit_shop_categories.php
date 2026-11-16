@@ -94,7 +94,7 @@ $selCategoryDirs = we_html_tools::htmlSelect('weShopCatDir', $allCategoryDirs, 1
 if($shopCategoriesDir && intval($shopCategoriesDir) !== -1){
 	$allVats = we_shop_vats::getAllShopVATs();
 	$vatGroups = array();
-	if(count($allVats) > 0){
+	if(we_compat_count($allVats) > 0){
 		$doWriteRelations = !$relations ? true : false;
 		foreach($allVats as $vatObj){
 			if(!isset($vatGroups[$vatObj->territory])){
@@ -118,9 +118,9 @@ if($shopCategoriesDir && intval($shopCategoriesDir) !== -1){
 	}
 
 	$shopCategories = we_shop_category::getShopCatFieldsFromDir('', false, true, $shopCategoriesDir, true, true, true, '', 'Path');
-	$catsTable = new we_html_table(array('cellpadding' => 2, 'cellspacing' => 4), (count($shopCategories) * 6), 5);
+	$catsTable = new we_html_table(array('cellpadding' => 2, 'cellspacing' => 4), (we_compat_count($shopCategories) * 6), 5);
 	$catsDirTable = new we_html_table(array('cellpadding' => 2, 'cellspacing' => 4), 7, 5);
-	if(is_array($shopCategories) && count($shopCategories) > 1){
+	if(is_array($shopCategories) && we_compat_count($shopCategories) > 1){
 		$i = $iTmp = 0;
 
 		foreach($shopCategories as $k => $cat){
@@ -151,11 +151,11 @@ if($shopCategoriesDir && intval($shopCategoriesDir) !== -1){
 			$table->setCol($i, 3, array('class' => 'defaultfont', 'width' => 174, 'style' => 'padding-bottom: 10px'), g_l('modules_shop', '[shopcats][title_taxationMode]'));
 			$table->setCol($i++, 4, array('class' => 'defaultfont', 'width' => 240, 'style' => 'padding-bottom: 10px'), $taxPrinciple);
 
-			if(!count($allVats)){
+			if(!we_compat_count($allVats)){
 				$table->setCol($i, 3, array('class' => 'defaultfont', 'width' => 140), g_l('modules_shop', '[shopcats][warning_noVatsDefined]'));
 			} else {
 				$holderCountryTable = new we_html_table(array('class' => 'default'), 1, 2);
-				$countriesTable = new we_html_table(array('class' => 'default'), max((count($allVats) - 1), 1), 2);
+				$countriesTable = new we_html_table(array('class' => 'default'), max((we_compat_count($allVats) - 1), 1), 2);
 
 				$c = -1;
 				foreach($vatGroups as $k => $v){

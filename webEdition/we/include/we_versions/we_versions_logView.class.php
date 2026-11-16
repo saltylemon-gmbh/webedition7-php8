@@ -197,7 +197,7 @@ function back(id) {
 	public function printContent(){
 		$content = $this->getContent();
 		$out = '';
-		$anz = count($content);
+		$anz = we_compat_count($content);
 		if($anz){
 			$out .= '<div style="text-align:center" width="100%"><table width="100%" class="default middlefont">';
 //		$out .= '<thead>';
@@ -276,7 +276,7 @@ function back(id) {
 					g_l('logging', '[contenttype]') .
 					'</td></tr></thead>';
 
-				$anzGesamt = count($data);
+				$anzGesamt = we_compat_count($data);
 
 				$orderedArray = array();
 				foreach($data as $k => $v){

@@ -58,7 +58,7 @@ class we_fragment_del extends we_fragment_base{
 		if($this->data == $currentID){
 			$_SESSION['weS']['we_go_seem_start'] = true;
 		}
-		$percent = round((100 / count($this->alldata)) * (1 + $this->currentTask));
+		$percent = round((100 / we_compat_count($this->alldata)) * (1 + $this->currentTask));
 		echo we_html_element::jsElement('parent.delmain.setProgressText("pb1","' . sprintf(g_l('delete', '[delete_entry]'), $p) . '");parent.delmain.setProgress(' . $percent . ');');
 	}
 

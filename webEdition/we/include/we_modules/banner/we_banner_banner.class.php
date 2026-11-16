@@ -175,7 +175,7 @@ class we_banner_banner extends we_banner_base{
 			$this->MediaLinks[] = $this->bannerIntID;
 		}
 
-		$c = count($this->MediaLinks);
+		$c = we_compat_count($this->MediaLinks);
 		for($i = 0; $i < $c; $i++){
 			if(!$this->MediaLinks[$i] || !is_numeric($this->MediaLinks[$i])){
 				unset($this->MediaLinks[$i]);

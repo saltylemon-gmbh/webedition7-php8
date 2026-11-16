@@ -119,7 +119,7 @@ class we_listview_banner extends we_listview_base{
 		} else if(stripos("rate", $this->order) === 0){
 			usort($this->docs, (preg_match('|^rate +desc|i', $this->order) ? "we_sort_banners_rate_desc" : "we_sort_banners_rate"));
 		}
-		$this->anz_all = count($this->docs);
+		$this->anz_all = we_compat_count($this->docs);
 		$this->anz = min($this->rows, $this->anz_all - $this->start);
 	}
 

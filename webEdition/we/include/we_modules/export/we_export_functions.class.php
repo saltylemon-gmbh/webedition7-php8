@@ -412,7 +412,7 @@ abstract class we_export_functions{
 	 * @return     array
 	 */
 	static function remove_from_check_array($check_array, $tagname){
-		for($i = 0; $i < count($check_array); $i++){
+		for($i = 0; $i < we_compat_count($check_array); $i++){
 			if(isset($check_array[$i]) && $check_array[$i] == $tagname){
 				unset($check_array[$i]);
 			}

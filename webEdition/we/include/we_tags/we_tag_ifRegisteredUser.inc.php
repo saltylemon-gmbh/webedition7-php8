@@ -54,18 +54,18 @@ function we_tag_ifRegisteredUser(array $attribs){
 				switch($matchType){
 					case 'one':
 						$tmp = array_intersect($perm, $match);
-						$ret &= count($tmp) > 0;
+						$ret &= we_compat_count($tmp) > 0;
 						break;
 					case 'contains':
 						$tmp = array_intersect($perm, $match);
-						$ret &= count($tmp) == count($match);
+						$ret &= we_compat_count($tmp) == we_compat_count($match);
 						break;
 					default:
 					case 'exact':
-						$ret &= count($perm) == count($match);
+						$ret &= we_compat_count($perm) == we_compat_count($match);
 						if($ret){
 							$tmp = array_intersect($perm, $match);
-							$ret &= count($tmp) == count($perm);
+							$ret &= we_compat_count($tmp) == we_compat_count($perm);
 						}
 						break;
 				}

@@ -59,7 +59,7 @@ class we_dialog_Hyperlink extends we_dialog_base{
 		if($href){
 			$this->args['href'] = $href;
 			$href = explode(':', $this->args['href']);
-			if(count($href) == 2){
+			if(we_compat_count($href) == 2){
 				list($type, $ref) = $href;
 				$type.=':';
 			} else {

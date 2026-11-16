@@ -207,12 +207,12 @@ abstract class we_customer_EI{
 			$cp->setFromCharset($charset);
 			$cp->setEnclosure(($enclose === '') ? '"' : $enclose);
 			$cp->parseCSV();
-			$num = count($cp->FieldNames);
+			$num = we_compat_count($cp->FieldNames);
 			$recs = array();
 			for($c = 0; $c < $num; $c++){
 				$recs[$c] = $cp->CSVFieldName($c);
 			}
-			for($i = 0; $i < count($recs); $i++){
+			for($i = 0; $i < we_compat_count($recs); $i++){
 				if($fieldnames){
 					$nodes[$recs[$i]] = array();
 				} else {

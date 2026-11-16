@@ -244,7 +244,7 @@ ORDER BY o.OF_ID'); // get the shop-objects from DB;
 
 				$content = array();
 
-				for($nr = 0, $i = ($actPage * $nrOfPage); $i < count($orderRows) && $i < ($actPage * $nrOfPage + $nrOfPage); $i++, $nr++){
+				for($nr = 0, $i = ($actPage * $nrOfPage); $i < we_compat_count($orderRows) && $i < ($actPage * $nrOfPage + $nrOfPage); $i++, $nr++){
 					$isPublished = $orderRows[$i]['cPub'] > 0 ? true : false;
 					$publishedStylePre = $isPublished ? '<span>' : '<span style="color: red">';
 
@@ -266,7 +266,7 @@ ORDER BY o.OF_ID'); // get the shop-objects from DB;
 				// now the pager class at last:
 				// Pager: Zweite Linkliste zeigen
 				$parts[] = array(
-					'html' => we_shop_pager::getStandardPagerHTML(getPagerLinkObj(), $actPage, $nrOfPage, count($orderRows)),
+					'html' => we_shop_pager::getStandardPagerHTML(getPagerLinkObj(), $actPage, $nrOfPage, we_compat_count($orderRows)),
 				);
 
 				echo we_html_multiIconBox::getHTML("revenues", $parts, 30, "", -1, "", "", false, sprintf(g_l('tabs', '[module][artList]'), $topInfo));
@@ -314,7 +314,7 @@ ORDER BY o.OF_ID'); // get the shop-objects from DB;
 				);
 
 				$content = array();
-				for($nr = 0, $i = ($actPage * $nrOfPage); $i < count($orderRows) && $i < ($actPage * $nrOfPage + $nrOfPage); $i++, $nr++){
+				for($nr = 0, $i = ($actPage * $nrOfPage); $i < we_compat_count($orderRows) && $i < ($actPage * $nrOfPage + $nrOfPage); $i++, $nr++){
 					$isPublished = $orderRows[$i]['dPub'] > 0 ? true : false;
 					$publishedStylePre = $isPublished ? '<span>' : '<span style="color: red">';
 					$content[$nr] = array(
@@ -332,7 +332,7 @@ ORDER BY o.OF_ID'); // get the shop-objects from DB;
 				);
 
 				$parts[] = array(
-					'html' => we_shop_pager::getStandardPagerHTML(getPagerLinkDoc(), $actPage, $nrOfPage, count($orderRows)),
+					'html' => we_shop_pager::getStandardPagerHTML(getPagerLinkDoc(), $actPage, $nrOfPage, we_compat_count($orderRows)),
 				);
 
 				echo we_html_multiIconBox::getHTML("revenues", $parts, 30, "", -1, "", "", false, sprintf(g_l('tabs', '[module][artList]'), $topInfo));

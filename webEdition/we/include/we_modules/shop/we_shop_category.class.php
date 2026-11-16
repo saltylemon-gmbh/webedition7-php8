@@ -348,7 +348,7 @@ class we_shop_category extends we_category{
 	 * @return bool
 	 */
 	public static function isShopCategoryID($id){
-		$ids = count(self::$shopCatIDs) ? self::$shopCatIDs : self::getAllShopCatIDs(false);
+		$ids = we_compat_count(self::$shopCatIDs) ? self::$shopCatIDs : self::getAllShopCatIDs(false);
 		$ids[] = self::getShopCatDir();
 
 		return in_array(intval($id), $ids);
@@ -396,8 +396,8 @@ class we_shop_category extends we_category{
 			$inactives = array();
 			if(self::$mustCheckIsInactive === -1){
 				$inactives = self::getIsInactiveFromDB(true);
-				$numCats = count(self::getAllShopCatIDs(false));
-				self::$mustCheckIsInactive = count($inactives) && $numCats !== count($inactives);
+				$numCats = we_compat_count(self::getAllShopCatIDs(false));
+				self::$mustCheckIsInactive = we_compat_count($inactives) && $numCats !== we_compat_count($inactives);
 			}
 
 			if(self::$mustCheckIsInactive === true){
@@ -466,9 +466,9 @@ class we_shop_category extends we_category{
 		$ret = parent::we_getCategories('', ',', $showpath, null, $rootdir, $tmpField, $path, true, ($activeOnly ? : $assoc), $allFields, $includeDir, ($order ? : ($field ? : 'ID')));
 		if($activeOnly){
 			$isInactiveIds = isset($isInactiveIds) ? $isInactiveIds : self::getIsInactiveFromDB(true);
-			$numCats = count($ret) - ($includeDir ? 1 : 0);
+			$numCats = we_compat_count($ret) - ($includeDir ? 1 : 0);
 
-			if(!empty($isInactiveIds) && count($isInactiveIds) !== $numCats){
+			if(!empty($isInactiveIds) && we_compat_count($isInactiveIds) !== $numCats){
 				foreach($isInactiveIds as $k){
 					unset($ret[$k]);
 				}

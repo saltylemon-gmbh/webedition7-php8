@@ -202,7 +202,7 @@ switch(we_base_request::_(we_base_request::STRING, 'we_cmd', 'frameset', 1)){
 		<body style="margin:0px;padding:0px;">
 			<form name="we_form" action="<?php echo WEBEDITION_DIR; ?>we_cmd.php" method="post">
 				<?php
-				if(($cnt = count($_REQUEST['we_cmd'])) > 3){
+				if(($cnt = we_compat_count($_REQUEST['we_cmd'])) > 3){
 					for($i = 3; $i < $cnt; $i++){
 						echo we_html_element::htmlHidden('we_cmd[' . ($i - 3) . ']', we_base_request::_(we_base_request::RAW, 'we_cmd', '', $i));
 					}

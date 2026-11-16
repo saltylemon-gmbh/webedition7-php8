@@ -240,7 +240,7 @@ function we_submitForm(url){
 			if($weShipping->shipping){
 
 				$tblPart = '';
-				for($i = 0; $i < count($weShipping->shipping); $i++){
+				for($i = 0; $i < we_compat_count($weShipping->shipping); $i++){
 
 					$tblRowName = 'weShippingId_' . $i;
 

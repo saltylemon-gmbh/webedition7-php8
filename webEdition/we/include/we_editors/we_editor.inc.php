@@ -350,10 +350,10 @@ if(
 	if(!empty($GLOBALS['we_editmode'])){
 		$matches = array();
 		preg_match_all('|<form( name="we_form")|i', $contents, $matches, PREG_PATTERN_ORDER);
-		if($matches && count($matches[0])/* >2 */){
+		if($matches && we_compat_count($matches[0])/* >2 */){
 			//find the number of we-forms
-			$all = count($matches[0]);
-			$no = count(array_filter($matches[1]));
+			$all = we_compat_count($matches[0]);
+			$no = we_compat_count(array_filter($matches[1]));
 			if($no > 1){
 				//sth very bad must have happend to have 2 we forms in one page
 				$warn = $no . ' ' . g_l('parser', '[form][we]');
@@ -399,7 +399,7 @@ if(
 ####TEMPLATE_SAVE_CODE2_START###
 					$TEMPLATE_SAVE_CODE2 = true;
 					$arr = we_rebuild_base::getTemplAndDocIDsOfTemplate($we_doc->ID, true, true);
-					$nrDocsUsedByThisTemplate = count($arr['documentIDs']);
+					$nrDocsUsedByThisTemplate = we_compat_count($arr['documentIDs']);
 					$isTemplatesUsedByThisTemplate = $we_doc->ID && f('SELECT 1 FROM ' . TEMPLATES_TABLE . ' WHERE MasterTemplateID=' . $we_doc->ID . ' LIMIT 1');
 					$somethingNeedsToBeResaved = ($nrDocsUsedByThisTemplate + $isTemplatesUsedByThisTemplate) > 0;
 

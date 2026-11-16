@@ -215,7 +215,7 @@ class we_ui_controls_Select extends we_ui_abstract_AbstractFormElement{
 	 * @return int
 	 */
 	function getOptionNum(){
-		return count($this->getOptions());
+		return we_compat_count($this->getOptions());
 	}
 
 	/**
@@ -240,7 +240,7 @@ class we_ui_controls_Select extends we_ui_abstract_AbstractFormElement{
 	function addOptions($options){
 
 		if(!empty($options)){
-			$count = count($options);
+			$count = we_compat_count($options);
 			foreach($options as $key => $val){
 				$this->addOption($key, $val);
 			}

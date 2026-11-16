@@ -182,7 +182,7 @@ class we_folder extends we_root{
 			$spl = explode('/', $path);
 			$folderName = array_pop($spl);
 			$p = array();
-			$anz = count($spl);
+			$anz = we_compat_count($spl);
 			$last_pid = 0;
 			while($spl){
 				array_push($p, array_shift($spl));
@@ -684,7 +684,7 @@ class we_folder extends we_root{
 		);
 
 		if(($this->Table == FILE_TABLE || (defined('OBJECT_FILES_TABLE') && $this->Table == OBJECT_FILES_TABLE))
- && (count($GLOBALS['weFrontendLanguages']) > 1)){
+ && (we_compat_count($GLOBALS['weFrontendLanguages']) > 1)){
 			if(permissionhandler::hasPerm('ADMINISTRATOR')){
 				$parts[] = array('icon' => "lang.gif", "headline" => g_l('weClass', '[language]'), "html" => $this->formLangLinks(), 'noline' => 1, 'space' => we_html_multiIconBox::SPACE_MED2);
 				$parts[] = array(

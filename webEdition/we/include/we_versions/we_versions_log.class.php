@@ -62,7 +62,7 @@ class we_versions_log{
 		$this->db->query('SELECT ID,timestamp,typ,userID FROM ' . $this->db->escape($this->table) . ' ORDER BY timestamp DESC');
 		$m = 0;
 		while($this->db->next_record()){
-			for($i = 0; $i < count($tableInfo); $i++){
+			for($i = 0; $i < we_compat_count($tableInfo); $i++){
 				$columnName = $tableInfo[$i]["name"];
 				if(in_array($columnName, $this->persistent_slots)){
 					$content[$m][$columnName] = $this->db->f($columnName);

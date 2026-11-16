@@ -72,14 +72,14 @@ class we_html_table extends we_html_baseCollection{
 		if(isset($this->childs)){
 			if(array_key_exists(0, $this->childs)){
 				if(is_array($this->childs[0]->childs)){
-					$cols_num = count($this->childs[0]->childs);
+					$cols_num = we_compat_count($this->childs[0]->childs);
 				}
 			}
 		}
 		for($i = 0; $i < $rows_num; $i++){
 			$this->childs[] = new we_html_baseCollection("tr");
 			for($j = 0; $j < $cols_num; $j++){
-				$this->childs[count($this->childs) - 1]->childs[] = new we_html_baseElement("td");
+				$this->childs[we_compat_count($this->childs) - 1]->childs[] = new we_html_baseElement("td");
 			}
 		}
 	}
@@ -115,9 +115,9 @@ class we_html_table extends we_html_baseCollection{
 		$row->setAttributes($attribs);
 
 		if($cols_num){
-			if($cols_num > count($row->childs)){
+			if($cols_num > we_compat_count($row->childs)){
 				$row->addChild(new we_html_baseElement('td'));
-			} else if($cols_num < count($row->childs)){
+			} else if($cols_num < we_compat_count($row->childs)){
 				$row->childs = array_splice($row->childs, ($cols_num - 1));
 			}
 		}
@@ -208,17 +208,17 @@ class we_html_table extends we_html_baseCollection{
 		}
 
 		$copy = $this->copy();
-		$rows_num = count($copy->childs);
+		$rows_num = we_compat_count($copy->childs);
 
 		for($i = 0; $i < $rows_num; $i++){
 			$row = & $copy->getChild($i);
-			$cols_num = count($row->childs);
+			$cols_num = we_compat_count($row->childs);
 			$colspan = 0;
 			for($j = 0; $j < $cols_num; $j++){
 				if($colspan){
 					$row->delChild($j);
 					$j--;
-					$cols_num = count($row->childs);
+					$cols_num = we_compat_count($row->childs);
 					$colspan--;
 				} else {
 					$col = $row->getChild($j);

@@ -55,9 +55,9 @@ class we_shop_shop{
 
 	function next_record(){
 		$shoppingCartItems = $this->ShoppingCartItems;
-		$this->anz = count($this->IDs);
+		$this->anz = we_compat_count($this->IDs);
 
-		if($this->count < count($this->IDs)){
+		if($this->count < we_compat_count($this->IDs)){
 			$cartKey = $this->IDs[$this->count];
 			$this->ShoppingCartKey = $cartKey;
 

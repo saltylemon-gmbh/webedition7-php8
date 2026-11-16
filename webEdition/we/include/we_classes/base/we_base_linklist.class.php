@@ -50,7 +50,7 @@ class we_base_linklist{
 		$limit = empty($attribs['limit']) ? 0 : abs($attribs['limit']);
 		$this->editmode = (!empty($GLOBALS["we_editmode"]) && (!isset($GLOBALS["lv"])));
 		if(!$this->editmode){
-			$this->show = count($this->listArray);
+			$this->show = we_compat_count($this->listArray);
 			if($limit > 0 && $this->show > $limit){
 				$this->show = $limit;
 			}
@@ -462,7 +462,7 @@ class we_base_linklist{
 			++$this->cnt;
 		}
 		$ret = ($this->show == -1 || $this->show > $this->cnt);
-		$GLOBALS['we_position']['linklist'][$this->name] = array('size' => count($this->listArray), 'position' => $this->cnt);
+		$GLOBALS['we_position']['linklist'][$this->name] = array('size' => we_compat_count($this->listArray), 'position' => $this->cnt);
 		if($this->pos++ == -1){
 			reset($this->listArray);
 			return $ret & ($this->length() > 0);
@@ -483,7 +483,7 @@ class we_base_linklist{
 				// Create button object
 				// Create buttons
 				$upbut = we_html_button::create_button(we_html_button::DIRUP, "javascript:setScrollTo();WE().layout.weEditorFrameController.getActiveEditorFrame().setEditorIsHot(true);we_cmd('up_link_at_list','" . $this->attribs["name"] . "','" . key($this->listArray) . "')", true, 0, 0, "", "", !($this->cnt > 0));
-				$downbut = we_html_button::create_button(we_html_button::DIRDOWN, "javascript:setScrollTo();WE().layout.weEditorFrameController.getActiveEditorFrame().setEditorIsHot(true);we_cmd('down_link_at_list','" . $this->attribs["name"] . "','" . key($this->listArray) . "')", true, 0, 0, "", "", !($this->cnt < (count($this->listArray) - 1)));
+				$downbut = we_html_button::create_button(we_html_button::DIRDOWN, "javascript:setScrollTo();WE().layout.weEditorFrameController.getActiveEditorFrame().setEditorIsHot(true);we_cmd('down_link_at_list','" . $this->attribs["name"] . "','" . key($this->listArray) . "')", true, 0, 0, "", "", !($this->cnt < (we_compat_count($this->listArray) - 1)));
 				$editbut = we_html_button::create_button('fa:btn_edit_link,fa-lg fa-pencil,fa-lg fa-link', "javascript:setScrollTo();WE().layout.weEditorFrameController.getActiveEditorFrame().setEditorIsHot(true);we_cmd('edit_linklist','" . $this->attribs["name"] . "','" . key($this->listArray) . "')", true);
 				$trashbut = we_html_button::create_button(we_html_button::TRASH, "javascript:setScrollTo();WE().layout.weEditorFrameController.getActiveEditorFrame().setEditorIsHot(true);we_cmd('delete_linklist','" . $this->attribs["name"] . "','" . key($this->listArray) . "','')", true);
 				echo $plusbut . $upbut . $downbut . $editbut . $trashbut . '<br/>';
@@ -520,11 +520,11 @@ class we_base_linklist{
 	}
 
 	function length(){
-		return count($this->listArray);
+		return we_compat_count($this->listArray);
 	}
 
 	function upLink($nr){
-		if($nr > 0 && $nr < count($this->listArray)){
+		if($nr > 0 && $nr < we_compat_count($this->listArray)){
 			$temp = isset($this->listArray[$nr - 1]) ? $this->listArray[$nr - 1] : '';
 			$this->listArray[$nr - 1] = $this->listArray[$nr];
 			$this->listArray[$nr] = $temp;
@@ -532,7 +532,7 @@ class we_base_linklist{
 	}
 
 	function downLink($nr){
-		if($nr >= 0 && ($nr + 1) < count($this->listArray)){
+		if($nr >= 0 && ($nr + 1) < we_compat_count($this->listArray)){
 			$temp = isset($this->listArray[$nr + 1]) ? $this->listArray[$nr + 1] : '';
 			$this->listArray[$nr + 1] = $this->listArray[$nr];
 			$this->listArray[$nr] = $temp;
@@ -548,7 +548,7 @@ class we_base_linklist{
 			}
 		}
 		unset($cur);
-		for($i = count($this->listArray); $i > $nr; $i--){
+		for($i = we_compat_count($this->listArray); $i > $nr; $i--){
 			$this->listArray[$i] = $this->listArray[$i - 1];
 		}
 		$this->listArray[$nr] = $l;
@@ -576,7 +576,7 @@ class we_base_linklist{
 
 	private function getMaxListNrID(){
 		$n = $out = 0;
-		for($i = 0; $i < count($this->listArray); $i++){
+		for($i = 0; $i < we_compat_count($this->listArray); $i++){
 			if($this->listArray[$i]["nr"] > $n){
 				$n = $this->listArray[$i]["nr"];
 				$out = $i;

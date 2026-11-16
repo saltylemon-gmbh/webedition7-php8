@@ -38,22 +38,22 @@ $array_or = array();
 $array_not = array();
 $array_and[0] = $arr[0];
 
-for($i = 1; $i < count($arr); $i++){
+for($i = 1; $i < we_compat_count($arr); $i++){
 	switch($arr[$i]){
 		case 'not':
 			$i++;
-			$array_not[count($array_not)] = $arr[$i];
+			$array_not[we_compat_count($array_not)] = $arr[$i];
 			break;
 		case 'and':
 			$i++;
-			$array_and[count($array_and)] = $arr[$i];
+			$array_and[we_compat_count($array_and)] = $arr[$i];
 			break;
 		case 'or':
 			$i++;
-			$array_or[count($array_or)] = $arr[$i];
+			$array_or[we_compat_count($array_or)] = $arr[$i];
 			break;
 		default:
-			$array_and[count($array_and)] = $arr[$i];
+			$array_and[we_compat_count($array_and)] = $arr[$i];
 			break;
 	}
 }

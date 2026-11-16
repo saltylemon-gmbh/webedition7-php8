@@ -27,7 +27,7 @@ abstract class we_rebuild_base{
 
 	public static function rebuild($data, $printIt = false){
 		if($printIt){
-			$newLine = count($_SERVER['argv']) ? "\n" : "<br/>\n";
+			$newLine = we_compat_count($_SERVER['argv']) ? "\n" : "<br/>\n";
 		}
 
 		switch($data['type']){
@@ -282,7 +282,7 @@ abstract class we_rebuild_base{
 		}
 		$data = array();
 		if(permissionhandler::hasPerm('REBUILD_META')){
-			$foldersQuery = count($metaFolders) ? ' AND ParentId IN(' . implode(',', $metaFolders) . ') ' : '';
+			$foldersQuery = we_compat_count($metaFolders) ? ' AND ParentId IN(' . implode(',', $metaFolders) . ') ' : '';
 			$GLOBALS['DB_WE']->query('SELECT ID,path FROM ' . FILE_TABLE . ' WHERE ContentType="' . we_base_ContentTypes::IMAGE . '" AND Extension IN (".jpg","jpeg","wbmp") ' . $foldersQuery);
 			while($GLOBALS['DB_WE']->next_record()){
 				$data[] = array(

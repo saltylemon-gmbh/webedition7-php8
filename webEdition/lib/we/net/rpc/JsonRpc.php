@@ -89,7 +89,7 @@ class we_net_rpc_JsonRpc{
 		$serviceComponents = explode(".", $phpObj['service']);
 
 		/* Ensure that each component begins with a letter */
-		for($i = 0; $i < count($serviceComponents); $i++){
+		for($i = 0; $i < we_compat_count($serviceComponents); $i++){
 			if(!preg_match('/^[a-zA-Z]/', $serviceComponents[$i])){
 				$error->SetError(we_net_rpc_JsonRpcError::kErrorIllegalService, "A service name component does not begin with a letter");
 				return $error->getError();
@@ -200,7 +200,7 @@ class we_net_rpc_JsonRpc{
 		/* Now that we've instantiated service, we should find the requested method */
 		if(!method_exists($service, $method)){
 			$error->SetError(JsonRpcError_MethodNotFound, "Method `" . $phpObj['method'] . "` not found " .
-				"in service class `" . $serviceComponents[count($serviceComponents) - 1] . "`.");
+				"in service class `" . $serviceComponents[we_compat_count($serviceComponents) - 1] . "`.");
 			return $error->getError();
 			/* never gets here */
 		}

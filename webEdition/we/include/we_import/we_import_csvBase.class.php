@@ -105,11 +105,11 @@ class we_import_csvBase{
 	}
 
 	function CSVNumRows(){
-		return count($this->Fields);
+		return we_compat_count($this->Fields);
 	}
 
 	function CSVNumFields(){
-		return count($this->FieldNames);
+		return we_compat_count($this->FieldNames);
 	}
 
 	function setCursor($pos){

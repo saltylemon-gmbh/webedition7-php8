@@ -112,7 +112,7 @@ if(we_base_request::_(we_base_request::STRING, 'do') == 'delete' && !empty($remo
 			$obsolete = array();
 		}
 
-		$table = new we_html_table(array('class' => 'default middlefont', 'width' => '100%'), count($obsolete) + 1, 6);
+		$table = new we_html_table(array('class' => 'default middlefont', 'width' => '100%'), we_compat_count($obsolete) + 1, 6);
 		$table->setRowAttributes(0, array('class' => 'boxHeader'));
 		$table->setColContent(0, 0, '');
 		$table->setColContent(0, 1, 'Block');

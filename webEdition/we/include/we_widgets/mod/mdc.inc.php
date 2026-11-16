@@ -25,7 +25,7 @@
 
 if(!isset($aProps)){//preview requested
 	$all = explode(';', we_base_request::_(we_base_request::RAW_CHECKED, 'we_cmd', '', 1));
-	list($dir, $dt_tid, $cats) = (count($all) > 1 ?
+	list($dir, $dt_tid, $cats) = (we_compat_count($all) > 1 ?
 			$all :
 			array($all[0], '', ''));
 
@@ -43,7 +43,7 @@ $mdc = "";
 if(!isset($aCsv)){
 	$aCsv = explode(';', $aProps[3]);
 }
-if($aCsv && count($aCsv) == 3){
+if($aCsv && we_compat_count($aCsv) == 3){
 	$binary = $aCsv[1];
 	$csv = $aCsv[2];
 	$table = ($binary[1]) ? OBJECT_FILES_TABLE : FILE_TABLE;

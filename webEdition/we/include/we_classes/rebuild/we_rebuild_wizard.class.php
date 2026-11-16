@@ -627,7 +627,7 @@ set_button_state(' . ($allbutdisabled ? 1 : 0) . ');
 			$newFolders = array();
 			//$wsArray = makeArrayFromCSV($ws);
 			$foldersArray = makeArrayFromCSV($folders);
-			for($i = 0; $i < count($foldersArray); $i++){
+			for($i = 0; $i < we_compat_count($foldersArray); $i++){
 				if(we_users_util::in_workspace($foldersArray[$i], $ws)){
 					$newFolders[] = $foldersArray[$i];
 				}
@@ -652,12 +652,12 @@ set_button_state(' . ($allbutdisabled ? 1 : 0) . ');
 
 		$dthidden = '';
 		$doctypesArray = makeArrayFromCSV($doctypes);
-		for($i = 0; $i < count($doctypesArray); $i++){
+		for($i = 0; $i < we_compat_count($doctypesArray); $i++){
 			$dthidden .= we_html_element::htmlHidden('doctypes[' . $i . ']', $doctypesArray[$i]);
 		}
 		$thumbsHidden = '';
 		$thumbsArray = makeArrayFromCSV($thumbs);
-		for($i = 0; $i < count($thumbsArray); $i++){
+		for($i = 0; $i < we_compat_count($thumbsArray); $i++){
 			$thumbsHidden .= we_html_element::htmlHidden('thumbs[' . $i . ']', $thumbsArray[$i]);
 		}
 		return array(

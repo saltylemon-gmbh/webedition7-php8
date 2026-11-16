@@ -22,6 +22,8 @@
  * @package none
  * @license    http://www.gnu.org/copyleft/gpl.html  GPL
  */
+//PHP 8 compatibility layer (polyfills) - templates include this file first
+require_once(__DIR__ . '/fixOldPhp.inc.php');
 function correctUml($in){//FIXME: need charset!!
 	//FIXME: can we use this (as in objectfile): preg_replace(array('~&szlig;~','~&(.)(uml|grave|acute|circ|tilde|ring|cedil|slash|caron);|&(..)(lig);|&#.*;~', '~[^0-9a-zA-Z/._-]~'), array('ss','${1}${3}', ''), htmlentities($text, ENT_COMPAT, $this->Charset));
 	return strtr($in, array('ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue', 'ß' => 'ss'));
@@ -216,7 +218,7 @@ function makeCSVFromArray($arr, $prePostKomma = false, $sep = ','){
 		return '';
 	}
 
-	$replaceKomma = (count($arr) > 1) || ($prePostKomma == true);
+	$replaceKomma = (we_compat_count($arr) > 1) || ($prePostKomma == true);
 
 	if($replaceKomma){
 		foreach($arr as &$a){
@@ -329,12 +331,12 @@ function getPathsFromTable($table, we_database_base $db, $type = we_base_constan
 		$idArr = makeArrayFromCSV($wsIDs);
 		$wsPaths = makeArrayFromCSV(id_to_path($wsIDs, $table, $db));
 		$qfoo = array();
-		for($i = 0; $i < count($wsPaths); $i++){
+		for($i = 0; $i < we_compat_count($wsPaths); $i++){
 			if((!$limitCSV) || we_users_util::in_workspace($idArr[$i], $limitCSV, FILE_TABLE, $db)){
 				$qfoo[] = ' Path LIKE "' . $db->escape($wsPaths[$i]) . '%" ';
 			}
 		}
-		if(!count($qfoo)){
+		if(!we_compat_count($qfoo)){
 			return array();
 		}
 		$query[] = ' (' . implode(' OR ', $qfoo) . ' )';
@@ -349,7 +351,7 @@ function getPathsFromTable($table, we_database_base $db, $type = we_base_constan
 	}
 	$out = $first ? array(0 => $first) : array();
 
-	$db->query('SELECT ID,Path FROM ' . $db->escape($table) . (count($query) ? ' WHERE ' . implode(' AND ', $query) : '') . ' ORDER BY ' . $order);
+	$db->query('SELECT ID,Path FROM ' . $db->escape($table) . (we_compat_count($query) ? ' WHERE ' . implode(' AND ', $query) : '') . ' ORDER BY ' . $order);
 	while($db->next_record()){
 		$out[$db->f('ID')] = $db->f('Path');
 	}
@@ -774,7 +776,7 @@ function getWeFrontendLanguagesForBackend(){
 	$targetLang = array_search($GLOBALS['WE_LANGUAGE'], getWELangs());
 	foreach($GLOBALS['weFrontendLanguages'] as $Locale){
 		$temp = explode('_', $Locale);
-		$la[$Locale] = (count($temp) == 1 ?
+		$la[$Locale] = (we_compat_count($temp) == 1 ?
 			CheckAndConvertISObackend(we_base_country::getTranslation($temp[0], we_base_country::LANGUAGE, $targetLang) . ' ' . $Locale) :
 			CheckAndConvertISObackend(we_base_country::getTranslation($temp[0], we_base_country::LANGUAGE, $targetLang) . ' (' . we_base_country::getTranslation($temp[1], we_base_country::TERRITORY, $targetLang) . ') ' . $Locale));
 	}
@@ -1012,7 +1014,7 @@ function we_templatePost(){
 			p_r(get_included_files());
 		}
 
-		if(ob_get_level() && count(array_diff(($handler = ob_list_handlers()), array('zlib output compression'))) && (end($handler) == 'default output handler')){//if still document active, we have to do url replacements
+		if(ob_get_level() && we_compat_count(array_diff(($handler = ob_list_handlers()), array('zlib output compression'))) && (end($handler) == 'default output handler')){//if still document active, we have to do url replacements
 			$urlReplace = we_folder::getUrlReplacements($GLOBALS['DB_WE']);
 // --> Glossary Replacement
 			$useGlossary = ((defined('GLOSSARY_TABLE') && (!isset($GLOBALS['WE_MAIN_DOC']) || $GLOBALS['WE_MAIN_ID'] == $GLOBALS['we_doc']->ID)) && (isset($GLOBALS['we_doc']->InGlossar) && $GLOBALS['we_doc']->InGlossar == 0) && we_glossary_replace::useAutomatic());

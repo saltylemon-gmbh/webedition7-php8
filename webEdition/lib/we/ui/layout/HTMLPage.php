@@ -259,7 +259,7 @@ EOS;
 			$this->addJSFile(LIB_DIR . 'we/core/EventController.js');
 
 			if(!$this->_appName || ($this->_appName && !we_app_Common::isJMenu($this->_appName))){
-				for($i = 0; $i < count($this->_CSSFiles); $i++){
+				for($i = 0; $i < we_compat_count($this->_CSSFiles); $i++){
 					if($this->_CSSFiles[$i]['path'] == we_ui_layout_Themes::computeCSSUrl(__CLASS__)){
 						unset($this->_CSSFiles[$i]);
 					}

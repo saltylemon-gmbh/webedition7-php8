@@ -165,7 +165,7 @@ class we_listview_multiobject extends we_listview_objectBase{
 					}
 				}
 			} else {
-				$this->anz_all = count($this->objects);
+				$this->anz_all = we_compat_count($this->objects);
 			}
 
 			$this->DB_WE->query('SELECT ' . $sqlParts['fields'] . $calendar_select . ' FROM ' . $sqlParts["tables"] . ' JOIN ' . OBJECT_FILES_TABLE . ' ON `' . OBJECT_FILES_TABLE . '`.ID=' . OBJECT_X_TABLE . $this->classID . '.OF_ID WHERE ' . OBJECT_X_TABLE . $this->classID . '.OF_ID IN (' . implode(',', $this->objects) . ') AND ' . ($this->searchable ? ' ' . OBJECT_X_TABLE . $this->classID . '.OF_IsSearchable=1 AND' : '') . ' ' . $pid_tail . $where_lang . " AND " . OBJECT_X_TABLE . $this->classID . '.OF_ID!=0 ' . ($join ? ' AND (' . $join . ') ' : '') . $cat_tail . $weDocumentCustomerFilter_tail . ' ' . ($sqlParts["publ_cond"] ? (' AND ' . $sqlParts["publ_cond"]) : '') . ' ' . ($sqlParts["cond"] ? (' AND (' . $sqlParts["cond"] . ') ') : '') . $calendar_where . $sqlParts['groupBy'] . $sqlParts["order"] . (($rows > 0 && $this->order) ? (' LIMIT ' . $this->start . ',' . $this->rows) : ''));
@@ -184,13 +184,13 @@ class we_listview_multiobject extends we_listview_objectBase{
 					}
 				}
 			} else {
-				for($i = $offset; $i < min($offset + $rows, count($this->objects)); $i++){
+				for($i = $offset; $i < min($offset + $rows, we_compat_count($this->objects)); $i++){
 					if(in_array($this->objects[$i], array_keys($mapping))){
 						$this->Record[] = $mapping[$this->objects[$i]];
 					}
 				}
 			}
-			$this->anz = count($this->Record);
+			$this->anz = we_compat_count($this->Record);
 		} else {
 			$this->anz_all = 0;
 			$this->anz = 0;
@@ -214,7 +214,7 @@ class we_listview_multiobject extends we_listview_objectBase{
 
 		if(!$this->calendar_struct['calendar'] || $fetch){
 
-			if($this->count < count($this->Record)){
+			if($this->count < we_compat_count($this->Record)){
 				$this->DB_WE->Record($this->Record[$this->count]);
 				$this->DB_WE->Record['we_wedoc_Path'] = $this->Path . '?we_objectID=' . $this->DB_WE->Record['OF_ID'];
 				$path_parts = pathinfo($this->Path);

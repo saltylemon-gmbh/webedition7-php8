@@ -442,7 +442,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 	function getHTMLPrintLists(){
 		$emails = array();
 		$out = '';
-		$count = count($this->View->newsletter->groups) + 1;
+		$count = we_compat_count($this->View->newsletter->groups) + 1;
 
 		$tab1 = '&nbsp;&nbsp;&nbsp;';
 		$tab2 = $tab1 . $tab1;
@@ -499,7 +499,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 		$tab3 = $tab1 . $tab1 . $tab1;
 
 		$emails = array();
-		$count = count($this->View->newsletter->groups) + 1;
+		$count = we_compat_count($this->View->newsletter->groups) + 1;
 
 		$out = we_html_element::htmlBr() .
 			we_html_element::htmlDiv(array("class" => "defaultfont"), $tab1 . we_html_element::htmlB(g_l('modules_newsletter', '[domain_check_begins]'))) .
@@ -667,7 +667,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 
 	function getHTMLCustomer($group){
 		$out = we_html_forms::checkbox($this->View->newsletter->groups[$group]->SendAll, (($this->View->newsletter->groups[$group]->SendAll == 0) ? false : true), "sendallcheck_$group", g_l('modules_newsletter', '[send_all]'), false, "defaultfont", "we_cmd('switch_sendall',$group);");
-        $out.= '('. g_l('modules_newsletter', '[reporting][mailing_all_emails]') . ' ' . count($this->View->getEmails(($group+1), we_newsletter_view::MAILS_ALL, 1))  .')';
+        $out.= '('. g_l('modules_newsletter', '[reporting][mailing_all_emails]') . ' ' . we_compat_count($this->View->getEmails(($group+1), we_newsletter_view::MAILS_ALL, 1))  .')';
 
 		if($this->View->newsletter->groups[$group]->SendAll == 0){
 
@@ -779,7 +779,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 
 		$js = we_html_element::jsElement("calendarSetup(" . $group . "," . $k . ");");
 
-		return we_html_element::htmlHiddens(array("filter_" . $group => count($filter))) .
+		return we_html_element::htmlHiddens(array("filter_" . $group => we_compat_count($filter))) .
 			$table->getHtml() . $js;
 	}
 
@@ -925,14 +925,14 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 		$counter = 0;
 
 		$parts = array(
-			array("headline" => "", "html" => we_html_element::htmlHiddens(array("blocks" => count($this->View->newsletter->blocks))), 'space' => we_html_multiIconBox::SPACE_MED2, 'noline' => 1)
+			array("headline" => "", "html" => we_html_element::htmlHiddens(array("blocks" => we_compat_count($this->View->newsletter->blocks))), 'space' => we_html_multiIconBox::SPACE_MED2, 'noline' => 1)
 		);
 
 		foreach($this->View->newsletter->blocks as $block){
 			$content = we_html_tools::htmlFormElementTable($this->getHTMLBlockType("block" . $counter . "_Type", $block->Type), g_l('modules_newsletter', '[name]'));
 
 			$values = array();
-			$count = count($this->View->newsletter->groups) + 1;
+			$count = we_compat_count($this->View->newsletter->groups) + 1;
 
 			for($i = 1; $i < $count; $i++){
 				$values[$i] = sprintf(g_l('modules_newsletter', '[mailing_list]'), $i);
@@ -1029,7 +1029,7 @@ window.onload=extraInit;');
 
 			$buttons = '<div style="margin-left:440px;">' .
 				we_html_button::create_button(we_html_button::PLUS, "javascript:we_cmd('addBlock','" . $counter . "')") .
-				(count($this->View->newsletter->blocks) > 1 ?
+				(we_compat_count($this->View->newsletter->blocks) > 1 ?
 					we_html_button::create_button(we_html_button::TRASH, "javascript:we_cmd('delBlock','" . $counter . "')") :
 					''
 				) . '</div>';
@@ -1044,7 +1044,7 @@ window.onload=extraInit;');
 	}
 
 	function getHTMLNewsletterGroups(){
-		$count = count($this->View->newsletter->groups);
+		$count = we_compat_count($this->View->newsletter->groups);
 		$out = we_html_multiIconBox::getJS();
 
 		for($i = 0; $i < $count; $i++){
@@ -1283,7 +1283,7 @@ window.onload=extraInit;');
 		$hm = we_base_request::_(we_base_request::INT, "hm", 0);
 
 		$content = '';
-		$count = count($this->View->newsletter->blocks);
+		$count = we_compat_count($this->View->newsletter->blocks);
 		for($i = 0; $i < $count; $i++){
 			$content.=$this->View->getContent($i, $gview, $hm);
 		}
@@ -1639,7 +1639,7 @@ self.focus();
 
 		$offset = max(we_base_request::_(we_base_request::INT, "offset", 0), 0);
 		$numRows = we_base_request::_(we_base_request::INT, "numRows", 15);
-		$anz = count($emails);
+		$anz = we_compat_count($emails);
 		$endRow = min($offset + $numRows, $anz);
 
 		switch($order){
@@ -1772,7 +1772,7 @@ self.focus();
 		));
 
 		if(!empty($emails)){
-			$add = we_html_button::create_button(we_html_button::PLUS, "javascript:editEmailFile(" . count($emails) . ",'','','','','','')");
+			$add = we_html_button::create_button(we_html_button::PLUS, "javascript:editEmailFile(" . we_compat_count($emails) . ",'','','','','','')");
 			$end = $nextprev->getHtml();
 
 			$nextprev->addCol(3);
@@ -1801,7 +1801,7 @@ self.focus();
 			}
 
 			$out = we_html_element::htmlDiv(array("class" => "middlefont lowContrast", 'style' => "text-align:center;padding-bottom:2em;"), "--&nbsp;" . $nlMessage . "&nbsp;--" . $selectStatus2) .
-				we_html_button::create_button(we_html_button::PLUS, "javascript:editEmailFile(" . count($emails) . ",'','','','','','')");
+				we_html_button::create_button(we_html_button::PLUS, "javascript:editEmailFile(" . we_compat_count($emails) . ",'','','','','','')");
 		}
 
 
@@ -2073,7 +2073,7 @@ self.focus();');
 		$content = "";
 
 		$emails = $this->View->getFromCache($emailcache . "_" . $egc);
-		$end = count($emails);
+		$end = we_compat_count($emails);
 
 		for($j = $start; $j < $end; $j++){
 			$email = trim($emails[$j][0]);

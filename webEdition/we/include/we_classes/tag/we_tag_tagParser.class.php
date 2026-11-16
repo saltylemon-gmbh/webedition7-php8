@@ -82,7 +82,7 @@ class we_tag_tagParser{
 			return $tmp;
 		}
 		$this->lastpos = 0;
-		$ende = $ende ? : count($this->tags);
+		$ende = $ende ? : we_compat_count($this->tags);
 		for($ipos = $start; $ipos < $ende;){
 			//t_e($ipos,$this->tags[$ipos],$ende);
 			if($this->tags[$ipos]){
@@ -151,14 +151,14 @@ class we_tag_tagParser{
 
 		$endtagpos = $tagPos;
 		$regs = array();
-		for($i = $ipos + 1; $i < count($this->tags); $i++){
+		for($i = $ipos + 1; $i < we_compat_count($this->tags); $i++){
 			if(preg_match('|(< ?/ ?we ?: ?' . $tagname . '[^a-z])|i', $this->tags[$i], $regs)){
 				$endtags[] = $regs[1];
 				if($tagcount){
 					$tagcount--;
 				} else {
 					// found endtag
-					for($n = 0; $n < count($endtags); $n++){
+					for($n = 0; $n < we_compat_count($endtags); $n++){
 						$endtagpos = strpos($code, $endtags[$n], $endtagpos + 1);
 					}
 					$this->tags[$i] = '';

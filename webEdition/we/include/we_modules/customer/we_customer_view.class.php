@@ -272,18 +272,18 @@ new (WE().util.jsWindow)(window, url,"customer_admin",-1,-1,600,420,true,true,tr
 						$sortarray = makeArrayFromCSV($sort);
 						$orderedarray = $this->customer->persistent_slots;
 
-						if(count($sortarray) != count($orderedarray)){
-							if(count($sortarray) < count($orderedarray)){
+						if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+							if(we_compat_count($sortarray) < we_compat_count($orderedarray)){
 								$sortarray[] = max($sortarray) + 1;
 							}
-							if(count($sortarray) < count($orderedarray)){
+							if(we_compat_count($sortarray) < we_compat_count($orderedarray)){
 								$sortarray[] = max($sortarray) + 1;
 							}
-							if(count($sortarray) < count($orderedarray)){
+							if(we_compat_count($sortarray) < we_compat_count($orderedarray)){
 								$sortarray[] = max($sortarray) + 1;
 							}
-							if(count($sortarray) != count($orderedarray)){
-								$sortarray = range(0, count($orderedarray) - 1);
+							if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+								$sortarray = range(0, we_compat_count($orderedarray) - 1);
 							}
 						}
 						$this->settings->setEditSort(implode(',', $sortarray));
@@ -303,8 +303,8 @@ close();';
 				$sort = $this->settings->getEditSort();
 				$sortarray = makeArrayFromCSV($sort);
 				$orderedarray = $this->customer->persistent_slots;
-				if(count($sortarray) != count($orderedarray)){
-					$sortarray = range(0, count($orderedarray) - 1);
+				if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+					$sortarray = range(0, we_compat_count($orderedarray) - 1);
 				}
 				$orderedarray = array_combine($sortarray, $orderedarray);
 				ksort($orderedarray);
@@ -316,7 +316,7 @@ close();';
 						$val--;
 					}
 				}
-				if($sortarray[count($sortarray) - 1] == ''){
+				if($sortarray[we_compat_count($sortarray) - 1] == ''){
 					array_pop($sortarray);
 				}
 				$this->settings->setEditSort(implode(',', $sortarray));
@@ -335,7 +335,7 @@ close();';
 				break;
 			case 'reset_edit_order':
 				$orderedarray = $this->customer->persistent_slots;
-				$sortarray = range(0, count($orderedarray) - 1);
+				$sortarray = range(0, we_compat_count($orderedarray) - 1);
 				$this->settings->setEditSort(implode(',', $sortarray));
 				$this->settings->save();
 				break;
@@ -344,12 +344,12 @@ close();';
 				$sort = $this->settings->getEditSort();
 				$sortarray = makeArrayFromCSV($sort);
 				$orderedarray = $this->customer->persistent_slots;
-				if(count($sortarray) != count($orderedarray)){
-					if(count($sortarray) < count($orderedarray)){
+				if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+					if(we_compat_count($sortarray) < we_compat_count($orderedarray)){
 						$sortarray[] = max($sortarray) + 1;
 					}
-					if(count($sortarray) != count($orderedarray)){
-						$sortarray = range(0, count($orderedarray) - 1);
+					if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+						$sortarray = range(0, we_compat_count($orderedarray) - 1);
 					}
 				}
 				$orderedarray = array_combine($sortarray, $orderedarray);
@@ -373,12 +373,12 @@ close();';
 				$sort = $this->settings->getEditSort();
 				$sortarray = makeArrayFromCSV($sort);
 				$orderedarray = $this->customer->persistent_slots;
-				if(count($sortarray) != count($orderedarray)){
-					if(count($sortarray) < count($orderedarray)){
+				if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+					if(we_compat_count($sortarray) < we_compat_count($orderedarray)){
 						$sortarray[] = max($sortarray) + 1;
 					}
-					if(count($sortarray) != count($orderedarray)){
-						$sortarray = range(0, count($orderedarray) - 1);
+					if(we_compat_count($sortarray) != we_compat_count($orderedarray)){
+						$sortarray = range(0, we_compat_count($orderedarray) - 1);
 					}
 				}
 				$orderedarray = array_combine($sortarray, $orderedarray);
@@ -386,7 +386,7 @@ close();';
 
 				$curpos = array_search($field, $orderedarray);
 				$curpos1 = $curpos + 1;
-				if($curpos != count($orderedarray) - 1){
+				if($curpos != we_compat_count($orderedarray) - 1){
 					$sort = str_replace(array(',' . $curpos . ',', ',' . $curpos1 . ','), array(',XX,', ',YY,'), $sort);
 					$sort = str_replace(array(',XX,', ',YY,'), array(',' . $curpos1 . ',', ',' . $curpos . ','), $sort);
 					$this->settings->setEditSort($sort);
@@ -732,19 +732,19 @@ self.close();');
 		);
 
 
-		for($i = 1; $i < count($arr); $i++){
+		for($i = 1; $i < we_compat_count($arr); $i++){
 			switch($arr[$i]){
 				case 'not':
 					$i++;
-					$array['AND NOT'][count($array['NOT'])] = $arr[$i];
+					$array['AND NOT'][we_compat_count($array['NOT'])] = $arr[$i];
 					break;
 				case 'and':
 					$i++;
-					$array['AND'][count($array['AND'])] = $arr[$i];
+					$array['AND'][we_compat_count($array['AND'])] = $arr[$i];
 					break;
 				case'or':
 					$i++;
-					$array['OR'][count($array['OR'])] = $arr[$i];
+					$array['OR'][we_compat_count($array['OR'])] = $arr[$i];
 					break;
 				default:
 			}
@@ -823,7 +823,7 @@ self.close();');
 				$out = we_html_element::htmlHidden($field, $value);
 				$values = explode(',', $value);
 				$defs = explode(',', $props['default']);
-				$cnt = count($defs);
+				$cnt = we_compat_count($defs);
 				$i = 0;
 				foreach($defs as $def){
 					$attribs = array('type' => 'checkbox', 'name' => $field . '_multi_' . ($i++), 'value' => $def, 'onclick' => 'setMultiSelectData(\'' . $field . '\',' . $cnt . ');');

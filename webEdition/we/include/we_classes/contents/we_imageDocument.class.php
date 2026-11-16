@@ -742,7 +742,7 @@ img' . self::$imgCnt . 'Out.src = "' . ($src? : $this->Path) . '";';
 			foreach($parts as $part){
 				$part = trim($part);
 				$fieldParts = explode('/', $part);
-				if(count($fieldParts) > 1){
+				if(we_compat_count($fieldParts) > 1){
 					$tagType = strtolower(trim($fieldParts[0]));
 					$tagName = trim($fieldParts[1]);
 					if(!(isset($fields[$fieldName]) && is_array($fields[$fieldName]))){

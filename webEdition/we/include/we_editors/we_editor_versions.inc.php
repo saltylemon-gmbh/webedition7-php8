@@ -31,7 +31,7 @@ echo we_html_tools::getHtmlTop() .
 require_once(WE_INCLUDES_PATH . 'we_editors/we_editor_script.inc.php');
 
 $content = $versionsView->getVersionsOfDoc();
-$foundItems = count($content);
+$foundItems = we_compat_count($content);
 
 echo we_html_tools::getCalendarFiles() .
  $versionsView->getJS() .

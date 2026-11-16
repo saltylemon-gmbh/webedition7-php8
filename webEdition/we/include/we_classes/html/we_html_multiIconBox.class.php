@@ -60,12 +60,12 @@ abstract class we_html_multiIconBox{
 			$leftContent = $icon ? : (($leftWidth && (!$forceRightHeadline)) ? $headline : '');
 
 			$out.=(isset($c['class']) ? '<div class="' . $c['class'] . '">' : '') .
-				($i == $foldAtNr && $foldAtNr < count($content) ? // only if the folded items contain stuff.
+				($i == $foldAtNr && $foldAtNr < we_compat_count($content) ? // only if the folded items contain stuff.
 					we_html_element::htmlSpan(array('class' => 'btn_direction_weMultibox_table' . ($marginLeft ? ' withMargin' : '')), self::_getButton($uniqname, "weToggleBox('" . $uniqname . "','" . addslashes($foldDown) . "','" . addslashes($foldRight) . "');" . ($delegate ? : "" ), ($displayAtStartup ? 'down' : 'right'), g_l('global', '[openCloseBox]')) .
 						'<span class="toggleBox" id="text_' . $uniqname . '" onclick="weToggleBox(\'' . $uniqname . '\',\'' . addslashes($foldDown) . '\',\'' . addslashes($foldRight) . '\');' . ($delegate ? : "" ) . '">' . ($displayAtStartup ? $foldDown : $foldRight) . '</span>'
 					) .
 					'<br/><table id="table_' . $uniqname . '" class="default iconBoxTable" style="' . ($displayAtStartup ? '' : 'display:none') . '"><tr><td>' : '') .
-				'<div class="weMultiIconBoxContent ' . ($i < (count($content) - 1) && (empty($c['noline'])) ? 'weMultiIconBoxLine' : '' ) . ($marginLeft ? ' withMargin' : '') . '" id="div_' . $uniqname . '_' . $i . '">' .
+				'<div class="weMultiIconBoxContent ' . ($i < (we_compat_count($content) - 1) && (empty($c['noline'])) ? 'weMultiIconBoxLine' : '' ) . ($marginLeft ? ' withMargin' : '') . '" id="div_' . $uniqname . '_' . $i . '">' .
 				($leftContent || $leftWidth ?
 					'<div class="multiiconleft largeicons leftSpace-' . $leftWidth . '">' . ((!$leftContent) && $leftWidth ? "&nbsp;" : $leftContent) . '</div>' :
 					'') .
@@ -75,7 +75,7 @@ abstract class we_html_multiIconBox{
 				(isset($c['class']) ? '</div>' : '');
 		}
 
-		if($foldAtNr >= 0 && $foldAtNr < count($content)){
+		if($foldAtNr >= 0 && $foldAtNr < we_compat_count($content)){
 			$out .= '</td></tr></table>';
 		}
 

@@ -342,7 +342,7 @@ class we_document extends we_root{
 				$this->setElement($cur . '_' . $new_nr, '');
 			}
 
-			for($i = count($listarray); $i > $nr; $i--){
+			for($i = we_compat_count($listarray); $i > $nr; $i--){
 				$listarray[$i] = $listarray[$i - 1];
 			}
 
@@ -373,7 +373,7 @@ class we_document extends we_root{
 			return;
 		}
 		$listarray = we_unserialize($list);
-		$newPos = min($nr + $number, count($listarray) - 1);
+		$newPos = min($nr + $number, we_compat_count($listarray) - 1);
 		$temp = $listarray[$newPos];
 		$listarray[$newPos] = $listarray[$nr];
 		$listarray[$nr] = $temp;

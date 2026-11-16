@@ -368,7 +368,7 @@ abstract class we_SEEM{
 	static function getSEEM_Links(array $oldArray){
 		$newArray = array();
 		$seem_attrib = array();
-		for($i = 0; $i < count($oldArray[0]); $i++){
+		for($i = 0; $i < (isset($oldArray[0]) ? we_compat_count($oldArray[0]) : 0); $i++){ //PHP 8: count(null) is a TypeError
 			if(preg_match('/ seem="(.*)"/', $oldArray[0][$i], $seem_attrib)){
 
 				$newArray[0][] = $oldArray[0][$i];
@@ -606,7 +606,7 @@ abstract class we_SEEM{
 	static function removeSEEMLinks(array $oldArray){
 		$newArray = array();
 
-		for($i = 0, $j = 0; $i < count($oldArray[2]); $i++){
+		for($i = 0, $j = 0; $i < we_compat_count($oldArray[2] ?? null); $i++){
 			if(preg_match('/ seem="(.*)"/', $oldArray[0][$i])){
 				//  This link is a SEEM Link, this is handled seperately - so it will be removed
 			} else {
@@ -681,7 +681,7 @@ abstract class we_SEEM{
 	static function getPathsFromForms($formArray){
 		$thePaths = array();
 
-		for($i = 0; $i < count($formArray[0]); $i++){
+		for($i = 0; $i < we_compat_count($formArray[0] ?? null); $i++){
 			$theAttribs = self::getAttributesFromTag($formArray[0][$i]);
 			$thePaths[$i] = (isset($theAttribs["action"]) ?
 					$theAttribs["action"] :
@@ -737,7 +737,7 @@ abstract class we_SEEM{
 
 		preg_match_all('/(\w+)' . $trenner . '=' . $trenner . "[\"\']?([^\"\' >]*)[\"\']?/i", $tag, $parameters);
 
-		for($j = 0; $j < count($parameters[1]); $j++){
+		for($j = 0; $j < we_compat_count($parameters[1] ?? null); $j++){
 			$attribs[$parameters[1][$j]] = $parameters[2][$j];
 		}
 		return $attribs;
@@ -754,7 +754,7 @@ abstract class we_SEEM{
 	 * @return  code        string the new code
 	 */
 	static function rebuildForms($code, $formArray){
-		for($i = 0; $i < count($formArray[0]); $i++){
+		for($i = 0; $i < we_compat_count($formArray[0] ?? null); $i++){
 
 			$theAttribs = self::getAttributesFromTag($formArray[0][$i]);
 			$newForm = '<form';

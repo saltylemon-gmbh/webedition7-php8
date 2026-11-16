@@ -35,17 +35,17 @@ if(permissionhandler::hasPerm('CAN_SEE_QUICKSTART')){
 	if(!$bResetProps && $iLayoutCols){
 		$aDat = we_unserialize(we_base_preferences::getUserPref('cockpit_dat')) ?: $aCfgProps;
 		$aTrf = we_unserialize(we_base_preferences::getUserPref('cockpit_rss')) ?: $aTopRssFeeds;
-		if(count($aDat) > $iLayoutCols){
-			while(count($aDat) > $iLayoutCols){
+		if(we_compat_count($aDat) > $iLayoutCols){
+			while(we_compat_count($aDat) > $iLayoutCols){
 				$aDelCol = array_pop($aDat);
 				foreach($aDelCol as $aShiftWidget){
-					$aDat[count($aDat) - 1][] = $aShiftWidget;
+					$aDat[we_compat_count($aDat) - 1][] = $aShiftWidget;
 				}
 			}
 			we_base_preferences::setUserPref('cockpit_dat', we_serialize($aDat, SERIALIZE_JSON));
 			we_base_preferences::setUserPref('cockpit_rss', we_serialize($aTrf, SERIALIZE_JSON));
 		}
-		$iDatLen = count($aDat);
+		$iDatLen = we_compat_count($aDat);
 	} else {
 		$iLayoutCols = $iDefCols;
 		$_SESSION['prefs']['cockpit_amount_columns'] = $iDefCols;
@@ -55,7 +55,7 @@ if(permissionhandler::hasPerm('CAN_SEE_QUICKSTART')){
 		we_base_preferences::setUserPref('cockpit_rss', we_serialize($aTopRssFeeds, SERIALIZE_JSON));
 		$aDat = $aCfgProps;
 		$aTrf = $aTopRssFeeds;
-		$iDatLen = count($aDat);
+		$iDatLen = we_compat_count($aDat);
 	}
 	?>
 		<script><!--
@@ -89,7 +89,7 @@ if(permissionhandler::hasPerm('CAN_SEE_QUICKSTART')){
 	$count_j = $iDatLen;
 	foreach($aDat as $d){
 		$i = 0;
-		$count_i = count($d);
+		$count_i = we_compat_count($d);
 		echo "[";
 		reset($d);
 		while((list(, $v) = each($d))){

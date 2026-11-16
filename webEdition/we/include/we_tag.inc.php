@@ -160,11 +160,11 @@ function we_setVarArray(&$arr, $string, $value){
 	  $arr_matches = $arr_matches[1];
 	  array_unshift($arr_matches, $first); */
 	$arr_matches = preg_split('/\]\[|\[|\]/', $string);
-	$last = count($arr_matches) - 1;
+	$last = we_compat_count($arr_matches) - 1;
 	unset($arr_matches[$last--]); //preg split has an empty element at the end
 	foreach($arr_matches as $pos => $dimension){
 		if(empty($dimension)){
-			$dimension = count($current);
+			$dimension = we_compat_count($current);
 		}
 		if($pos == $last){
 			$current[$dimension] = $value;
@@ -236,8 +236,8 @@ function printElement($code){
 
 function getArrayValue($var, $name, $arrayIndex, $isset = false){
 	$arr_matches = preg_split('/\]\[|\[|\]/', $arrayIndex);
-	if(count($arr_matches) > 1){
-		unset($arr_matches[count($arr_matches) - 1]);
+	if(we_compat_count($arr_matches) > 1){
+		unset($arr_matches[we_compat_count($arr_matches) - 1]);
 	}
 	if($name !== null){
 		$arr_matches[0] = $name;
@@ -326,7 +326,7 @@ function cutText($text, $max = 0, $striphtml = false){
 	preg_match_all('%(&#?[[:alnum:]]+;)|([^<&]*)|<(/?)([[:alnum:]]+)([ \t\r\n]+[[:alnum:]]+[ \t\r\n]*=[ \t\r\n]*"[^"]*")*[ \t\r\n]*(/?)>%sm', $text, $foo, PREG_SET_ORDER);
 
 	foreach($foo as $cur){
-		switch(count($cur)){
+		switch(we_compat_count($cur)){
 			case 2://entity
 				if($max > 0){
 					$ret .= $cur[0];

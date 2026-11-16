@@ -537,11 +537,11 @@ class Image_Transform_Driver_GD extends Image_Transform
     function free()
     {
         $this->resized = false;
-        if (is_resource($this->imageHandle)) {
+        if ((is_resource($this->imageHandle) || is_object($this->imageHandle))) {
             if(PHP_VERSION_ID < 80000){ ImageDestroy($this->imageHandle); }
         }
         $this->imageHandle = null;
-        if (is_resource($this->oldImage)){
+        if ((is_resource($this->oldImage) || is_object($this->oldImage))){
             if(PHP_VERSION_ID < 80000){ ImageDestroy($this->oldImage); }
         }
         $this->oldImage = null;

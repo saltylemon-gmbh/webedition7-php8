@@ -133,7 +133,7 @@ class we_newsletter_view extends we_modules_view{
 		foreach($this->newsletter->groups as $g => $group){
 			$filter = $group->getFilter();
 			if($filter){
-				$out.=we_html_element::htmlHidden('filter_' . $g, count($filter));
+				$out.=we_html_element::htmlHidden('filter_' . $g, we_compat_count($filter));
 
 				foreach($filter as $k => $v){
 					foreach($fields_names as $field){
@@ -395,7 +395,7 @@ top.content.editor.edfooter.location=WE().consts.dirs.WEBEDITION_DIR + "we_showM
 						if($acTable){
 							$weAcResult = $weAcQuery->getItemById(we_base_request::_(we_base_request::INT, 'block' . $i . '_LinkID'), $acTable, array('IsFolder'));
 
-							if(!is_array($weAcResult) || count($weAcResult) < 1 || $weAcResult[0]['IsFolder'] == 1){
+							if(!is_array($weAcResult) || we_compat_count($weAcResult) < 1 || $weAcResult[0]['IsFolder'] == 1){
 								echo we_html_element::jsElement(we_message_reporting::getShowMessageCall(sprintf(g_l('modules_newsletter', '[blockFieldError]'), ($i + 1), $acErrorField), we_message_reporting::WE_MESSAGE_ERROR));
 								return;
 							}
@@ -1137,7 +1137,7 @@ new (WE().util.jsWindow)(window, url,"newsletter_send",-1,-1,600,400,true,true,t
 
 	function getGroupBlocks($group){
 		$content = array();
-		$count = count($this->newsletter->blocks);
+		$count = we_compat_count($this->newsletter->blocks);
 		if($group == 0){
 			for($i = 0; $i < $count; $i++){
 				$content[] = $i;
@@ -1369,9 +1369,9 @@ new (WE().util.jsWindow)(window, url,"newsletter_send",-1,-1,600,400,true,true,t
 
 	function getEmailsNum(){
 		$out = 0;
-		$count = count($this->newsletter->groups);
+		$count = we_compat_count($this->newsletter->groups);
 		for($i = 0; $i < $count; $i++){
-			$out+=count($this->getEmails($i + 1, self::MAILS_ALL, 1));
+			$out+=we_compat_count($this->getEmails($i + 1, self::MAILS_ALL, 1));
 		}
 		return $out;
 	}
@@ -1471,7 +1471,7 @@ new (WE().util.jsWindow)(window, url,"newsletter_send",-1,-1,600,400,true,true,t
 		if($cachemails){
 			// BEGIN cache emails groups
 			$emailcache = we_base_file::getUniqueId();
-			$groupcount = count($this->newsletter->groups) + 1;
+			$groupcount = we_compat_count($this->newsletter->groups) + 1;
 
 			$ret["emailcache"] = $emailcache;
 			$buffer = array();
@@ -1500,7 +1500,7 @@ new (WE().util.jsWindow)(window, url,"newsletter_send",-1,-1,600,400,true,true,t
 				$cc++;
 			}
 
-			$ret["ecount"] = count($buffer);
+			$ret["ecount"] = we_compat_count($buffer);
 
 			$groups = 0;
 			$tmp = array();
@@ -1525,7 +1525,7 @@ new (WE().util.jsWindow)(window, url,"newsletter_send",-1,-1,600,400,true,true,t
 		// END cache emails groups
 		// BEGIN cache newlsetter blocks
 		$blockcache = we_base_file::getUniqueId();
-		$blockcount = count($this->newsletter->blocks);
+		$blockcount = we_compat_count($this->newsletter->blocks);
 
 		$ret["blockcache"] = $blockcache;
 

@@ -51,7 +51,7 @@ abstract class we_updater{
 	public static function updateUsers($db = null){ //FIXME: remove after 6.5 from 6360/update6300.php
 		$db = $db ?: new DB_WE();
 		$db->delTable(PREFS_TABLE . '_old');
-		if(count(getHash('SELECT * FROM ' . PREFS_TABLE . ' LIMIT 1', null, MYSQL_ASSOC)) > 3){
+		if(we_compat_count(getHash('SELECT * FROM ' . PREFS_TABLE . ' LIMIT 1', null, MYSQL_ASSOC)) > 3){
 			//make a backup
 			$db->query('CREATE TABLE ' . PREFS_TABLE . '_old LIKE ' . PREFS_TABLE);
 			$db->query('INSERT INTO ' . PREFS_TABLE . '_old SELECT * FROM ' . PREFS_TABLE);
@@ -335,7 +335,7 @@ SELECT CID FROM ' . LINK_TABLE . ' WHERE DocumentTable="tblFile" AND Type="attri
 			}
 		}
 		unlink($path . 'del.files');
-		file_put_contents($path . 'deleted.files', ($all ? "Deleted Files: " . count($delFiles) . "\n\n" . implode("\n", $delFiles) : "File del.files empty"));
+		file_put_contents($path . 'deleted.files', ($all ? "Deleted Files: " . we_compat_count($delFiles) . "\n\n" . implode("\n", $delFiles) : "File del.files empty"));
 
 		return true;
 	}

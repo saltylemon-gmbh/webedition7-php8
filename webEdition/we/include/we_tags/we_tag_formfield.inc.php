@@ -60,7 +60,7 @@ function we_tag_formfield(array $attribs){
 				$ff[$m[2]]['default'] = $attribs[$k];
 			}
 			if(in_array($m[0], $mandatoryFields)){
-				for($i = (count($mandatoryFields) - 1); $i >= 0; $i--){
+				for($i = (we_compat_count($mandatoryFields) - 1); $i >= 0; $i--){
 					if($mandatoryFields[$i] == $m[0]){
 						unset($mandatoryFields[$i]);
 					}
@@ -118,7 +118,7 @@ function we_tag_formfield(array $attribs){
 				$default = isset($m['default']) ? makeArrayFromCSV($m['default']) : array();
 
 				if($m['change'] == 1){
-					if(count($default) > 1){
+					if(we_compat_count($default) > 1){
 						$valselect = '<select name="' . $name . 'tmp" onchange="this.form.elements[\'' . $nameprefix . 'ff_' . $type_sel . '_' . $f . ']\'].value=this.options[this.selectedIndex].value;">' .
 							'<option value=""></option>';
 						foreach($default as $v){
@@ -128,14 +128,14 @@ function we_tag_formfield(array $attribs){
 					} else {
 						$valselect = '';
 					}
-					if((!isset($m['value'])) && count($default) == 1){
+					if((!isset($m['value'])) && we_compat_count($default) == 1){
 						$val = $default[0];
 					}
 					$tbl .= '<input type="text" name="' . $nameprefix . 'ff_' . $type_sel . '_' . $f . ']" style="width:20em" ' . ($val ? ' value="' . $val . '"' : '') . ' />' . $valselect;
 				} else {
-					if(count($default) > 1){
+					if(we_compat_count($default) > 1){
 						$val = $GLOBALS['we_doc']->getElement($name, 'ff_' . $type_sel . '_' . $f);
-						if(count($default) > 1){
+						if(we_compat_count($default) > 1){
 							$valselect = '<select name="' . $nameprefix . 'ff_' . $type_sel . '_' . $f . ']">';
 							foreach($default as $v){
 								$valselect .= '<option value="' . $v . '"' . (($v == $val) ? " selected" : "") . '>' . $v . '</option>';

@@ -738,7 +738,7 @@ set_button_state(false);';
 					$data = we_versions_fragment::getDocuments($type, $version_reset);
 					break;
 			}
-			if(count($data)){
+			if(we_compat_count($data)){
 				$fr = new we_versions_fragment($taskname, $data);
 
 				return array();
@@ -1180,7 +1180,7 @@ set_button_state(false);';
 	 * @param array first element (array[0]) must be a javascript, second element (array[1]) must be the Body HTML
 	 */
 	static function getPage($contents){
-		if(!count($contents)){
+		if(!we_compat_count($contents)){
 			return '';
 		}
 		$headCal = we_html_tools::getCalendarFiles() . YAHOO_FILES;

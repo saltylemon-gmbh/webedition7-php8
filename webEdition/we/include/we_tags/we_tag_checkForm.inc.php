@@ -87,7 +87,7 @@ missingReq = weCheckFormMandatory(formular, required);';
 
 	if($password){
 		$pwFields = explode(',', $password);
-		if(count($pwFields) != 3){
+		if(we_compat_count($pwFields) != 3){
 			$jsPasword = '';
 			return parseError(g_l('parser', '[checkForm_password]'));
 		}

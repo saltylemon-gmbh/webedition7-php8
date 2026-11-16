@@ -229,11 +229,11 @@ class we_base_request{
 				return;
 			case self::STRING:
 			case self::STRING://strips tags
-				$var = filter_var($var, FILTER_SANITIZE_STRING, FILTER_FLAG_NO_ENCODE_QUOTES);
+				$var = we_compat_filter_string($var, false);
 				return;
 			case self::STRING_LIST:
 				//in lists, we don't accept quotes
-				$var = array_filter(array_map('trim', explode(',', filter_var($var, FILTER_SANITIZE_STRING))));
+				$var = array_filter(array_map('trim', explode(',', we_compat_filter_string($var))));
 				return;
 				//FIXME: what is the idea behin this? where is the difference to STRING?
 			case self::HTML:
@@ -281,7 +281,7 @@ class we_base_request{
 			//reduce duplicate requests on the same global scope
 			static $requests = array();
 			$requests[$name][$argname][] = getBacktrace(array('error_showDevice', 'error_handler', 'getBacktrace', 'display_error_message'));
-			if(count($requests[$name][$argname]) > 1){
+			if(we_compat_count($requests[$name][$argname]) > 1){
 				t_e('rerequest ', $name, $args, $requests[$name][$argname]);
 			}
 		}

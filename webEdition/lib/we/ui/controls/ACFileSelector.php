@@ -412,7 +412,7 @@ class we_ui_controls_ACFileSelector extends we_ui_abstract_AbstractFormElement{
 		//$contentTypes = array();
 		$contentTypesString = $this->getContentType();
 		$contentTypesArray = explode(",", $contentTypesString);
-		$countCTs = count($contentTypesArray);
+		$countCTs = we_compat_count($contentTypesArray);
 		if($countCTs === 1 && $contentTypesArray[0] === we_base_ContentTypes::FOLDER){
 			$this->setSelector(weSuggest::DirSelector);
 			$selector = '"we_selector_directory"';

@@ -77,7 +77,7 @@ class we_listview_variants extends we_listview_base{
 
 		// store model in listview object
 		$this->VariantData['Record'] = we_base_variants::getVariantData($this->Model, $this->DefaultName);
-		$this->anz_all = count($this->VariantData['Record']);
+		$this->anz_all = we_compat_count($this->VariantData['Record']);
 		$this->anz = min($this->rows, $this->anz_all);
 	}
 

@@ -133,7 +133,7 @@ class weSuggest{
 		$fildsObj = array();
 
 		// loop fields
-		for($i = 0; $i < count($this->inputfields); $i++){
+		for($i = 0; $i < we_compat_count($this->inputfields); $i++){
 			if(!$this->noAutoInits[$i]){
 				//$weErrorMarkId = str_replace("Input", "ErrorMark", $this->inputfields[$i]);
 				$weWorkspacePathArray = id_to_path(get_ws($this->tables[$i]), $this->tables[$i], null, true);
@@ -176,7 +176,7 @@ class weSuggest{
 				if(!empty($this->checkFieldsValues[$i])){
 					$additionalFields = "";
 					if(isset($this->setOnSelectFields[$i]) && is_array($this->setOnSelectFields[$i])){
-						for($j = 0; $j < count($this->setOnSelectFields[$i]); $j++){
+						for($j = 0; $j < we_compat_count($this->setOnSelectFields[$i]); $j++){
 							$additionalFields .= ($j > 0 ? "," : "") . str_replace('-', '_', $this->setOnSelectFields[$i][$j]);
 						}
 						$current .=",

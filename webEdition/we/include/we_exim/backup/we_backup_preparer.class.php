@@ -94,7 +94,7 @@ abstract class we_backup_preparer{
 		if($_SESSION['weS']['weBackupVars']['options']['backup_extern']){
 			$_SESSION['weS']['weBackupVars']['extern_files'] = array();
 			self::getFileList($_SESSION['weS']['weBackupVars']['extern_files']);
-			$_SESSION['weS']['weBackupVars']['extern_files_count'] = count($_SESSION['weS']['weBackupVars']['extern_files']);
+			$_SESSION['weS']['weBackupVars']['extern_files_count'] = we_compat_count($_SESSION['weS']['weBackupVars']['extern_files']);
 		}
 
 		$_SESSION['weS']['weBackupVars']['row_counter'] = 0;
@@ -149,7 +149,7 @@ abstract class we_backup_preparer{
 		if($_SESSION['weS']['weBackupVars']['handle_options']['core']){
 			self::clearTemporaryData('tblFile');
 			$_SESSION['weS']['weBackupVars']['files_to_delete'] = self::getFileLists();
-			$_SESSION['weS']['weBackupVars']['files_to_delete_count'] = count($_SESSION['weS']['weBackupVars']['files_to_delete']);
+			$_SESSION['weS']['weBackupVars']['files_to_delete_count'] = we_compat_count($_SESSION['weS']['weBackupVars']['files_to_delete']);
 		}
 
 		if($_SESSION['weS']['weBackupVars']['handle_options']['versions'] || $_SESSION['weS']['weBackupVars']['handle_options']['core'] || $_SESSION['weS']['weBackupVars']['handle_options']['object'] || $_SESSION['weS']['weBackupVars']['handle_options']['versions_binarys']

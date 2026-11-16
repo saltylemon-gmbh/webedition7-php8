@@ -113,7 +113,7 @@ class we_fragment_base{
 			}
 			we_base_file::insertIntoCleanUp($filename, 10 * 3600);
 		}
-		$this->numberOfTasks = count($this->alldata);
+		$this->numberOfTasks = we_compat_count($this->alldata);
 		$this->updateTaskPerFragment();
 		static::printHeader();
 		$this->printBodyTag($bodyAttributes);

@@ -221,7 +221,7 @@ if(!empty($this->model->ID)){
 					}
 					if(is_array($authornames)){
 						$authorentry = array();
-						for($i = 0; $i < count($authornames); $i++){
+						for($i = 0; $i < we_compat_count($authornames); $i++){
 							$htmla = '';
 							if(!empty($authorlinks[$i])){
 								$htmla .= '<a href="' . $authorlinks[$i] . '" target="_blank" >';
@@ -274,7 +274,7 @@ if(!empty($this->model->ID)){
 					}
 					if(is_array($authornames)){
 						$authorentry = array();
-						for($i = 0; $i < count($authornames); $i++){
+						for($i = 0; $i < we_compat_count($authornames); $i++){
 							$htmla = '';
 							if(!empty($authorlinks[$i])){
 								$htmla .= '<a href="' . $authorlinks[$i] . '" target="_blank" >';

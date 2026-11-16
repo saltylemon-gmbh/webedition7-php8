@@ -94,7 +94,7 @@ class we_versions_model extends we_search_modelBase{
 			$this->anzahlVersionSearch = we_base_request::_(we_base_request::INT, "anzahl", $this->anzahlVersionSearch);
 			$this->searchstartVersionSearch = we_base_request::_(we_base_request::STRING, "searchstart", $this->searchstartVersionSearch);
 			$this->searchFieldsVersionSearch = we_base_request::_(we_base_request::STRING, "searchFields");
-			$this->height = count($this->searchstartVersionSearch);
+			$this->height = we_compat_count($this->searchstartVersionSearch); //PHP 8: may be a string (TypeError)
 			$this->locationVersionSearch = we_base_request::_(we_base_request::STRING, "location", $this->locationVersionSearch);
 			$this->searchVersionSearch = we_base_request::_(we_base_request::STRING, "search", $this->searchVersionSearch);
 		} else {
@@ -119,7 +119,7 @@ class we_versions_model extends we_search_modelBase{
 				$this->searchstartVersionSearch = we_base_request::_(we_base_request::INT, 'we_cmd', $this->searchstartVersionSearch, 'searchstart');
 				$this->anzahlVersionSearch = we_base_request::_(we_base_request::INT, 'we_cmd', $this->anzahlVersionSearch, 'anzahl');
 				$this->searchFieldsVersionSearch = we_base_request::_(we_base_request::STRING, 'we_cmd', array(), 'searchFields');
-				$this->height = count($this->searchFieldsVersionSearch);
+				$this->height = we_compat_count($this->searchFieldsVersionSearch);
 				$this->searchVersionSearch = array_map('trim', we_base_request::_(we_base_request::STRING, 'we_cmd', array(), 'search'));
 				$this->locationVersionSearch = we_base_request::_(we_base_request::STRING, 'we_cmd', array(), 'location');
 			}

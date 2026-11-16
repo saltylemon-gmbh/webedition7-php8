@@ -267,8 +267,8 @@ class we_collection extends we_root{
 				}
 			}
 		}
-		$classListFrom = we_html_tools::htmlSelect('classListFrom', $unselectedClasses, max(count($allClasses), 5), '', true, array_merge($attribsFrom, array("id" => "classListFrom", "onDblClick" => "wePropertiesEdit.moveSelectedOptions(this.form['classListFrom'],this.form['classListTo'],true, 'object');")), 'value', 184);
-		$classListTo = we_html_tools::htmlSelect('classListTo', $selectedClasses, max(count($allClasses), 5), '', true, array_merge($attribsTo, array("id" => "classListTo", "onDblClick" => "wePropertiesEdit.moveSelectedOptions(this.form['classListTo'],this.form['classListFrom'],true, 'object');")), 'value', 184);
+		$classListFrom = we_html_tools::htmlSelect('classListFrom', $unselectedClasses, max(we_compat_count($allClasses), 5), '', true, array_merge($attribsFrom, array("id" => "classListFrom", "onDblClick" => "wePropertiesEdit.moveSelectedOptions(this.form['classListFrom'],this.form['classListTo'],true, 'object');")), 'value', 184);
+		$classListTo = we_html_tools::htmlSelect('classListTo', $selectedClasses, max(we_compat_count($allClasses), 5), '', true, array_merge($attribsTo, array("id" => "classListTo", "onDblClick" => "wePropertiesEdit.moveSelectedOptions(this.form['classListTo'],this.form['classListFrom'],true, 'object');")), 'value', 184);
 
 		$classTable = new we_html_table(array("class" => 'collection_props-classes default'), 1, 3);
 		$classTable->setCol(0, 0, null, $classListFrom);
@@ -388,7 +388,7 @@ class we_collection extends we_root{
 		$this->jsFormCollection .= "
 weCollectionEdit.isDragAndDrop = " . (self::isDragAndDrop() ? 1 : 0) . ";
 weCollectionEdit.gridItemDimension = " . json_encode($this->gridItemDimensions[$this->itemsPerRow]) . ";
-weCollectionEdit.maxIndex = " . count($items) . ";
+weCollectionEdit.maxIndex = " . we_compat_count($items) . ";
 weCollectionEdit.blankItem.list = '" . str_replace(array("'"), "\'", str_replace(array("\n\r", "\r\n", "\r", "\n"), "", $this->makeListItem($placeholders, '##INDEX##', $yuiSuggest, 1, true, true))) . "';
 weCollectionEdit.blankItem.listMinimal = '" . str_replace(array("'"), "\'", str_replace(array("\n\r", "\r\n", "\r", "\n"), "", $this->makeListItemMinimal($placeholders, '##INDEX##', $yuiSuggest, 1, true, true))) . "';
 weCollectionEdit.blankItem.grid = '" . str_replace(array("'"), "\'", str_replace(array("\n\r", "\r\n", "\r", "\n"), "", $this->makeGridItem($placeholders, '##INDEX##'))) . "';
@@ -877,10 +877,10 @@ weCollectionEdit.storage['item_-1'] = " . json_encode($this->getEmptyItem()) . "
 
 		$useEmpty = true;
 		if($pos === -1){
-			$pos = count($coll);
+			$pos = we_compat_count($coll);
 			if($useEmpty){
 				// find last collection item not empty
-				for($i = 0; $i < count($coll); $i++){
+				for($i = 0; $i < we_compat_count($coll); $i++){
 					if($coll[$i] != -1){
 						$pos = $i;
 					}

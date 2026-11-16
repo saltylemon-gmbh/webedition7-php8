@@ -68,7 +68,7 @@ class we_customer_selector extends we_users_selector{
 
 			if($pid){
 				$pidarr = explode('-|-', $pid);
-				unset($pidarr[count($pidarr) - 1]);
+				unset($pidarr[we_compat_count($pidarr) - 1]);
 			}
 
 			if(isset($settings->SortView[$sort])){
@@ -79,7 +79,7 @@ class we_customer_selector extends we_users_selector{
 
 			foreach($sort_defs as $c => $sortdef){
 				if(!empty($sortdef['function'])){
-					$select[] = '@select' . count($select) . ':=' . ($settings->customer->isInfoDate($sortdef['field']) ?
+					$select[] = '@select' . we_compat_count($select) . ':=' . ($settings->customer->isInfoDate($sortdef['field']) ?
 							sprintf($settings->FunctionTable[$sortdef['function']], 'FROM_UNIXTIME(' . $sortdef['field'] . ')') . ' AS ' . $sortdef['field'] . "_" . $sortdef["function"] :
 							sprintf($settings->FunctionTable[$sortdef['function']], $sortdef['field']) . ' AS ' . $sortdef['field'] . '_' . $sortdef['function']);
 
@@ -92,7 +92,7 @@ class we_customer_selector extends we_users_selector{
 								$sortdef['field'] . '_' . $sortdef['function'] . "='" . $pidarr[$c] . "'");
 					}
 				} else {
-					$select[] = '@select' . count($select) . ':=' . $sortdef['field'];
+					$select[] = '@select' . we_compat_count($select) . ':=' . $sortdef['field'];
 					$grouparr[] = $sortdef['field'];
 					$orderarr[] = $sortdef['field'] . ' ' . $sortdef['order'];
 					if(!empty($pidarr[$c])){
@@ -103,8 +103,8 @@ class we_customer_selector extends we_users_selector{
 				}
 			}
 
-			$level = count($pidarr);
-			$levelcount = count($grouparr);
+			$level = we_compat_count($pidarr);
+			$levelcount = we_compat_count($grouparr);
 
 			$grp = implode(',', array_slice($grouparr, 0, $level + 1));
 
@@ -152,7 +152,7 @@ top.currentID = "' . $this->id . '";';
 
 	private function getHeaderElements(){
 		$vals = explode('-|-', $this->dir);
-		unset($vals[count($vals) - 1]);
+		unset($vals[we_compat_count($vals) - 1]);
 		$out = array('0' => '/');
 		foreach($vals as $pos => $val){
 			$out[implode('-|-', array_slice($vals, 0, $pos + 1)) . '-|-'] = ($val ? : g_l('modules_customer', '[no_value]'));

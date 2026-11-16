@@ -438,8 +438,8 @@ function error_showDevice($type, $message, $file, $line, $skip = false){
 }
 
 function error_handler($type, $message, $file, $line, $context = null){
-	// Don't respond to the error if it was suppressed with a '@'
-	if(error_reporting() == 0){
+	// Don't respond to the error if it was suppressed with a '@' (PHP 8: error_reporting() is no longer 0 inside @, but masks out non-fatal errors)
+	if(!(error_reporting() & $type)){
 		return;
 	}
 	if(strpos($message, 'MYSQL-ERROR') === 0){

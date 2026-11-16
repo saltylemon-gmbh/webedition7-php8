@@ -204,10 +204,10 @@ function clearSearch() {
 		$table = new we_html_table(array(
 			'style' => 'margin: 5px 0px 0px 0px',
 			'class' => 'default',
-			'width' => '100%'), 1, count($colsArray) + 1);
+			'width' => '100%'), 1, we_compat_count($colsArray) + 1);
 
 		$table->setCol(0, 0, array('width' => 18), '');
-		for($i = 0; $i < count($colsArray); $i++){
+		for($i = 0; $i < we_compat_count($colsArray); $i++){
 			$table->setCol(0, $i + 1, array('class' => 'tableHeader defaultfont', 'width' => $colsArray[$i][0]), '<a href="javascript:doSort(\'' . $colsArray[$i][1] . '\');">' . g_l('modules_messaging', $colsArray[$i][2]) .
 				'&nbsp;' . (we_base_request::_(we_base_request::STRING, "si") == $colsArray[$i][1] ? self::sort_arrow(we_base_request::_(we_base_request::STRING, 'so'), "") : '') . '</a>'
 			);

@@ -386,7 +386,7 @@ function we_save() {
 			}
 
 			$out .= $rightContent .
-				'<div style="clear:both;' . ($i < (count($content) - 1) && (!isset($c['noline'])) ?
+				'<div style="clear:both;' . ($i < (we_compat_count($content) - 1) && (!isset($c['noline'])) ?
 					'border-top: 1px solid #AFB0AF;margin:10px 0 10px 0;' :
 					'margin:10px 0;'
 				) . '"></div>';

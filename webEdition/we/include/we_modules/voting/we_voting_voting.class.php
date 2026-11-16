@@ -162,8 +162,8 @@ class we_voting_voting extends we_base_model{
 		}
 
 		if(!$this->IsFolder && ($with_scores || $this->ID == 0)){
-			$qaset_count = count($this->QASet[$this->defVersion]['answers']);
-			$scores_count = count($this->Scores);
+			$qaset_count = we_compat_count($this->QASet[$this->defVersion]['answers']);
+			$scores_count = we_compat_count($this->Scores);
 
 			if($qaset_count != $scores_count){
 				$diff = $qaset_count - $scores_count;
@@ -175,7 +175,7 @@ class we_voting_voting extends we_base_model{
 				if($diff < 0){
 					$diff = abs($diff);
 					for($i = 0; $i < $diff; $i++){
-						unset($this->Scores[(count($this->Scores) - 1)]);
+						unset($this->Scores[(we_compat_count($this->Scores) - 1)]);
 					}
 				}
 			}
@@ -296,7 +296,7 @@ class we_voting_voting extends we_base_model{
 		$this->answerCount++;
 //	if($this->AllowFreeText){
 		$addOne = 0;
-		return ($this->answerCount < count($this->QASet[$this->defVersion]['answers']) + $addOne);
+		return ($this->answerCount < we_compat_count($this->QASet[$this->defVersion]['answers']) + $addOne);
 	}
 
 	function resetSets(){
@@ -335,14 +335,14 @@ class we_voting_voting extends we_base_model{
 	}
 
 	function isLastSet(){
-		return ($this->answerCount >= count($this->QASet[$this->defVersion]['answers']) - 1);
+		return ($this->answerCount >= we_compat_count($this->QASet[$this->defVersion]['answers']) - 1);
 	}
 
 	function setDefVersion($version){
 		if($version < 0){
 			$this->defVersion = 0;
 		}
-		$this->defVersion = ($version < count($this->QASet) ? $version : count($this->QASet) - 1);
+		$this->defVersion = ($version < we_compat_count($this->QASet) ? $version : we_compat_count($this->QASet) - 1);
 	}
 
 	function isAllowedForUser(){
@@ -403,7 +403,7 @@ class we_voting_voting extends we_base_model{
 		$answerID = implode(',', $answers);
 		$answertext = '';
 		$successor = 0;
-		if(!is_array($answers) || !(count($answers) > 0)){
+		if(!is_array($answers) || !(we_compat_count($answers) > 0)){
 			if($this->Log){
 				$this->logVoting(self::ERROR, $votingsession, $answerID, $answertext, $successor);
 			}
@@ -419,11 +419,11 @@ class we_voting_voting extends we_base_model{
 			return $ret;
 		}
 
-		$countanswers = count($this->QASet[$this->defVersion]['answers']);
+		$countanswers = we_compat_count($this->QASet[$this->defVersion]['answers']);
 		$mySuccessorID = -1;
 		foreach($answers as &$answer){
 			if(is_numeric($answer) && $answer < $countanswers){
-				if($answer > -1 && $answer < count($this->Scores)){
+				if($answer > -1 && $answer < we_compat_count($this->Scores)){
 					$this->Scores[$answer] ++;
 				}
 			} else {

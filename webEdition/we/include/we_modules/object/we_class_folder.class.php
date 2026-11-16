@@ -113,7 +113,7 @@ class we_class_folder extends we_folder{
 		$spl = explode('/', $path);
 		$folderName = array_pop($spl);
 		$p = array();
-		$anz = count($spl);
+		$anz = we_compat_count($spl);
 		$last_pid = 0;
 		for($i = 0; $i < $anz; $i++){
 			$p[] = array_shift($spl);

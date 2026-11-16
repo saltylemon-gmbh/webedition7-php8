@@ -55,7 +55,7 @@ function we_tag_votingField(array $attribs){
 					case 'radio':
 						$code = '';
 						$GLOBALS['_we_voting']->IsRadio = true;
-						$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+						$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 						$subb = ($GLOBALS['_we_voting']->AllowFreeText && $GLOBALS['_we_voting']->answerCount == $countanswers - 1 ? 1 : 0);
 						if($GLOBALS['_we_voting']->answerCount < $countanswers - $subb){
 							$atts = removeAttribs($attribs, array('name', 'type'));
@@ -85,7 +85,7 @@ function we_tag_votingField(array $attribs){
 					case 'checkbox':
 						$code = '';
 						$GLOBALS['_we_voting']->IsCheckbox = true;
-						$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+						$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 						$subb = ($GLOBALS['_we_voting']->AllowFreeText && $GLOBALS['_we_voting']->answerCount == $countanswers - 1 ? 1 : 0);
 						if($GLOBALS['_we_voting']->answerCount < $countanswers - $subb){
 							$atts = removeAttribs($attribs, array('name', 'type'));
@@ -132,7 +132,7 @@ function we_tag_votingField(array $attribs){
 						}
 						return $code;
 					case 'image':
-						$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+						$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 						if($GLOBALS['_we_voting']->answerCount < $countanswers){
 							$myImageID = stripslashes($GLOBALS['_we_voting']->QASetAdditions[$GLOBALS['_we_voting']->defVersion]['imageID'][$GLOBALS['_we_voting']->answerCount]);
 							if(is_numeric($myImageID)){
@@ -146,7 +146,7 @@ function we_tag_votingField(array $attribs){
 						}
 						return '';
 					case 'media':
-						$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+						$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 						if($GLOBALS['_we_voting']->answerCount < $countanswers){
 							$myMediaID = stripslashes($GLOBALS['_we_voting']->QASetAdditions[$GLOBALS['_we_voting']->defVersion]['mediaID'][$GLOBALS['_we_voting']->answerCount]);
 						}
@@ -156,7 +156,7 @@ function we_tag_votingField(array $attribs){
 						if($GLOBALS['_we_voting']->AllowFreeText){
 
 							$atts = removeAttribs($attribs, array('name', 'type'));
-							$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+							$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 							if($GLOBALS['_we_voting']->answerCount == $countanswers - 1){
 								$atts['type'] = 'text';
 								$atts['name'] = '_we_voting_answer_' . $GLOBALS['_we_voting']->ID . '_' . $GLOBALS['_we_voting']->answerCount;
@@ -167,7 +167,7 @@ function we_tag_votingField(array $attribs){
 										$value = $_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value'][0];
 									} else {
 										if($GLOBALS['_we_voting']->IsCheckbox){
-											$mycount = count($_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value']);
+											$mycount = we_compat_count($_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value']);
 											$value = $_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value'][$mycount - 1];
 										} else {
 											$value = $_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value'][$GLOBALS['_we_voting']->answerCount];
@@ -187,7 +187,7 @@ function we_tag_votingField(array $attribs){
 					case 'textarea':
 						if($GLOBALS['_we_voting']->AllowFreeText){
 							$atts = removeAttribs($attribs, array('name', 'type'));
-							$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+							$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 							if($GLOBALS['_we_voting']->answerCount == $countanswers - 1){
 								$atts['name'] = '_we_voting_answer_' . $GLOBALS['_we_voting']->ID . '_' . $GLOBALS['_we_voting']->answerCount;
 								$atts['id'] = '_we_voting_answerfree_' . $GLOBALS['_we_voting']->ID . '_' . $GLOBALS['_we_voting']->answerCount;
@@ -197,7 +197,7 @@ function we_tag_votingField(array $attribs){
 										$value = $_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value'][0];
 									} else {
 										if($GLOBALS['_we_voting']->IsCheckbox){
-											$mycount = count($_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value']);
+											$mycount = we_compat_count($_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value']);
 											$value = $_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value'][$mycount - 1];
 										} else {
 											$value = $_SESSION['_we_voting_sessionData'][$GLOBALS['_we_voting']->ID]['value'][$GLOBALS['_we_voting']->answerCount];
@@ -216,7 +216,7 @@ function we_tag_votingField(array $attribs){
 						return '';
 					case 'text':
 					default:
-						$countanswers = count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
+						$countanswers = we_compat_count($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers']);
 						if($GLOBALS['_we_voting']->answerCount < $countanswers){
 							return stripslashes($GLOBALS['_we_voting']->QASet[$GLOBALS['_we_voting']->defVersion]['answers'][$GLOBALS['_we_voting']->answerCount]);
 						}

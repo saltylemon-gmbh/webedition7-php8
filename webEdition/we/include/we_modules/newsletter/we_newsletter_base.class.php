@@ -154,7 +154,7 @@ class we_newsletter_base{
 		foreach($arr as $row){
 			if($row != ""){
 				$arr2 = explode(",", $row);
-				if(count($arr2)){
+				if(we_compat_count($arr2)){
 					$ret[] = ($emails_only ?
 							$arr2[0] :
 							array($arr2[0], (isset($arr2[1]) && trim($arr2[1]) != '') ? trim($arr2[1]) : $default_html, isset($arr2[2]) ? trim($arr2[2]) : "", isset($arr2[3]) ? $arr2[3] : "", isset($arr2[4]) ? $arr2[4] : "", isset($arr2[5]) ? $arr2[5] : "", $group, $blocks));

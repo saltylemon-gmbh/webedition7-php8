@@ -287,7 +287,7 @@ class weTagData{
 
 		$typeAttrib = $this->getTypeAttribute();
 
-		if(count($this->UsedAttributes) > 1 || (count($this->UsedAttributes) && !$typeAttrib)){
+		if(we_compat_count($this->UsedAttributes) > 1 || (we_compat_count($this->UsedAttributes) && !$typeAttrib)){
 
 			$ret = '<ul>';
 			foreach($this->UsedAttributes as $attribute){

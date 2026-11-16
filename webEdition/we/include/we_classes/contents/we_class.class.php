@@ -559,7 +559,7 @@ abstract class we_class{
 						$targetLinks = $this->DB_WE->getAllFirst(false);
 						$targetLangs = array_keys($targetLinks);
 
-						if(count($actualLangs) > 1 || $targetLangs){
+						if(we_compat_count($actualLangs) > 1 || $targetLangs){
 							$intersect = array_intersect($actualLangs, $targetLangs);
 							$setThisLink = $intersect ? false : true;
 						}
@@ -690,9 +690,9 @@ abstract class we_class{
 			foreach($LangLinkArray as $locale => $LDID){
 				if($LDID > 0){
 					$rows = $this->DB_WE->getAllq('SELECT * FROM ' . LANGLINK_TABLE . ' WHERE DID=' . intval($this->ID) . ' AND DocumentTable="' . $this->DB_WE->escape($type) . '" AND IsObject=' . ($isobject ? 1 : 0));
-					if(count($rows) > 1){
+					if(we_compat_count($rows) > 1){
 						foreach($rows as $i => $row){
-							$j = ($i + 1) % count($rows);
+							$j = ($i + 1) % we_compat_count($rows);
 							if($rows[$i]['LDID'] && $rows[$j]['LDID']){
 								$this->DB_WE->query('REPLACE INTO ' . LANGLINK_TABLE . ' SET ' . we_database_base::arraySetter(array(
 										'DID' => $rows[$i]['LDID'],

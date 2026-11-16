@@ -419,7 +419,7 @@ function checkFooter(){
 					break;
 				case self::CALL:
 					require_once(WE_INCLUDES_PATH . 'we_tag.inc.php');
-					$callPublish = (count($schedFile['value']) > 1); //only if other operations pending
+					$callPublish = (we_compat_count($schedFile['value']) > 1); //only if other operations pending
 					//don't show any output
 					ob_start();
 					//we can't use include-tag since we don't have a document & many warnings will occur.

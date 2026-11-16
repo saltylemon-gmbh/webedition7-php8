@@ -146,7 +146,7 @@ class we_listview_document extends we_listview_base{
 					$order[] = 'fl.position';
 					break;
 				default:
-					$cnt = count($this->joins);
+					$cnt = we_compat_count($this->joins);
 					$this->joins[] = ' JOIN ' . LINK_TABLE . ' ll' . $cnt . ' ON ll' . $cnt . '.DID=' . FILE_TABLE . '.ID JOIN ' . CONTENT_TABLE . ' cc' . $cnt . ' ON ll' . $cnt . '.CID=cc' . $cnt . '.ID';
 					$this->orderWhere[] = 'll' . $cnt . '.DocumentTable="' . stripTblPrefix(FILE_TABLE) . '" AND ll' . $cnt . '.nHash=x\'' . md5($ord) . '\'';
 					if($this->search){
@@ -391,8 +391,8 @@ FROM ' . FILE_TABLE . ' WHERE ID=' . intval($id), $this->DB_WE, MYSQL_ASSOC)
 				$this->Record['WE_SHOPVARIANTS'] = 0; //check this for global variants
 				if(!empty($this->Record[we_base_constants::WE_VARIANTS_ELEMENT_NAME])){
 					$variants = is_string($this->Record[we_base_constants::WE_VARIANTS_ELEMENT_NAME]) ? we_unserialize($this->Record[we_base_constants::WE_VARIANTS_ELEMENT_NAME]) : array();
-					if(is_array($variants) && count($variants) > 0){
-						$this->Record['WE_SHOPVARIANTS'] = count($variants);
+					if(is_array($variants) && we_compat_count($variants) > 0){
+						$this->Record['WE_SHOPVARIANTS'] = we_compat_count($variants);
 					}
 				}
 
@@ -434,7 +434,7 @@ FROM ' . FILE_TABLE . ' WHERE ID=' . intval($id), $this->DB_WE, MYSQL_ASSOC)
 		foreach($arr as $exp){
 			foreach($patterns as $pattern){
 				$match = preg_split('/' . $pattern . '/', $exp, -1, PREG_SPLIT_NO_EMPTY);
-				if(count($match) > 1){
+				if(we_compat_count($match) > 1){
 					$sqlarr = $this->makeFieldCondition(trim($match[0]), $pattern, trim($match[1]));
 					$cond = str_replace($match[0] . $pattern . $match[1], $sqlarr, $cond);
 					break;

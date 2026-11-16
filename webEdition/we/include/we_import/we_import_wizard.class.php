@@ -955,7 +955,7 @@ HTS;
 			'style' => 'width: 300px')
 		);
 
-		if($v['docType'] != -1 && count($TPLselect->childs)){
+		if($v['docType'] != -1 && we_compat_count($TPLselect->childs)){
 			$displayDocType = 'display:block';
 			$displayNoDocType = 'display:none';
 			$foo = getHash('SELECT TemplateID,Templates FROM ' . DOC_TYPES_TABLE . ' dt WHERE dt.ID=' . intval($v['docType']), $DB_WE);
@@ -1137,7 +1137,7 @@ HTS;
 						$recs[$key] = $value;
 					}
 				}
-				$isSingleNode = (count($recs) == 1);
+				$isSingleNode = (we_compat_count($recs) == 1);
 				$hasChildNode = (!empty($recs));
 			}
 			if($xmlWellFormed && $hasChildNode){
@@ -2183,13 +2183,13 @@ function handle_event(evt) {
 			$cp->setEnclosure($encl);
 			$cp->setFromCharset($encoding);
 			$cp->parseCSV();
-			$num = count($cp->FieldNames);
+			$num = we_compat_count($cp->FieldNames);
 			$recs = array();
 			for($c = 0; $c < $num; $c++){
 				$recs[$c] = $cp->CSVFieldName($c);
 			}
 			$val_nodes = array();
-			for($i = 0; $i < count($recs); $i++){
+			for($i = 0; $i < we_compat_count($recs); $i++){
 				if(we_base_request::_(we_base_request::BOOL, 'v', false, 'csv_fieldnames') && $recs[$i] != ""){
 					$val_nodes[$recs[$i]] = $recs[$i];
 				} else {

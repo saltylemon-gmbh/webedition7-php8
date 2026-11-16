@@ -169,7 +169,7 @@ this.selectedIndex = 0;' .
 	}
 
 	static function htmlDialogBorder3($w, array $content, array $headline, $class = "middlefont", $id = ""){
-		$anz = count($headline);
+		$anz = we_compat_count($headline);
 		$out = '<table' . ($id ? ' id="' . $id . '"' : '') . ' style="width:' . $w . 'px;" class="default">
 		<tr class="boxHeader">';
 		// HEADLINE
@@ -188,7 +188,7 @@ this.selectedIndex = 0;' .
 	}
 
 	private static function htmlDialogBorder4Row($content, $class){
-		$anz = count($content);
+		$anz = we_compat_count($content);
 		$out = '';
 
 		for($f = 0; $f < $anz; $f++){
@@ -356,7 +356,7 @@ this.selectedIndex = 0;' .
 	}
 
 	static function getExtensionPopup($name, $selected, $extensions, $width = '', $attribs = '', $permission = true){
-		if((isset($extensions)) && (count($extensions) > 1)){
+		if((isset($extensions)) && (we_compat_count($extensions) > 1)){
 			if(!$permission){
 				$disabled = ' disabled="disabled "';
 				$attribs .= $disabled;

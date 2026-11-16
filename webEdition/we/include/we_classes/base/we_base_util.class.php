@@ -253,10 +253,10 @@ abstract class we_base_util{
 	 */
 	public static function number2System($value, $chars = array(), $str = ''){
 
-		if(!(is_array($chars) && count($chars) > 1)){ //	in case of error take default-array
+		if(!(is_array($chars) && we_compat_count($chars) > 1)){ //	in case of error take default-array
 			$chars = array('^', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z');
 		}
-		$base = count($chars);
+		$base = we_compat_count($chars);
 
 //	get some information about the numbers:
 		$rest = $value % $base;

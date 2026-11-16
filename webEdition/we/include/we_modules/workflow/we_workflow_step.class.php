@@ -102,7 +102,7 @@ class we_workflow_step extends we_workflow_base{
 		## save all steps also ##
 
 		$tasksList = array();
-		for($i = 0; $i < count($this->tasks); $i++){
+		for($i = 0; $i < we_compat_count($this->tasks); $i++){
 			$this->tasks[$i]->stepID = intval($this->ID);
 			$this->tasks[$i]->save();
 

@@ -727,7 +727,7 @@ class liveUpdateFunctions{
 								continue;
 							}
 
-							for($i = 1; $i < count($indexes); $i++){
+							for($i = 1; $i < we_compat_count($indexes); $i++){
 								if(!in_array($indexes[$i], $origTableKeys[$lkeyName])){
 									$changedKeys[$keyName] = $indexes;
 									break;
@@ -877,7 +877,7 @@ class liveUpdateFunctions{
 				}
 			}
 			unlink($path . 'del.files');
-			file_put_contents($path . 'deleted.files', ($all ? "Deleted Files: " . count($delFiles) . "\n\n" . implode("\n", $delFiles) : "File del.files empty"));
+			file_put_contents($path . 'deleted.files', ($all ? "Deleted Files: " . we_compat_count($delFiles) . "\n\n" . implode("\n", $delFiles) : "File del.files empty"));
 		}
 
 		return true;

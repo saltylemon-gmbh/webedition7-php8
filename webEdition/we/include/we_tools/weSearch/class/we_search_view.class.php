@@ -265,8 +265,8 @@ weSearch.conf = {
 	modelID: "' . $this->Model->ID . '",
 	modelIsFolder: ' . ($this->Model->IsFolder ? 1 : 0) . ',
 	showSelects: ' . ($showSelects ? 1 : 0) . ',
-	rows: ' . ($whichSearch == self::SEARCH_MEDIA ? $this->searchMediaOptFieldIndex : (count($this->Model->getProperty('currentSearchFields')) - ($whichSearch == self::SEARCH_ADV ? 1 : 0))) . ',
-	//rows: ' . (count($this->Model->getProperty('currentSearchFields')) - ($whichSearch == self::SEARCH_ADV ? 1 : 0) /* : ($whichSearch == self::SEARCH_MEDIA ? $this->searchMediaOptFieldIndex : (count($this->Model->getProperty('currentSearchFields')) - ($whichSearch == self::SEARCH_ADV ? 1 : 0))) */) . ',
+	rows: ' . ($whichSearch == self::SEARCH_MEDIA ? $this->searchMediaOptFieldIndex : (we_compat_count($this->Model->getProperty('currentSearchFields')) - ($whichSearch == self::SEARCH_ADV ? 1 : 0))) . ',
+	//rows: ' . (we_compat_count($this->Model->getProperty('currentSearchFields')) - ($whichSearch == self::SEARCH_ADV ? 1 : 0) /* : ($whichSearch == self::SEARCH_MEDIA ? $this->searchMediaOptFieldIndex : (count($this->Model->getProperty('currentSearchFields')) - ($whichSearch == self::SEARCH_ADV ? 1 : 0))) */) . ',
 	we_transaction: "' . $GLOBALS["we_transaction"] . '",
 };
 weSearch.elems = {
@@ -545,7 +545,7 @@ WE().consts.weSearch= {
 		$DB_WE = new DB_WE();
 
 		$content = array();
-		$resultCount = count($result);
+		$resultCount = we_compat_count($result);
 
 		for($f = 0; $f < $resultCount; $f++){
 			$fontColor = '';
@@ -740,7 +740,7 @@ WE().consts.weSearch= {
 
 				$defined_fields = we_metadata_metaData::getDefinedMetaDataFields();
 				$metafields = array();
-				$fieldcount = min(count($defined_fields), 6);
+				$fieldcount = min(we_compat_count($defined_fields), 6);
 				for($i = 0; $i < $fieldcount; $i++){
 					$tagName = $defined_fields[$i]["tag"];
 
@@ -792,8 +792,8 @@ WE().consts.weSearch= {
 		if(!empty($groups)){
 			$out = '<table style="font-weight:normal; background-color:#eeeeee;width:480px"><tr><td colspan="2" style="padding:4px 0 0 6px;"><strong>' . g_l('searchtool', '[mediaRef][title]') . ':</stong></td></tr>'; // FIXME: G_L()
 			foreach($groups as $group){
-				$numNotaccessible = isset($notaccessibles[$group]) && is_array($notaccessibles[$group]) ? count($notaccessibles[$group]) : 0;
-				$numAccessibles = isset($accessibles[$group]) && is_array($accessibles[$group]) ? count($accessibles[$group]) : 0;
+				$numNotaccessible = isset($notaccessibles[$group]) && is_array($notaccessibles[$group]) ? we_compat_count($notaccessibles[$group]) : 0;
+				$numAccessibles = isset($accessibles[$group]) && is_array($accessibles[$group]) ? we_compat_count($accessibles[$group]) : 0;
 				$out .= '<tr><td style="padding:4px 0 0 6px;"><em>' . $group . ' (' . ($numNotaccessible + $numAccessibles) . ($numNotaccessible ? ', davon ' . $numNotaccessible . ' ' . g_l('weClass', '[medialinks_unaccessible]') : '') . '):</em></td></tr>';
 
 				$references = isset($accessibles[$group]) && is_array($accessibles[$group]) ? $accessibles[$group] : array();
@@ -960,7 +960,7 @@ WE().consts.weSearch= {
 		$currentSearchFields = $this->Model->getProperty('currentSearchFields');
 		$currentSearch = $this->Model->getProperty('currentSearch');
 		$currentLocation = $this->Model->getProperty('currentLocation');
-		$this->searchclass->height = count($currentSearchFields);
+		$this->searchclass->height = we_compat_count($currentSearchFields);
 
 		$out = '<div ' . ($whichSearch === self::SEARCH_MEDIA ? '' : 'style="margin-left:123px;"') . '>
 	<div id="mouseOverDivs_' . $whichSearch . '"></div><table>
@@ -1096,7 +1096,7 @@ WE().consts.weSearch= {
 		$class = "middlefont";
 		$currentSetView = $this->Model->getProperty('currentSetView');
 
-		$anz = count($headline);
+		$anz = we_compat_count($headline);
 		$out = '<table style="table-layout:fixed;white-space:nowrap;width:100%;padding:0 0 0 0;margin:0 0 0 0;background-color:#fff;border-bottom:1px solid #D1D1D1;" >' .
 			($whichSearch !== self::SEARCH_MEDIA ? '<colgroup>
 <col style="width:30px;text-align:center;"/>
@@ -1136,7 +1136,7 @@ WE().consts.weSearch= {
 	}
 
 	public function tabListContent($view = self::VIEW_LIST, $content = "", $class = "", $whichSearch = ""){
-		$x = count($content);
+		$x = we_compat_count($content);
 		switch($view){
 			default:
 			case self::VIEW_LIST:
@@ -1255,9 +1255,9 @@ WE().consts.weSearch= {
 	}
 
 	private static function tblListRow($content, $class = "middlefont", $bgColor = ""){
-		$anz = count($content);
+		$anz = we_compat_count($content);
 		if(isset($content[0]["version"])){
-			$anz = count($content) - 1;
+			$anz = we_compat_count($content) - 1;
 		}
 
 		$out = '';
@@ -1289,7 +1289,7 @@ WE().consts.weSearch= {
 
 	private static function tblListRowMedia($content){
 		$out = '';
-		for($i = 0; $i < count($content); $i++){
+		for($i = 0; $i < we_compat_count($content); $i++){
 			switch($content[$i]['elem']){
 				case 'td':
 					$out .= '<td ' . ($content[$i]['attribs'] ? $content[$i]['attribs'] : '') . '>' .

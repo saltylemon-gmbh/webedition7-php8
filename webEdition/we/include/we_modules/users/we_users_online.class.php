@@ -52,7 +52,7 @@ class we_users_online{
 		); //FIXME:add usefull colors
 		$i = -1;
 		$DB_WE->query('SELECT ID,username,TRIM(CONCAT(First," ",Second)) AS User FROM ' . USER_TABLE . ' WHERE Ping>((NOW()-INTERVAL ' . (we_base_constants::PING_TIME + we_base_constants::PING_TOLERANZ) . ' SECOND )) ORDER BY Ping DESC');
-		$colorCount = count($colors);
+		$colorCount = we_compat_count($colors);
 		while($DB_WE->next_record()){
 			$this->num_uo++;
 			$row .= '<tr><td style="width:30px;margin-top:8px;color:' . $colors[( ++$i) % $colorCount] . '"><i class="fa fa-user fa-2x"></i></td>' .

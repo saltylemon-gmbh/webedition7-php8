@@ -56,7 +56,7 @@ function we_tag_ifVar(array $attribs){
 		$size = 1;
 	} else {
 		$matchArray = makeArrayFromCSV($match);
-		$size = count($matchArray);
+		$size = we_compat_count($matchArray);
 	}
 
 	$nameOrig = weTag_getAttribute('_name_orig', $attribs, '', we_base_request::STRING);

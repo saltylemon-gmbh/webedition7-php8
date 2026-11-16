@@ -431,7 +431,7 @@ class we_messaging_messaging extends we_class{
 			$this->get_available_folders();
 		}
 
-		if(count($this->search_folder_ids) < 1){
+		if(we_compat_count($this->search_folder_ids) < 1){
 			$this->search_folder_ids = array($this->Folder_ID);
 		}
 	}
@@ -532,7 +532,7 @@ class we_messaging_messaging extends we_class{
 			'ids' => array()
 		);
 		$nids = $m = array();
-		for($i = 0, $len = count($ids); $i < $len; $i++){
+		for($i = 0, $len = we_compat_count($ids); $i < $len; $i++){
 			preg_match('/\d+$/', $ids[$i], $m);
 			$nids[] = $m[0];
 		}
@@ -766,11 +766,11 @@ class we_messaging_messaging extends we_class{
 	/* php 4.0.0 does not support array comparison using the == operator */
 
 	static function array_cmp(&$arr1, &$arr2){
-		if(count($arr1) != count($arr2)){
+		if(we_compat_count($arr1) != we_compat_count($arr2)){
 			return 0;
 		}
 
-		for($i = 0; $i < count($arr1); $i++){
+		for($i = 0; $i < we_compat_count($arr1); $i++){
 			if($arr1[$i] != $arr2[$i]){
 				return 0;
 			}
@@ -882,7 +882,7 @@ class we_messaging_messaging extends we_class{
 
 	private static function array_hash_construct($arr_hash, $keys, $map = ""){
 		$ret_arr = array();
-		$len_arr = count($arr_hash);
+		$len_arr = we_compat_count($arr_hash);
 
 		for($i = 0; $i < $len_arr; $i++){
 			$tmp_hash = array();
@@ -914,7 +914,7 @@ class we_messaging_messaging extends we_class{
 
 	private static function arr_hash_to_wesel_hash($arr_hash, $keys){
 		$ret_hash = array();
-		$len_arr = count($arr_hash);
+		$len_arr = we_compat_count($arr_hash);
 
 		for($i = 0; $i < $len_arr; $i++){
 			$ret_hash[$arr_hash[$i][$keys[0]]] = $arr_hash[$i][$keys[1]];

@@ -58,7 +58,7 @@ class we_versions_search{
 		$currentLocation = $model->getProperty('currentLocation');
 
 		if(($model->mode)){
-			if(count($currentSearchFields)){
+			if(we_compat_count($currentSearchFields)){
 				foreach($currentSearchFields as $k => $v){
 					switch($v){
 						case "modifierID":

@@ -182,7 +182,7 @@ class we_captcha_image{
 
 		// set the font size
 		$sizes = explode(",", $size);
-		if(count($sizes) > 1){
+		if(we_compat_count($sizes) > 1){
 			sort($sizes, SORT_NUMERIC);
 			$this->font['size'] = array(
 				'min' => intval($sizes[0]),
@@ -278,7 +278,7 @@ class we_captcha_image{
 	function setAngleRange($angle = '0'){
 		$angles = explode(",", $angle);
 		$this->angle = array();
-		if(count($angles) > 1){
+		if(we_compat_count($angles) > 1){
 			$this->angle['left'] = (-1) * $angles[0];
 			$this->angle['right'] = $angles[1];
 		} else {
@@ -325,7 +325,7 @@ class we_captcha_image{
 				$this->style['outlinerectangle'] = true;
 			}
 			$colors = explode(",", $color);
-			if(count($colors) > 1){
+			if(we_compat_count($colors) > 1){
 				foreach($colors as $idx => $color){
 					$this->style['color'][] = $this->_hex2rgb($color);
 				}
@@ -333,7 +333,7 @@ class we_captcha_image{
 				$this->style['color'][] = $this->_hex2rgb($color);
 			}
 			$numbers = explode(",", $number);
-			if(count($numbers) > 1){
+			if(we_compat_count($numbers) > 1){
 				if($numbers[0] < $numbers[1]){
 					$this->style['number']['min'] = $numbers[0];
 					$this->style['number']['max'] = $numbers[1];
@@ -542,14 +542,14 @@ class we_captcha_image{
 
 			for($i = 0; $i < $counter; $i++){
 
-				$do = $random[rand(0, count($random) - 1)];
+				$do = $random[rand(0, we_compat_count($random) - 1)];
 				switch($do){
 					case 'fullcircle':
 						$cx = rand(0, $this->width);
 						$cy = rand(0, $this->height);
 						$w = rand(0, $this->width / 2);
 						$h = rand(0, $this->height / 2);
-						$color = $this->style['color'][rand(0, count($this->style['color']) - 1)];
+						$color = $this->style['color'][rand(0, we_compat_count($this->style['color']) - 1)];
 
 						imagefilledarc($image, $cx, $cy, $w, $h, 0, 360, imagecolorallocate($image, $color[0], $color[1], $color[1]), IMG_ARC_PIE);
 						break;
@@ -558,7 +558,7 @@ class we_captcha_image{
 						$y1 = rand(0, $this->height);
 						$x2 = rand(0, $this->width / 2);
 						$y2 = rand(0, $this->height / 2);
-						$color = $this->style['color'][rand(0, count($this->style['color']) - 1)];
+						$color = $this->style['color'][rand(0, we_compat_count($this->style['color']) - 1)];
 
 						imagefilledrectangle($image, $x1, $y1, $x2, $y2, imagecolorallocate($image, $color[0], $color[1], $color[1]));
 						break;
@@ -567,7 +567,7 @@ class we_captcha_image{
 						$cy = rand(0, $this->height);
 						$w = rand(0, $this->width / 2);
 						$h = rand(0, $this->height / 2);
-						$color = $this->style['color'][rand(0, count($this->style['color']) - 1)];
+						$color = $this->style['color'][rand(0, we_compat_count($this->style['color']) - 1)];
 
 						imagearc($image, $cx, $cy, $w, $h, 0, 360, imagecolorallocate($image, $color[0], $color[1], $color[1]));
 					case 'outlinerectangle':
@@ -575,7 +575,7 @@ class we_captcha_image{
 						$y1 = rand(0, $this->height);
 						$x2 = rand(0, $this->width / 2);
 						$y2 = rand(0, $this->height / 2);
-						$color = $this->style['color'][rand(0, count($this->style['color']) - 1)];
+						$color = $this->style['color'][rand(0, we_compat_count($this->style['color']) - 1)];
 
 						imagerectangle($image, $x1, $y1, $x2, $y2, imagecolorallocate($image, $color[0], $color[1], $color[1]));
 				}
@@ -592,12 +592,12 @@ class we_captcha_image{
 
 			// Sign
 			$j = 0;
-			$idx1 = rand(0, count($this->charactersubset) - 1);
+			$idx1 = rand(0, we_compat_count($this->charactersubset) - 1);
 			$sign = rand($this->charactersubset[$idx1][0], $this->charactersubset[$idx1][1]);
 			if($this->skip){
 				while(in_array($sign, $this->skip) || $j < 100){
 					$j++;
-					$idx1 = rand(0, count($this->charactersubset) - 1);
+					$idx1 = rand(0, we_compat_count($this->charactersubset) - 1);
 					$sign = rand($this->charactersubset[$idx1][0], $this->charactersubset[$idx1][1]);
 				}
 			}
@@ -607,10 +607,10 @@ class we_captcha_image{
 			$size = rand($this->font['size']['min'], $this->font['size']['max']);
 
 			// Color
-			$color = $this->font['color'][rand(0, count($this->font['color']) - 1)];
+			$color = $this->font['color'][rand(0, we_compat_count($this->font['color']) - 1)];
 
 			// Family
-			list($use_fontfile, $family, $angle, $width, $height) = $this->getFont($this->font['family'][rand(0, count($this->font['family']) - 1)], rand($this->font['size']['min'], $this->font['size']['max']), $sign);
+			list($use_fontfile, $family, $angle, $width, $height) = $this->getFont($this->font['family'][rand(0, we_compat_count($this->font['family']) - 1)], rand($this->font['size']['min'], $this->font['size']['max']), $sign);
 
 			// Abstand X-Position
 			if(($xpos + $width) <= $this->width){
@@ -706,7 +706,7 @@ class we_captcha_image{
 			$x1 = 0;
 			$x2 = $this->width;
 
-			$color = $this->font['color'][rand(0, count($this->font['color']) - 1)];
+			$color = $this->font['color'][rand(0, we_compat_count($this->font['color']) - 1)];
 
 			imageline($image, $x1, $y1, $x2, $y2, imagecolorallocate($image, $color[0], $color[1], $color[2]));
 		}

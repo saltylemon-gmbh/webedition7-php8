@@ -164,7 +164,7 @@ class we_shop_Basket{
 	 * @return integer
 	 */
 	function Get_Basket_Count(){
-		return count($this->ShoppingItems);
+		return we_compat_count($this->ShoppingItems);
 	}
 
 	/**

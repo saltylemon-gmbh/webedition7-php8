@@ -328,7 +328,7 @@ class we_search_model extends we_search_modelBase{
 		switch($whichSearch){
 			case we_search_view::SEARCH_DOCS:
 				// process some SEARCH_DOCS specialties
-				if(count(($tmpSearch = $this->searchDocSearch))){
+				if(we_compat_count(($tmpSearch = $this->searchDocSearch))){
 					$this->searchFieldsDocSearch = $this->locationDocSearch = $this->searchDocSearch = array();
 					foreach(array('Text' => $this->searchForTextDocSearch, 'Title' => $this->searchForTitleDocSearch, 'Content' => $this->searchForContentDocSearch) as $field => $val){
 						if($val){
@@ -358,7 +358,7 @@ class we_search_model extends we_search_modelBase{
 				$this->currentAnzahl = $this->anzahlDocSearch;
 				break;
 			case we_search_view::SEARCH_TMPL:
-				if(count(($tmpSearch = $this->searchTmplSearch))){
+				if(we_compat_count(($tmpSearch = $this->searchTmplSearch))){
 					$this->searchFieldsTmplSearch = $this->locationTmplSearch = $this->searchTmplSearch = array();
 					foreach(array('Text' => $this->searchForTextTmplSearch, 'Content' => $this->searchForContentTmplSearch) as $field => $val){
 						if($val){

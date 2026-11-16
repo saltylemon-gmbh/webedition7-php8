@@ -280,7 +280,7 @@ class we_flashDocument extends we_document_deprecatedVideo{
 	function getimagesize($filename){
 		$arr = @getimagesize($filename);
 
-		if(isset($arr) && is_array($arr) && (count($arr) >= 4) && $arr[0] && $arr[1]){
+		if(isset($arr) && is_array($arr) && (we_compat_count($arr) >= 4) && $arr[0] && $arr[1]){
 			return $arr;
 		} else {
 			if(we_base_imageEdit::gd_version()){

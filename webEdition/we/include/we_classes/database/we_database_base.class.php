@@ -824,7 +824,7 @@ abstract class we_database_base{
 			return false;
 		}
 		$col = trim($col, '`');
-		return (bool) count($this->getHash('SHOW COLUMNS FROM ' . $this->escape($tab) . ' LIKE "' . $this->escapeLikeString($col) . '"'));
+		return (bool) we_compat_count($this->getHash('SHOW COLUMNS FROM ' . $this->escape($tab) . ' LIKE "' . $this->escapeLikeString($col) . '"'));
 	}
 
 	/**

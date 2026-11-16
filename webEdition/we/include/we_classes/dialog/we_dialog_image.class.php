@@ -63,7 +63,7 @@ class we_dialog_image extends we_dialog_base{
 			$id = false;
 			$thumb = 0;
 
-			if(count($tokkens) == 2){
+			if(we_compat_count($tokkens) == 2){
 				parse_str($tokkens[1], $foo);
 				if(isset($foo['id'])){
 					$id = $foo['id'];
@@ -104,9 +104,9 @@ class we_dialog_image extends we_dialog_base{
 	function initAttributes($width = 0, $height = 0, $hspace = 0, $vspace = 0, $border = 0, $alt = '', $align = '', $name = '', $class = '', $title = '', $longdesc = ''){
 		$tokkens = explode('?', $longdesc);
 		$longdescid = '';
-		if(count($tokkens) == 2){
+		if(we_compat_count($tokkens) == 2){
 			$foo = explode('=', $tokkens[1]);
-			if(count($foo) == 2){
+			if(we_compat_count($foo) == 2){
 				if($foo[0] === 'id'){
 					$longdescid = $foo[1];
 				}
@@ -431,7 +431,7 @@ class we_dialog_image extends we_dialog_base{
 	private function getDisplayThumbsSel(){
 		$p = (isset($this->args["fileSrc"]) ? $this->args["fileSrc"] : "");
 		$tmp = $p ? explode('.', $p) : array();
-		$extension = count($tmp) > 1 ? '.' . $tmp[count($tmp) - 1] : '';
+		$extension = we_compat_count($tmp) > 1 ? '.' . $tmp[we_compat_count($tmp) - 1] : '';
 		unset($p);
 
 		return (we_base_imageEdit::gd_version() > 0 && we_base_imageEdit::is_imagetype_supported(isset(we_base_imageEdit::$GDIMAGE_TYPE[strtolower($extension)]) ? we_base_imageEdit::$GDIMAGE_TYPE[strtolower($extension)] : "") && isset($this->args["type"]) && $this->args["type"] == we_base_link::TYPE_INT) ? "block" : "none";

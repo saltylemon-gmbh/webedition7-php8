@@ -121,7 +121,7 @@ abstract class we_wizard_tag{
 	 * Initializes database for all tags
 	 */
 	static function initTagLists($tags){
-		if(($count = we_cache_file::load('TagWizard_tagCount')) && (count($tags) == $count[0])){
+		if(($count = we_cache_file::load('TagWizard_tagCount')) && (we_compat_count($tags) == $count[0])){
 			return;
 		}
 		$endTags = array();
@@ -146,7 +146,7 @@ abstract class we_wizard_tag{
 			}
 		}
 		$expiry = 24 * 3600;
-		we_cache_file::save('TagWizard_tagCount', array(count($tags)), $expiry);
+		we_cache_file::save('TagWizard_tagCount', array(we_compat_count($tags)), $expiry);
 		we_cache_file::save('TagWizard_needsEndTag', $endTags, $expiry);
 		we_cache_file::save('TagWizard_groups', $groups, $expiry);
 		we_cache_file::save('TagWizard_modules', $modules, $expiry);

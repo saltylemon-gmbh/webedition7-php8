@@ -57,7 +57,7 @@ function we_tag_xmlnode(array $attribs){
 	if(!isset($GLOBALS['xstack'])){
 		$GLOBALS["xstack"] = array();
 	}
-	$pind_name = count($GLOBALS['xstack']) - 1;
+	$pind_name = we_compat_count($GLOBALS['xstack']) - 1;
 	if($pind_name < 0){
 		$pind_name = 0;
 		$parent_name = '';
@@ -65,7 +65,7 @@ function we_tag_xmlnode(array $attribs){
 		$parent_name = $GLOBALS['xstack'][$pind_name];
 	}
 
-	$ind_name = count($GLOBALS['xpaths']) + 1;
+	$ind_name = we_compat_count($GLOBALS['xpaths']) + 1;
 	$GLOBALS['xpaths'][$ind_name] = array(
 		'xpath' => $attribs['xpath'],
 		'parent' => $parent_name

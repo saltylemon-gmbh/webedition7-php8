@@ -84,7 +84,7 @@ function we_tag_categorySelect(array $attribs, $content){
 
 		$db->query('SELECT ID,Path,Category FROM ' . CATEGORY_TABLE . ' WHERE ' . ($rootdir === '/' ? 1 : ' Path LIKE "' . $db->escape(rtrim($rootdir, '/')) . '/%"') . $whereTag . ' ORDER BY ' . $dbfield);
 		while($db->next_record()){
-			$deep = count(explode('/', $db->f('Path'))) - 2;
+			$deep = we_compat_count(explode('/', $db->f('Path'))) - 2;
 			$field = ($rootdir && ($rootdir != '/') && $showpath ?
 							preg_replace('|^' . preg_quote($rootdir, '|') . '|', '', $db->f($dbfield)) :
 							$db->f($dbfield));

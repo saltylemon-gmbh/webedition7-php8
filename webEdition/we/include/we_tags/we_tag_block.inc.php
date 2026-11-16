@@ -102,7 +102,7 @@ function we_tag_block(array $attribs){
 	}
 
 	if(($list = we_unserialize($list, array(), true))){
-		if(is_array($list) && count($list) && ((count($list) - 1) != max(array_keys($list)))){
+		if(is_array($list) && we_compat_count($list) && ((we_compat_count($list) - 1) != max(array_keys($list)))){
 			//reorder list!
 			$list = array_values($list);
 			$GLOBALS['we_doc']->setElement($name, we_serialize($list, SERIALIZE_JSON, true, 0, true));
@@ -117,7 +117,7 @@ function we_tag_block(array $attribs){
 		}
 	}
 
-	$listlen = count($list);
+	$listlen = we_compat_count($list);
 	$show = 10;
 	if($limit > 0){
 		if($GLOBALS['we_editmode']){

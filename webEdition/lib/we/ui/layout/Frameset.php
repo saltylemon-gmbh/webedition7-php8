@@ -122,7 +122,7 @@ class we_ui_layout_Frameset extends we_ui_abstract_AbstractElement{
 			$sources = array($this->_frames[0]['src'], '', $this->_frames[1]['src']);
 			$names = array('', '', $this->_frames[1]['name']);
 
-			if(count($this->_frames) == 4){
+			if(we_compat_count($this->_frames) == 4){
 				$isToolbar = true;
 				$rows = explode(',', $this->_getNonBooleanAttribs('rows'));
 				$toolBarHeight = intval(trim($rows[1]));

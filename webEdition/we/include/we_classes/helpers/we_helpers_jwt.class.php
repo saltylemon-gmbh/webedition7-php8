@@ -50,7 +50,7 @@ abstract class we_helpers_jwt{
 	public static function decode($jwt, $key = '', $algo = 'HS256'){
 		$tks = explode('.', $jwt);
 
-		if(count($tks) != 3){
+		if(we_compat_count($tks) != 3){
 			throw new Exception('Wrong number of segments');
 		}
 

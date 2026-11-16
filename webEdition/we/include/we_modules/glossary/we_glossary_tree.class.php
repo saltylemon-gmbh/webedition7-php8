@@ -39,7 +39,7 @@ class we_glossary_tree extends we_tree_base{
 
 		$Temp = explode('_', $ParentId);
 
-		if(in_array($Temp[(count($Temp) - 1)], $Types)){
+		if(in_array($Temp[(we_compat_count($Temp) - 1)], $Types)){
 			$Type = array_pop($Temp);
 			$Language = implode('_', $Temp);
 			return self::getItemsFromDB($Language, $Type, $Offset, $Segment);

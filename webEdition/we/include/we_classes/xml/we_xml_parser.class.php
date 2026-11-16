@@ -1871,7 +1871,7 @@ class we_xml_parser{
 	function execMethod_count($node, $args){
 		// Evaluate the argument as an XPath and return the number of nodes in
 		// a node-set.
-		return count($this->evaluate($args, $node));
+		return we_compat_count($this->evaluate($args, $node));
 	}
 
 	/**

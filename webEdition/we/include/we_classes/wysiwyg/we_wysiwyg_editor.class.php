@@ -536,7 +536,7 @@ return {
 			}
 		}
 		if($this->filteredElements){
-			if($this->filteredElements[count($this->filteredElements) - 1]->isSeparator){
+			if($this->filteredElements[we_compat_count($this->filteredElements) - 1]->isSeparator){
 				array_pop($this->filteredElements);
 			}
 		}

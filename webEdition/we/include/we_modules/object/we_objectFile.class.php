@@ -277,7 +277,7 @@ class we_objectFile extends we_document{
 	function restoreWorkspaces(){
 		if(!$this->TableID){ // WORKARROUND for bug 4631
 			$ac = implode(',', we_users_util::getAllowedClasses($this->DB_WE));
-			$this->TableID = count($ac) ? $ac[0] : 0;
+			$this->TableID = we_compat_count($ac) ? $ac[0] : 0;
 		}
 		$foo = getHash('SELECT Workspaces,DefaultWorkspaces,Templates FROM ' . OBJECT_TABLE . ' WHERE ID=' . intval($this->TableID), $this->DB_WE);
 		$defwsCSVArray = makeArrayFromCSV(isset($foo['DefaultWorkspaces']) ? $foo['DefaultWorkspaces'] : '');
@@ -583,7 +583,7 @@ class we_objectFile extends we_document{
 			}
 		}
 
-		if((count($order) != $fields) || !in_array(0, $order)){
+		if((we_compat_count($order) != $fields) || !in_array(0, $order)){
 			$order = array();
 			for($y = 0; $y < $fields; $y++){
 				$order[$y] = $y;
@@ -908,7 +908,7 @@ class we_objectFile extends we_document{
 		$temp = we_unserialize($this->getElement($name, 'dat'));
 		$objects = isset($temp['objects']) ? $temp['objects'] : $temp;
 		$max = intval($this->DefArray[self::TYPE_MULTIOBJECT . '_' . $name]['max']);
-		$show = min(($max? : PHP_INT_MAX), count($objects));
+		$show = min(($max? : PHP_INT_MAX), we_compat_count($objects));
 		$isSEEM = (isset($_SESSION['weS']['we_mode']) && $_SESSION['weS']['we_mode'] == we_base_constants::MODE_SEE);
 
 		if(!$show && !$editable){
@@ -974,9 +974,9 @@ class we_objectFile extends we_document{
 				$buttontable = $selectObject .
 					($myid ? $editObjectButton : $editObjectButtonDis) .
 					($myid ? $openCloseButton : '') .
-					(empty($max) || (count($objects) < $max) ? $plusbut : $plusbutDis) .
+					(empty($max) || (we_compat_count($objects) < $max) ? $plusbut : $plusbutDis) .
 					($f > 0 ? $upbut : $upbutDis ) .
-					($f < count($objects) - 1 ? $downbut : $downbutDis) .
+					($f < we_compat_count($objects) - 1 ? $downbut : $downbutDis) .
 					$trashbut;
 
 				$yuiSuggest->setAcId($textname . we_base_file::getUniqueId(), $rootDirPath);
@@ -996,7 +996,7 @@ class we_objectFile extends we_document{
 				}
 			}
 
-			$content .= (empty($max) || count($objects) < $max ?
+			$content .= (empty($max) || we_compat_count($objects) < $max ?
 					we_html_button::create_button('fa:btn_add_listelement,fa-plus,fa-lg fa-list-ul', "javascript:_EditorFrame.setEditorIsHot(true);we_cmd('object_insert_meta_at_object','" . $GLOBALS['we_transaction'] . "','" . self::TYPE_MULTIOBJECT . '_' . $name . "','" . ($f - 1) . "')") :
 					we_html_button::create_button('fa:btn_add_listelement,fa-plus,fa-lg fa-list-ul', '#', true, 21, 22, "", "", true));
 
@@ -1465,7 +1465,7 @@ class we_objectFile extends we_document{
 			return true;
 		}
 		$ac = we_users_util::getAllowedClasses($this->DB_WE);
-		return count($ac);
+		return we_compat_count($ac);
 	}
 
 	public function getPossibleWorkspaces($ClassWs, $all = false){
@@ -1567,7 +1567,7 @@ class we_objectFile extends we_document{
 				unset($values[$id]);
 			}
 		}
-		if(count($values) < 1){
+		if(we_compat_count($values) < 1){
 			$addbut = '';
 		} else {
 			$textname = md5(uniqid(__FUNCTION__, true));
@@ -1667,7 +1667,7 @@ class we_objectFile extends we_document{
 			}
 		}
 
-		if(count($values) < 1){
+		if(we_compat_count($values) < 1){
 			$addbut = "";
 		} else {
 			$textname = md5(uniqid(__FUNCTION__, true));
@@ -2331,7 +2331,7 @@ class we_objectFile extends we_document{
 	}
 
 	private function i_getUniqueIDsAndFixNames(){
-		if(is_array($this->DefArray) && count($this->DefArray)){
+		if(is_array($this->DefArray) && we_compat_count($this->DefArray)){
 			$newDefArr = $this->getDefaultValueArray();
 			foreach($newDefArr as $n => $v){
 				if(is_array($v) && isset($v["uniqueID"])){
@@ -2513,7 +2513,7 @@ class we_objectFile extends we_document{
 			case 'Templates_0':
 
 				$this->Templates = '';
-				$cnt = count(makeArrayFromCSV($this->Workspaces));
+				$cnt = we_compat_count(makeArrayFromCSV($this->Workspaces));
 				for($i = 0; $i < $cnt; ++$i){
 					$this->Templates .= we_base_request::_(we_base_request::INT, 'we_' . $this->Name . '_Templates_' . $i) . ',';
 				}
@@ -2523,7 +2523,7 @@ class we_objectFile extends we_document{
 				break;
 			case 'we_' . $this->Name . '_ExtraTemplates_0':
 				$this->ExtraTemplates = '';
-				$cnt = count(makeArrayFromCSV($this->ExtraWorkspaces));
+				$cnt = we_compat_count(makeArrayFromCSV($this->ExtraWorkspaces));
 				for($i = 0; $i < $cnt; ++$i){
 					$this->ExtraTemplates .= we_base_request::_(we_base_request::INT, 'we_' . $this->Name . '_ExtraTemplates_' . $i) . ',';
 				}
@@ -2586,7 +2586,7 @@ class we_objectFile extends we_document{
 		if($db->next_record()){
 			foreach($tableInfo as $cur){
 				$regs = explode('_', $cur["name"], 2);
-				if(count($regs) > 1){
+				if(we_compat_count($regs) > 1){
 					if($regs[0] === "OF"){
 						continue;
 					}
@@ -2706,7 +2706,7 @@ class we_objectFile extends we_document{
 		$data = $regs = array();
 		foreach($tableInfo as $cur){
 			$regs = explode('_', $cur['name'], 2);
-			if(count($regs) > 1){
+			if(we_compat_count($regs) > 1){
 				$name = $regs[1];
 				if($regs[0] === 'OF'){
 					$data[$cur['name']] = (isset($this->$name) ? $this->$name : '');
@@ -2880,7 +2880,7 @@ class we_objectFile extends we_document{
 		$object->initByID($this->TableID, OBJECT_TABLE);
 
 		return ($checkFields ?
-				$object->canHaveVariants() && count($object->getVariantFields()) :
+				$object->canHaveVariants() && we_compat_count($object->getVariantFields()) :
 				$object->canHaveVariants());
 	}
 
@@ -2943,7 +2943,7 @@ class we_objectFile extends we_document{
 		$amount = 1;
 		$old = we_unserialize($this->getElement($name));
 		$objects = isset($old['objects']) ? $old['objects'] : $old;
-		for($i = count($objects) + $amount - 1; 0 <= $i; $i--){
+		for($i = we_compat_count($objects) + $amount - 1; 0 <= $i; $i--){
 			if(($pos + $amount) < $i){
 				$objects[$i] = $objects[($i - $amount)];
 			} else if($pos < $i && $i <= ($pos + $amount)){
@@ -2956,7 +2956,7 @@ class we_objectFile extends we_document{
 	function removeMetaFromObject($name, $nr){
 		$old = we_unserialize($this->getElement($name));
 		$objects = isset($old['objects']) ? $old['objects'] : $old;
-		for($i = 0; $i < count($objects) - 1; $i++){
+		for($i = 0; $i < we_compat_count($objects) - 1; $i++){
 			if($i >= $nr){
 				$objects[$i] = $objects[($i + 1)];
 			}
