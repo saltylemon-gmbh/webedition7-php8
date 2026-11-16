@@ -24,7 +24,7 @@
 require_once($_SERVER['DOCUMENT_ROOT'] . '/webEdition/we/include/we.inc.php');
 we_html_tools::protect();
 
-srand((double) microtime() * 1000000);
+srand((float) microtime() * 1000000);
 $path = f('SELECT Path FROM ' . FILE_TABLE . ' WHERE Published>0 AND ID=' . we_base_request::_(we_base_request::INT, 'id'));
 
 if($path){

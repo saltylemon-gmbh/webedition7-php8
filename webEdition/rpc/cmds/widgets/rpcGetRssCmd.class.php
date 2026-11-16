@@ -29,12 +29,12 @@ class rpcGetRssCmd extends we_rpc_cmd{
 		session_write_close();
 		$sRssUri = we_base_request::_(we_base_request::URL, 'we_cmd', '', 0);
 		$sCfgBinary = we_base_request::_(we_base_request::STRING, 'we_cmd', '', 1); //note binary content
-		$bCfgTitle = (bool) $sCfgBinary{0};
-		$bCfgLink = (bool) $sCfgBinary{1};
-		$bCfgDesc = (bool) $sCfgBinary{2};
-		$bCfgContEnc = (bool) $sCfgBinary{3};
-		$bCfgPubDate = (bool) $sCfgBinary{4};
-		$bCfgCategory = (bool) $sCfgBinary{5};
+		$bCfgTitle = (bool) $sCfgBinary[0];
+		$bCfgLink = (bool) $sCfgBinary[1];
+		$bCfgDesc = (bool) $sCfgBinary[2];
+		$bCfgContEnc = (bool) $sCfgBinary[3];
+		$bCfgPubDate = (bool) $sCfgBinary[4];
+		$bCfgCategory = (bool) $sCfgBinary[5];
 		$iNumItems = we_base_request::_(we_base_request::INT, 'we_cmd', '', 2);
 		switch($iNumItems){
 			case 11:
@@ -51,12 +51,12 @@ class rpcGetRssCmd extends we_rpc_cmd{
 				break;
 		}
 		$sTbBinary = we_base_request::_(we_base_request::STRING, 'we_cmd', '', 3); //binary
-		$bTbLabel = (bool) $sTbBinary{0};
-		$bTbTitel = (bool) $sTbBinary{1};
-		$bTbDesc = (bool) $sTbBinary{2};
-		$bTbLink = (bool) $sTbBinary{3};
-		$bTbPubDate = (bool) $sTbBinary{4};
-		$bTbCopyright = (bool) $sTbBinary{5};
+		$bTbLabel = (bool) $sTbBinary[0];
+		$bTbTitel = (bool) $sTbBinary[1];
+		$bTbDesc = (bool) $sTbBinary[2];
+		$bTbLink = (bool) $sTbBinary[3];
+		$bTbPubDate = (bool) $sTbBinary[4];
+		$bTbCopyright = (bool) $sTbBinary[5];
 
 		//Bug 6119: Keine Unterstützung für curl in der XML_RSS Klasse
 		//daher Umstellung den Inhalt des Feeds selbst zu holen

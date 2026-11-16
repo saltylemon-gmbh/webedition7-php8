@@ -541,7 +541,7 @@ function we_tag_userInput(array $attribs, $content){
 			$orgVal = $orgVal ? : ($currentdate ? time() : 0);
 			$year = date('Y');
 			$minyear = weTag_getAttribute('minyear', $attribs, 0, we_base_request::INT);
-			switch($minyear ? $minyear{0} : ''){
+			switch($minyear ? $minyear[0] : ''){
 				case '+':
 					$minyear = $year + intval(substr($minyear, 1));
 					break;
@@ -553,7 +553,7 @@ function we_tag_userInput(array $attribs, $content){
 					break;
 			}
 			$maxyear = weTag_getAttribute('maxyear', $attribs, 0, we_base_request::INT);
-			switch($maxyear ? $maxyear{0} : ''){
+			switch($maxyear ? $maxyear[0] : ''){
 				case '+':
 					$maxyear = $year + intval(substr($maxyear, 1));
 					break;

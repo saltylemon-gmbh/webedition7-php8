@@ -39,7 +39,7 @@ abstract class we_export_functions{
 	 *
 	 * @return     bool
 	 */
-	static function fileCreate($format = we_import_functions::TYPE_GENERIC_XML, $filename, $path){
+	static function fileCreate($format, $filename, $path){
 		switch($format){
 			case we_import_functions::TYPE_GENERIC_XML:
 				$file_name = ($path === "###temp###" ? TEMP_PATH : $_SERVER['DOCUMENT_ROOT'] . $path) . $filename;
@@ -90,7 +90,7 @@ abstract class we_export_functions{
 	 *
 	 * @return     void
 	 */
-	static function fileComplete($format = we_import_functions::TYPE_GENERIC_XML, $filename){
+	static function fileComplete($format, $filename){
 		switch($format){
 			case we_import_functions::TYPE_GENERIC_XML:
 				we_base_file::save($filename, we_backup_util::weXmlExImFooter, "ab");
@@ -640,7 +640,7 @@ abstract class we_export_functions{
 				case 'object':
 				case 'img':
 				case 'binary':
-					continue;
+					break;
 				default:
 					$realName = $field['type'] . '_' . $field['name'];
 
@@ -704,7 +704,7 @@ abstract class we_export_functions{
 				case 'object':
 				case 'img':
 				case 'binary':
-					continue;
+					break;
 				default:
 					$realName = $field["type"] . '_' . $field["name"];
 

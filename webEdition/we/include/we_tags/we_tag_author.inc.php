@@ -54,7 +54,7 @@ function we_tag_author(array $attribs){
 			$out = trim(($foo['First'] ? ($foo['First'] . ' ') : '') . $foo['Second']);
 			return $out ? : $foo['Username'];
 		case 'initials' :
-			$out = trim(($foo['First'] ? $foo['First']{0} : '') . ($foo['Second'] ? $foo['Second']{0} : ''));
+			$out = trim(($foo['First'] ? $foo['First'][0] : '') . ($foo['Second'] ? $foo['Second'][0] : ''));
 			return $out ? : $foo['Username'];
 		case 'salutation':
 			return trim($foo['Salutation']);

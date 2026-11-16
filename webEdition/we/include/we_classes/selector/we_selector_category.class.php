@@ -217,7 +217,7 @@ top.selectFile(' . $this->we_editCatID . ');top.makeNewCat=false;'), we_html_ele
 		parent::printCmdHTML((intval($this->dir) ? 'top.enableDelBut();' : 'top.disableDelBut();') . $morejs);
 	}
 
-	private function renameChildrenPath($id, we_database_base $db = null){
+	private function renameChildrenPath($id, ?we_database_base $db = null){
 		$db = $db ? : new DB_WE();
 		$parentPath = f('SELECT Path FROM ' . CATEGORY_TABLE . ' WHERE ID=' . intval($id));
 		$db->query('UPDATE ' . CATEGORY_TABLE . ' SET Path=CONCAT("' . $db->escape($parentPath) . '","/",Text) WHERE ParentID=' . intval($id));
@@ -229,7 +229,7 @@ top.selectFile(' . $this->we_editCatID . ');top.makeNewCat=false;'), we_html_ele
 		}
 	}
 
-	function CatInUse($id, $IsDir, we_database_base $db = null){
+	function CatInUse($id, $IsDir, ?we_database_base $db = null){
 		$db = $db ? : new DB_WE();
 		if(f('SELECT 1 FROM ' . FILE_TABLE . ' WHERE FIND_IN_SET(' . intval($id) . ',Category) OR FIND_IN_SET(' . intval($id) . ',temp_category) LIMIT 1', '', $db) ||
 			(defined('OBJECT_TABLE') && f('SELECT 1 FROM ' . OBJECT_FILES_TABLE . ' WHERE FIND_IN_SET(' . intval($id) . ',Category) LIMIT 1', '', $db))){
@@ -242,7 +242,7 @@ top.selectFile(' . $this->we_editCatID . ');top.makeNewCat=false;'), we_html_ele
 		return false;
 	}
 
-	function DirInUse($id, we_database_base $db = null){
+	function DirInUse($id, ?we_database_base $db = null){
 		$db = $db ? : new DB_WE();
 		if($this->CatInUse($id, 0, $db)){
 			return true;

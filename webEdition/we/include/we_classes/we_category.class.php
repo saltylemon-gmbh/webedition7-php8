@@ -51,7 +51,7 @@ class we_category extends we_base_model{
 		return $ret;
 	}
 
-	static function getCatSQLTail($catCSV = '', $table = FILE_TABLE, $catOr = false, we_database_base $db = null, $fieldName = 'Category', $categoryids = ''){
+	static function getCatSQLTail($catCSV = '', $table = FILE_TABLE, $catOr = false, ?we_database_base $db = null, $fieldName = 'Category', $categoryids = ''){
 		//FIXME: this will give us all cats, including subcats, check what we really want:
 		//SELECT c2.ID FROM `tblCategorys` c1 LEFT JOIN tblCategorys c2 ON (c2.Path LIKE CONCAT(c1.Path,"/%") OR c1.ID=c2.ID) WHERE c1.ID IN (XX,YY,ZZ)
 
@@ -120,13 +120,13 @@ class we_category extends we_base_model{
 		parent::registerMediaLinks();
 	}
 
-	static function we_getCatsFromDoc($doc, $tokken = ',', $showpath = false, we_database_base $db = null, $rootdir = '/', $catfield = '', $onlyindir = ''){
+	static function we_getCatsFromDoc($doc, $tokken = ',', $showpath = false, ?we_database_base $db = null, $rootdir = '/', $catfield = '', $onlyindir = ''){
 		return (isset($doc->Category) ?
 				self::we_getCatsFromIDs($doc->Category, $tokken, $showpath, $db, $rootdir, $catfield, $onlyindir) :
 				'');
 	}
 
-	static function we_getCatsFromIDs($catIDs, $tokken = ',', $showpath = false, we_database_base $db = null, $rootdir = '/', $catfield = '', $onlyindir = '', $asArray = false, $complete = false){
+	static function we_getCatsFromIDs($catIDs, $tokken = ',', $showpath = false, ?we_database_base $db = null, $rootdir = '/', $catfield = '', $onlyindir = '', $asArray = false, $complete = false){
 		return ($catIDs ?
 				self::we_getCategories($catIDs, $tokken, $showpath, $db, $rootdir, $catfield, $onlyindir, $asArray, $complete) :
 				($asArray ?
@@ -135,7 +135,7 @@ class we_category extends we_base_model{
 			);
 	}
 
-	static function we_getCategories($catIDs, $tokken = ',', $showpath = false, we_database_base $db = null, $rootdir = '/', $catfield = '', $onlyindir = '', $asArray = false, $assoc = false, $complete = false, $includeDir = false, $order = ''){
+	static function we_getCategories($catIDs, $tokken = ',', $showpath = false, ?we_database_base $db = null, $rootdir = '/', $catfield = '', $onlyindir = '', $asArray = false, $assoc = false, $complete = false, $includeDir = false, $order = ''){
 		$db = ($db ? : new DB_WE());
 		$cats = array();
 		$whereIDs = trim($catIDs, ',') ? ' ID IN(' . trim($catIDs, ',') . ')' : 1;

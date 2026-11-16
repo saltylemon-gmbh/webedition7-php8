@@ -100,7 +100,7 @@ abstract class we_rebuild_base{
 						$content = we_temporaryDocument::load($data['id'], $data['tbl'], $GLOBALS['DB_WE']);
 						if(empty($content[0]['elements'])){
 							//document is unreadable
-							continue;
+							break;
 						}
 						if($data['tbl'] === 'tblFile'){
 							$doc = new we_webEditionDocument();

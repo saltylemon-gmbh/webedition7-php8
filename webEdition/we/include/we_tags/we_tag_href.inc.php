@@ -46,7 +46,7 @@ function we_tag_href(array $attribs){
 	$nintID = $name . we_base_link::MAGIC_INT_LINK_ID;
 	$nintPath = $name . we_base_link::MAGIC_INT_LINK_PATH;
 	$extPath = '';
-	$int = ($type == we_base_link::TYPE_EXT ? false : ($type == we_base_link::TYPE_INT || $GLOBALS['we_doc']->getElement($nint)) ? $GLOBALS['we_doc']->getElement($nint) : false);
+	$int = ($type == we_base_link::TYPE_EXT ? false : (($type == we_base_link::TYPE_INT || $GLOBALS['we_doc']->getElement($nint)) ? $GLOBALS['we_doc']->getElement($nint) : false));
 	$intPath = $ct = '';
 
 	if($int){

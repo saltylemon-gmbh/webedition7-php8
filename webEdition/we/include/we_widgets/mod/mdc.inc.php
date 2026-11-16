@@ -46,13 +46,13 @@ if(!isset($aCsv)){
 if($aCsv && count($aCsv) == 3){
 	$binary = $aCsv[1];
 	$csv = $aCsv[2];
-	$table = ($binary{1}) ? OBJECT_FILES_TABLE : FILE_TABLE;
+	$table = ($binary[1]) ? OBJECT_FILES_TABLE : FILE_TABLE;
 } else {
 	$csv = '';
 }
 
 if($csv){
-	if($binary{0}){
+	if($binary[0]){
 		$ids = explode(',', $csv);
 		$paths = makeArrayFromCSV(id_to_path($ids, $table));
 		$where = array();
@@ -65,7 +65,7 @@ if($csv){
 	} else {
 		list($folderID, $folderPath) = explode(",", $csv);
 		$q_path = 'Path LIKE "' . $folderPath . '%"';
-		$q_dtTid = ($aCsv[3] != 0) ? (!$binary{1} ? 'DocType' : 'TableID') . '="' . $aCsv[3] . '"' : '';
+		$q_dtTid = ($aCsv[3] != 0) ? (!$binary[1] ? 'DocType' : 'TableID') . '="' . $aCsv[3] . '"' : '';
 		if($aCsv[4] != ""){
 			$cats = explode(",", $aCsv[4]);
 			$categories = array();
@@ -98,7 +98,7 @@ if(!isset($aProps)){//preview requested
 	$js = "
 var _sObjId='" . we_base_request::_(we_base_request::STRING, 'we_cmd', '', 5) . "';
 var _sType='mdc';
-var _sTb='" . ($cmd4 ? : g_l('cockpit', (($binary{1} ? '[my_objects]' : '[my_documents]')))) . "';
+var _sTb='" . ($cmd4 ? : g_l('cockpit', (($binary[1] ? '[my_objects]' : '[my_documents]')))) . "';
 
 function init(){
 	parent.rpcHandleResponse(_sType,_sObjId,document.getElementById(_sType),_sTb);

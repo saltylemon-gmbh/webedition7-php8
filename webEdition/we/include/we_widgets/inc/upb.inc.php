@@ -25,8 +25,8 @@ $oTblDiv = we_html_element::htmlDiv(array(
 		"id" => "m_" . $iCurrId . "_inline",
 		"style" => "width:" . $iWidth . "px;height:" . ($aPrefs[$aProps[0]]["height"] - 25) . "px;overflow:auto;"
 		), $ct) . we_html_element::jsElement("WE().util.setIconOfDocClass(document,'upbIcon');");
-$bTypeDoc = (bool) $aProps[3]{0};
-$bTypeObj = (bool) $aProps[3]{1};
+$bTypeDoc = (bool) $aProps[3][0];
+$bTypeObj = (bool) $aProps[3][1];
 $sTb = g_l('cockpit', ($bTypeDoc && $bTypeObj ? '[upb_docs_and_objs]' : ($bTypeDoc ? '[upb_docs]' : ($bTypeObj ? '[upb_objs]' : '[upb_docs_and_objs]'))));
 $aLang = array(
 	$sTb, ""

@@ -279,7 +279,7 @@ class we_banner_banner extends we_banner_base{
 
 		$maxweight = f('SELECT MAX(weight) FROM ' . BANNER_TABLE, '', $db);
 
-		srand((double) microtime() * 1000000);
+		srand((float) microtime() * 1000000);
 		$weight = rand(0, intval($maxweight));
 		$anz = 0;
 		while($anz == 0 && $weight <= $maxweight){
@@ -292,7 +292,7 @@ class we_banner_banner extends we_banner_base{
 
 		if($anz > 0){
 			if($anz > 1){
-				srand((double) microtime() * 1000000);
+				srand((float) microtime() * 1000000);
 				$offset = rand(0, $anz - 1);
 				$db->seek($offset);
 			}

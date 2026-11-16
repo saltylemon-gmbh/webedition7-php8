@@ -167,7 +167,7 @@ class we_base_request{
 					$regs = array_merge(array('', ''), explode('@', $mail, 2));
 					if(!isset($regs[3])){
 						$mail = '';
-						continue;
+						break;
 					}
 				}
 				$host = (function_exists('idn_to_ascii') ? idn_to_ascii($regs[3]) : $regs[3]);

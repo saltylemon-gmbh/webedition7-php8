@@ -797,7 +797,7 @@ return {
 			switch($tmplDoc->ContentType){
 				case we_base_ContentTypes::APPLICATION:
 					if(!($tmplDoc->Extension === '.html' || $tmplDoc->Extension === '.htm')){
-						continue;
+						break;
 					}
 				//no break
 				case we_base_ContentTypes::WEDOCUMENT:

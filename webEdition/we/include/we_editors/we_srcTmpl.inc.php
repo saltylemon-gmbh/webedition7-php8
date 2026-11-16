@@ -79,7 +79,7 @@ function we_getCSSIds(){
 			case 'object':
 				if(!defined('OBJECT_FILES_TABLE')){
 					$ids = array();
-					continue;
+					break;
 				}
 				$table = OBJECT_FILES_TABLE;
 		}

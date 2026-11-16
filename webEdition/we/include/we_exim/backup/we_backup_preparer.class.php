@@ -283,7 +283,7 @@ abstract class we_backup_preparer{
 				case '.project':
 				case '.trustudio.dbg.php':
 				case $thumbDir:
-					continue;
+					break;
 				default:
 					$file = $dir . '/' . $entry;
 					if(!self::isPathExist(str_replace($_SERVER['DOCUMENT_ROOT'], '', $file))){
@@ -322,7 +322,7 @@ abstract class we_backup_preparer{
 				case we_base_ContentTypes::FLASH:
 				case we_base_ContentTypes::VIDEO:
 				case we_base_ContentTypes::AUDIO:
-					continue;
+					break;
 				default:
 					$out[] = $file;
 			}

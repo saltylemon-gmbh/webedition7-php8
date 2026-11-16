@@ -226,11 +226,11 @@ class we_navigation_items{
 			switch($rule->SelectionType){
 				case we_navigation_navigation::STYPE_DOCTYPE:
 					if($isObject){
-						continue; // remove from selection
+						break; // remove from selection
 					}
 					if($rule->DoctypeID){
 						if(empty($GLOBALS['WE_MAIN_DOC']->DocType) || ($rule->DoctypeID != $GLOBALS['WE_MAIN_DOC']->DocType)){
-							continue;
+							break;
 						}
 						$ponder--;
 					}
@@ -241,11 +241,11 @@ class we_navigation_items{
 					break;
 				case we_navigation_navigation::STYPE_CLASS:
 					if(!$isObject){
-						continue; // remove from selection
+						break; // remove from selection
 					}
 					if($rule->ClassID){
 						if($GLOBALS["we_obj"]->TableID != $rule->ClassID){
-							continue; // remove from selection
+							break; // remove from selection
 						}
 						$ponder--;
 					}

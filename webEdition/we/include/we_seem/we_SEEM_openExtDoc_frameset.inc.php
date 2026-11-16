@@ -31,7 +31,7 @@ if(!$url || (substr($url, 0, 7) != 'http://' && substr($url, 0, 8) != 'https://'
 
 	$serveradress = getServerUrl();
 
-	$url = (!$url || $url{0} != '/' ?
+	$url = (!$url || $url[0] != '/' ?
 			$serveradress . '/' . $url :
 			$serveradress . $url);
 }

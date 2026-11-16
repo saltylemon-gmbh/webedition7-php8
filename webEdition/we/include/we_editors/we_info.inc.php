@@ -138,7 +138,7 @@ if(!empty($GLOBALS["loginpage"])){
 	//	16th
 	$table->setCol($actRow++, 0, array("class" => "small"), $modetable->getHtml());
 } else if(isset($GLOBALS["loginpage"]) && !$GLOBALS["loginpage"]){
-	srand((double) microtime() * 1000000);
+	srand((float) microtime() * 1000000);
 	$r = rand();
 
 	$table->addRow(2);

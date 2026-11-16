@@ -64,7 +64,7 @@ abstract class we_updater{
 					case 'userID':
 					case 'key':
 					case 'value':
-						continue;
+						break;
 					default:
 						$GLOBALS['DB_WE']->delCol(PREFS_TABLE, $key);
 				}
@@ -102,7 +102,7 @@ abstract class we_updater{
 		return true;
 	}
 
-	private static function updateObjectFilesX(we_database_base $db = null){
+	private static function updateObjectFilesX(?we_database_base $db = null){
 		//FIXME: this takes long, so try to remove this
 		if(defined('OBJECT_X_TABLE')){
 			//this is from 6.3.9
@@ -201,7 +201,7 @@ abstract class we_updater{
 
 	 */
 
-	public static function fixInconsistentTables(we_database_base $db = null){//from backup
+	public static function fixInconsistentTables(?we_database_base $db = null){//from backup
 		$db = $db ?: $GLOBALS['DB_WE'];
 		$db->query('SELECT CID FROM ' . LINK_TABLE . ' WHERE DocumentTable="tblFile" AND DID NOT IN(SELECT ID FROM ' . FILE_TABLE . ')
 UNION
@@ -245,7 +245,7 @@ SELECT CID FROM ' . LINK_TABLE . ' WHERE DocumentTable="tblFile" AND Type="attri
 		//FIXME: clean inconsistent objects
 	}
 
-	private static function updateCats(we_database_base $db = null){
+	private static function updateCats(?we_database_base $db = null){
 		$db = $db ?: $GLOBALS['DB_WE'];
 
 		if($db->isColExist(CATEGORY_TABLE, 'Catfields')){
@@ -267,7 +267,7 @@ SELECT CID FROM ' . LINK_TABLE . ' WHERE DocumentTable="tblFile" AND Type="attri
 		}
 	}
 
-	public static function fixHistory(we_database_base $db = null){ //called from 6370/update6370.php
+	public static function fixHistory(?we_database_base $db = null){ //called from 6370/update6370.php
 		$db = $db ?: new DB_WE();
 		if($db->isColExist(HISTORY_TABLE, 'ID')){
 			$db->query('SELECT h1.ID FROM ' . HISTORY_TABLE . ' h1 LEFT JOIN ' . HISTORY_TABLE . ' h2 ON h1.DID=h2.DID AND h1.DocumentTable=h2.DocumentTable AND h1.ModDate=h2.ModDate WHERE h1.ID<h2.ID');
@@ -318,7 +318,7 @@ SELECT CID FROM ' . LINK_TABLE . ' WHERE DocumentTable="tblFile" AND Type="attri
 			$delFiles = array();
 			foreach($all as $cur){
 				$recursive = false;
-				if($cur{0} === '!'){
+				if($cur[0] === '!'){
 					$cur = substr($cur, 1);
 					$recursive = true;
 				}

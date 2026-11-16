@@ -181,7 +181,7 @@ echo we_html_tools::getHtmlTop() . STYLESHEET .
 					case '.':
 					case '..':
 						$show = false;
-						continue;
+						break;
 					default:
 						switch($contentFilter){
 							case '':

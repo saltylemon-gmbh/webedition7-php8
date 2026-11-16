@@ -121,7 +121,7 @@ abstract class we_root extends we_class{
 				case 'elements':
 				case 'EditPageNr':
 				case 'wasUpdate':
-					continue;
+					break;
 				default:
 					if($this->{$cur} != $obj->{$cur}){
 						return false;
@@ -1248,7 +1248,7 @@ abstract class we_root extends we_class{
 	}
 
 	protected function i_pathNotValid(){
-		if(strpos($this->ParentPath, '..') !== false || ($this->ParentPath && $this->ParentPath{0} != '/')){
+		if(strpos($this->ParentPath, '..') !== false || ($this->ParentPath && $this->ParentPath[0] != '/')){
 			return true;
 		}
 		if(($ws = get_ws($this->Table, true))){ //	doc has workspaces
@@ -1544,7 +1544,7 @@ abstract class we_root extends we_class{
 		return $this->DB_WE->getAllq('SELECT DISTINCT ParentID FROM ' . NAVIGATION_TABLE . ' WHERE ' . implode(' OR ', $queries), true);
 	}
 
-	public function insertAtIndex(array $only = null, array $fieldTypes = null){
+	public function insertAtIndex(?array $only = null, ?array $fieldTypes = null){
 
 	}
 

@@ -541,7 +541,7 @@ abstract class we_SEEM{
 		$tmpPath = isset($GLOBALS['we_doc']) ? $GLOBALS['we_doc']->Path : str_replace(getServerUrl(), "", we_base_request::_(we_base_request::URL, "url"));
 
 		//  extern or as absolut recognized paths shall not be changed.
-		if($path && $path{0} != "/" && strpos($path, "http://") === FALSE && strpos($path, "https://") === FALSE){
+		if($path && $path[0] != "/" && strpos($path, "http://") === FALSE && strpos($path, "https://") === FALSE){
 			$tmpPath = substr($tmpPath, 0, strrpos($tmpPath, '/'));
 			while(substr($path, 0, 3) === '../'){
 				$path = substr($path, 3);
@@ -583,7 +583,7 @@ abstract class we_SEEM{
 	 * @param    tbl             string table to look for the paths
 	 * @return   ID              string Document-ID to which the path belongs to or -1
 	 */
-	static function getDocIDbyPath($docPath, $tbl = "", we_database_base $db = null){
+	static function getDocIDbyPath($docPath, $tbl = "", ?we_database_base $db = null){
 		//FIXME: does this work for SEO Url's???
 		$db = ($db ? : new DB_WE());
 		$docPath = $db->escape(trim($docPath));
@@ -633,7 +633,7 @@ abstract class we_SEEM{
 		foreach($oldArray[2] as $i => $cur){
 			if(
 				$cur &&
-				($cur{0} === '#' ||
+				($cur[0] === '#' ||
 				(strpos($cur, "javascript") === 0 &&
 				strpos($cur, "javascript:history") === 0) ||
 				strpos($cur, we_base_link::TYPE_MAIL_PREFIX) === 0 ||
@@ -704,7 +704,7 @@ abstract class we_SEEM{
 
 		$attribs = array();
 
-		if($paraStr{0} === '?'){
+		if($paraStr[0] === '?'){
 			$paraStr = "&" . substr($paraStr, 1) . "&";
 		}
 		preg_match_all('/([^&]*=[^&]*)&/U', $paraStr, $parameters);
@@ -944,7 +944,7 @@ abstract class we_SEEM{
 	 * @param int $id
 	 * @desc Looks for the ContentType of the document with the given id and returns it
 	 */
-	static function getDocContentTypeByID($id, we_database_base $db = null){
+	static function getDocContentTypeByID($id, ?we_database_base $db = null){
 		return f('SELECT ContentType FROM ' . FILE_TABLE . ' WHERE ID=' . intval($id), 'ContentType', ($db ? : new DB_WE()));
 	}
 

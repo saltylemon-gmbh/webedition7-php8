@@ -293,7 +293,7 @@ function switchExt(){
 	 *
 	 * @return         string
 	 */
-	public static function getDoctypeQuery(we_database_base $db = null){
+	public static function getDoctypeQuery(?we_database_base $db = null){
 		$db = $db ? : new DB_WE();
 
 		$paths = array();

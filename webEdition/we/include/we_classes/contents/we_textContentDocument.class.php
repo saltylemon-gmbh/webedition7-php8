@@ -58,7 +58,7 @@ abstract class we_textContentDocument extends we_textDocument{
 		parent::makeSameNew(array_merge($keep, array('Category', 'ContentType', 'DocType', 'IsSearchable', 'Extension')));
 	}
 
-	public function insertAtIndex(array $only = null, array $fieldTypes = null){
+	public function insertAtIndex(?array $only = null, ?array $fieldTypes = null){
 		if(!($this->IsSearchable && $this->Published)){
 			$this->DB_WE->query('DELETE FROM ' . INDEX_TABLE . ' WHERE ClassID=0 AND ID=' . intval($this->ID));
 			return true;

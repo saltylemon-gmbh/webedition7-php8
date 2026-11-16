@@ -34,13 +34,13 @@ if(!isset($aCols) || count($aCols) < 5){
 }
 $sTypeBinary = $aCols[0];
 $pos = 0;
-$bTypeDoc = defined('FILE_TABLE') && permissionhandler::hasPerm('CAN_SEE_DOCUMENTS') && isset($sTypeBinary{$pos}) && ($sTypeBinary{$pos});
+$bTypeDoc = defined('FILE_TABLE') && permissionhandler::hasPerm('CAN_SEE_DOCUMENTS') && isset($sTypeBinary[$pos]) && ($sTypeBinary[$pos]);
 $pos++;
-$bTypeTpl = defined('TEMPLATES_TABLE') && permissionhandler::hasPerm('CAN_SEE_TEMPLATES') && isset($sTypeBinary{$pos}) && ($sTypeBinary{$pos});
+$bTypeTpl = defined('TEMPLATES_TABLE') && permissionhandler::hasPerm('CAN_SEE_TEMPLATES') && isset($sTypeBinary[$pos]) && ($sTypeBinary[$pos]);
 $pos++;
-$bTypeObj = defined('OBJECT_FILES_TABLE') && permissionhandler::hasPerm('CAN_SEE_OBJECTFILES') && isset($sTypeBinary{$pos}) && ($sTypeBinary{$pos});
+$bTypeObj = defined('OBJECT_FILES_TABLE') && permissionhandler::hasPerm('CAN_SEE_OBJECTFILES') && isset($sTypeBinary[$pos]) && ($sTypeBinary[$pos]);
 $pos++;
-$bTypeCls = defined('OBJECT_TABLE') && permissionhandler::hasPerm('CAN_SEE_OBJECTS') && isset($sTypeBinary{$pos}) && ($sTypeBinary{$pos});
+$bTypeCls = defined('OBJECT_TABLE') && permissionhandler::hasPerm('CAN_SEE_OBJECTS') && isset($sTypeBinary[$pos]) && ($sTypeBinary[$pos]);
 $pos++;
 
 $iDate = intval($aCols[1]);
@@ -83,8 +83,8 @@ switch($iNumItems){
 		$iMaxItems = min(200, $iNumItems);
 }
 $sDisplayOpt = $aCols[3];
-$bMfdBy = $sDisplayOpt{0};
-$bDateLastMfd = $sDisplayOpt{1};
+$bMfdBy = $sDisplayOpt[0];
+$bDateLastMfd = $sDisplayOpt[1];
 
 $db = $GLOBALS['DB_WE'];
 

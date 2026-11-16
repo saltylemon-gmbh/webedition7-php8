@@ -166,7 +166,7 @@ class we_binaryDocument extends we_document{
 		return (file_exists($file) ? filesize($file) : 0);
 	}
 
-	function insertAtIndex(array $only = null, array $fieldTypes = null){
+	function insertAtIndex(?array $only = null, ?array $fieldTypes = null){
 		if(!(!empty($this->IsSearchable) && $this->Published)){
 			$this->DB_WE->query('DELETE FROM ' . INDEX_TABLE . ' WHERE ClassID=0 AND ID=' . intval($this->ID));
 			return true;

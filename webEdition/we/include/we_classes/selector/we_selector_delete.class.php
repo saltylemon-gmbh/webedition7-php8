@@ -52,7 +52,7 @@ consts.DEL=' . self::DEL . ';
 		parent::printCmdHTML((intval($this->dir) ? 'top.enableDelBut();' : 'top.disableDelBut();') . $morejs);
 	}
 
-	function renameChildrenPath($id, we_database_base $db = null){
+	function renameChildrenPath($id, ?we_database_base $db = null){
 		$db = $db? : new DB_WE();
 		$parentPath = f('SELECT Path FROM ' . $db->escape($this->table) . ' WHERE ID=' . intval($id), "", $db);
 		$db->query('UPDATE ' . $db->escape($this->table) . ' SET Path=CONCAT("' . $parentPath . '/",Text) WHERE ParentID=' . intval($id));

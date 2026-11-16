@@ -100,7 +100,7 @@ function we_isFieldNotEmpty(array $attribs){
 					 * but within multi domains we have cross DOCUMENT_ROOT references!!!
 					 */
 					$urlReplace = we_folder::getUrlReplacements($GLOBALS['DB_WE'], true);
-					if(!$hreftmp || $hreftmp === '/' || $hreftmp{0} === '/' && (!file_exists($_SERVER['DOCUMENT_ROOT'] . preg_replace($urlReplace, array_keys($urlReplace), $hreftmp)))){
+					if(!$hreftmp || $hreftmp === '/' || $hreftmp[0] === '/' && (!file_exists($_SERVER['DOCUMENT_ROOT'] . preg_replace($urlReplace, array_keys($urlReplace), $hreftmp)))){
 						return false;
 					}
 					return true;

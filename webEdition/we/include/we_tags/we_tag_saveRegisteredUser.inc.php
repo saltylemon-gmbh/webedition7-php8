@@ -313,7 +313,7 @@ function we_tag_saveRegisteredUser_processRequest(array $protected, array $allow
 				break;
 			case 'Password':
 				if($val == we_customer_customer::NOPWD_CHANGE || !$val){
-					continue;
+					break;
 				}
 				$val = we_customer_customer::cryptPassword($val);
 			default:
@@ -321,7 +321,7 @@ function we_tag_saveRegisteredUser_processRequest(array $protected, array $allow
 					($allowed && !in_array($name, $allowed))||
 					!in_array($name, $fnames)
 				){
-					continue;
+					break;
 				}
 				$set[$name] = (isset($allEncryptedFields[$name]) && $val != we_customer_customer::ENCRYPTED_DATA ?
 						we_customer_customer::cryptData(we_base_util::rmPhp($val), SECURITY_ENCRYPTION_KEY, false) :

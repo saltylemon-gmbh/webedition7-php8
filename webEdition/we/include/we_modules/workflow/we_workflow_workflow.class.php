@@ -140,7 +140,7 @@ class we_workflow_workflow extends we_workflow_base{
 	 * get all workflows from database
 	 *
 	 */
-	public static function getAllWorkflowsInfo($status = self::STATE_ACTIVE, $type = self::DOCTYPE_CATEGORY, array $all = null){
+	public static function getAllWorkflowsInfo($status = self::STATE_ACTIVE, $type = self::DOCTYPE_CATEGORY, ?array $all = null){
 
 		$db = new DB_WE();
 		$db->query('SELECT ID,Text FROM ' . WORKFLOW_TABLE . ' WHERE Status IN (' . $status . ') AND Type IN (' . $type . ')' . ($all ? ' AND ID IN(' . implode(',', $all) . ')' : '') . ' ORDER BY Text');

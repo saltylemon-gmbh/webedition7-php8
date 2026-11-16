@@ -55,7 +55,7 @@ require_once(WE_INCLUDES_PATH . 'we_editors/we_editor_script.inc.php');
 					$thumbObj = new we_thumbnail();
 					$thumbObj->initByThumbID($thumbid, $we_doc->ID, $we_doc->Filename, $we_doc->Path, $we_doc->Extension, $we_doc->getElement('origwidth'), $we_doc->getElement('origheight'), $doc);
 
-					srand((double) microtime() * 1000000);
+					srand((float) microtime() * 1000000);
 					$randval = rand();
 
 

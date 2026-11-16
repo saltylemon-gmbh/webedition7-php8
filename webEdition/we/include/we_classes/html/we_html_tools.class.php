@@ -33,7 +33,7 @@ abstract class we_html_tools{
 
 	/** we_html_tools::protect()
 	  protects a page. Guests can not see this page */
-	static function protect(array $perms = null, $redirect = ''){
+	static function protect(?array $perms = null, $redirect = ''){
 		$allow = false;
 		if($perms && is_array($perms)){
 			foreach($perms as $perm){

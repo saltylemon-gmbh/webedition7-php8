@@ -123,7 +123,7 @@ class we_listview_shopOrderitem extends we_listview_base{
 					switch($key){
 						case WE_SHOP_ARTICLE_CUSTOM_FIELD:
 						case 'WE_VARIANT':
-							continue;
+							break;
 						default:
 							if(strpos($key, 'we_WE') === false){
 								$this->DB_WE->Record[substr($key, 3)] = $value; //key without "we_" because of internal problems in shop modul backend view
@@ -142,7 +142,7 @@ class we_listview_shopOrderitem extends we_listview_base{
 						case WE_SHOP_ARTICLE_CUSTOM_FIELD:
 						case 'Charset':
 						case 'WE_VARIANT':
-							continue;
+							break;
 						default:
 							if(strpos($key, 'wedoc_') === false){
 								$this->DB_WE->Record[$key] = $value;

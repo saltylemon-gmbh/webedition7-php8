@@ -99,7 +99,7 @@ class we_versions_fragment extends we_fragment_base{
 	 * @param boolean $tmptable if the tmp table should be rebuilded
 	 * @param int $templateID ID of a template (All documents of this template should be rebuilded)
 	 */
-	public static function getDocuments($type = 'delete_versions', $version){
+	public static function getDocuments($type, $version){
 		switch($type){
 			case "delete_versions" :
 				return self::getDocumentsDelete($version);

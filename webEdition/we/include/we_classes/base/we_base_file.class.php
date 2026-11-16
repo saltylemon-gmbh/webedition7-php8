@@ -607,7 +607,7 @@ abstract class we_base_file{
 		}
 	}
 
-	public static function isWeFile($id, $table = FILE_TABLE, we_database_base $db = NULL){
+	public static function isWeFile($id, $table = FILE_TABLE, ?we_database_base $db = NULL){
 		$id = intval($id);
 		if($id == 0){
 			return true;
@@ -763,7 +763,7 @@ abstract class we_base_file{
 	 * @return array
 	 * @param int $folderID
 	 */
-	static function getFoldersInFolder($folderID, $table = FILE_TABLE, we_database_base $db = null){
+	static function getFoldersInFolder($folderID, $table = FILE_TABLE, ?we_database_base $db = null){
 		$outArray = array(
 			$folderID
 		);

@@ -69,7 +69,7 @@ class we_search_search extends we_search_base{
 	public $founditems = 0;
 	public $View;
 
-	public function __construct(we_modules_view $view = null){
+	public function __construct(?we_modules_view $view = null){
 		parent::__construct();
 		$this->View = $view ?: new we_search_view();
 	}
@@ -907,7 +907,7 @@ class we_search_search extends we_search_base{
 			foreach($groups as $k => $v){// FIXME: ct is obslete?
 				switch(addTblPrefix($k)){
 					case FILE_TABLE:
-					case defined('OBJECT_FILES_TABLE') ? OBJECT_FILES_TABLE : 'OBJECT_FILES_TABLE';
+					case defined('OBJECT_FILES_TABLE') ? OBJECT_FILES_TABLE : 'OBJECT_FILES_TABLE':
 						$db->query('SELECT ID,Path,ModDate,Published,ContentType FROM ' . addTblPrefix($k) . ' WHERE ID IN (' . implode(',', array_unique($v)) . ')' . getWsQueryForSelector(addTblPrefix($k)));
 						while($db->next_record()){
 							$accessible[$k][$db->f('ID')] = true;

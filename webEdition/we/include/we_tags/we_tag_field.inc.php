@@ -450,7 +450,7 @@ function we_tag_field(array $attribs){
 						case 'left':
 						case 'width':
 						case 'height':
-							continue;
+							break;
 						default:
 							if($v){
 								$newWinProps [] = $k . '=' . $v;

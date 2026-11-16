@@ -53,7 +53,7 @@ function we_tag_ifEmpty(array $attribs){
 				}
 				$hreftmp = trim(we_document::getHrefByArray($hreftmp));
 
-				return ($hreftmp && $hreftmp{0} === '/' ?
+				return ($hreftmp && $hreftmp[0] === '/' ?
 						(!file_exists($_SERVER['DOCUMENT_ROOT'] . $hreftmp)) :
 						($hreftmp ? false : true)
 					);
@@ -63,7 +63,7 @@ function we_tag_ifEmpty(array $attribs){
 				return !($intID && strlen(id_to_path(array($intID))));
 			}
 			$hreftmp = $doc->getElement($match);
-			if($hreftmp && $hreftmp{0} === '/'){
+			if($hreftmp && $hreftmp[0] === '/'){
 				return (!file_exists($_SERVER['DOCUMENT_ROOT'] . $hreftmp));
 			}
 

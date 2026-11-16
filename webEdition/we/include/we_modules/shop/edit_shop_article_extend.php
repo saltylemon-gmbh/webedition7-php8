@@ -194,7 +194,7 @@ if(isset($daten)){
 			} else {
 				$classid = intval($classid);
 				if($classid){
-					continue;
+					break;
 				}
 				$count_expression = 'COUNT(' . OBJECT_X_TABLE . $classid . '.OF_ID)';
 				$from_expression = OBJECT_X_TABLE . $classid;

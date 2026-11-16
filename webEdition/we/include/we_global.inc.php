@@ -181,7 +181,7 @@ function we_make_attribs($attribs, $doNotUse = ''){
 	return $attr;
 }
 
-function we_getParentIDs($table, $id, &$ids, we_database_base $db = null){
+function we_getParentIDs($table, $id, &$ids, ?we_database_base $db = null){
 	$db = $db ?: new DB_WE();
 	while(($pid = f('SELECT ParentID FROM ' . $db->escape($table) . ' WHERE ID=' . intval($id), '', $db)) > 0){
 		$id = $pid; // #5836
@@ -232,7 +232,7 @@ function makeCSVFromArray($arr, $prePostKomma = false, $sep = ','){
 		$out);
 }
 
-function in_parentID($id, $pid, $table = FILE_TABLE, we_database_base $db = null){
+function in_parentID($id, $pid, $table = FILE_TABLE, ?we_database_base $db = null){
 	if(intval($pid) != 0 && intval($id) == 0){
 		return false;
 	}
@@ -255,11 +255,11 @@ function in_parentID($id, $pid, $table = FILE_TABLE, we_database_base $db = null
 	return false;
 }
 
-function in_workspace($IDs, $wsIDs, $table = FILE_TABLE, we_database_base $db = null, $norootcheck = false){
+function in_workspace($IDs, $wsIDs, $table = FILE_TABLE, ?we_database_base $db = null, $norootcheck = false){
 	return we_users_util::in_workspace($IDs, $wsIDs, $table, $db, $norootcheck);
 }
 
-function path_to_id($path, $table = FILE_TABLE, we_database_base $db = null, $asArray = false){
+function path_to_id($path, $table = FILE_TABLE, ?we_database_base $db = null, $asArray = false){
 	if(empty($path)){
 		return $asArray ? array() : '';
 	}
@@ -272,7 +272,7 @@ function path_to_id($path, $table = FILE_TABLE, we_database_base $db = null, $as
 	return $asArray ? $ret : implode(',', $ret);
 }
 
-function id_to_path($IDs, $table = FILE_TABLE, we_database_base $db = null, $asArray = false, $endslash = false, $isPublished = false){
+function id_to_path($IDs, $table = FILE_TABLE, ?we_database_base $db = null, $asArray = false, $endslash = false, $isPublished = false){
 	if(!is_array($IDs) && !$IDs){
 		return ($asArray ? array(0 => '/') : '/');
 	}
@@ -368,7 +368,7 @@ function pushChildsFromArr(&$arr, $table = FILE_TABLE, $isFolder = ''){
 	return $tmpArr2;
 }
 
-function pushChilds(&$arr, $id, $table = FILE_TABLE, $isFolder = '', we_database_base $db = null){
+function pushChilds(&$arr, $id, $table = FILE_TABLE, $isFolder = '', ?we_database_base $db = null){
 	$db = $db ?: new DB_WE();
 	$arr[] = $id;
 	$db->query('SELECT ID FROM ' . $db->escape($table) . ' WHERE ParentID=' . intval($id) . (($isFolder != '' || $isFolder === 0) ? (' AND IsFolder=' . intval($isFolder)) : ''));
@@ -390,7 +390,7 @@ function get_ws($table = FILE_TABLE, $asArray = false){
 	return $asArray ? array() : '';
 }
 
-function we_readParents($id, &$parentlist, $tab, $match = 'ContentType', $matchvalue = 'folder', we_database_base $db = null){
+function we_readParents($id, &$parentlist, $tab, $match = 'ContentType', $matchvalue = 'folder', ?we_database_base $db = null){
 	$db = $db ?: new DB_WE();
 	if(($pid = f('SELECT ParentID FROM ' . $db->escape($tab) . ' WHERE ID=' . intval($id), '', $db)) !== ''){
 		if($pid == 0){
@@ -402,7 +402,7 @@ function we_readParents($id, &$parentlist, $tab, $match = 'ContentType', $matchv
 	}
 }
 
-function we_readChilds($pid, &$childlist, $tab, $folderOnly = true, $where = '', $match = 'ContentType', $matchvalue = 'folder', we_database_base $db = null){
+function we_readChilds($pid, &$childlist, $tab, $folderOnly = true, $where = '', $match = 'ContentType', $matchvalue = 'folder', ?we_database_base $db = null){
 	if(empty($pid)){
 		return;
 	}
@@ -607,7 +607,7 @@ function getContentTypeFromFile($dat){
 	return we_base_ContentTypes::APPLICATION;
 }
 
-function getUploadMaxFilesize($mysql = false, we_database_base $db = null){
+function getUploadMaxFilesize($mysql = false, ?we_database_base $db = null){
 	$post_max_size = we_convertIniSizes(ini_get('post_max_size'));
 	$upload_max_filesize = we_convertIniSizes(ini_get('upload_max_filesize'));
 	$min = min($post_max_size, $upload_max_filesize, ($mysql ? $db->getMaxAllowedPacket() : PHP_INT_MAX));
@@ -628,7 +628,7 @@ function we_convertIniSizes($in){
 	return intval($in);
 }
 
-function we_getDocumentByID($id, $includepath = '', we_database_base $db = null, &$charset = ''){
+function we_getDocumentByID($id, $includepath = '', ?we_database_base $db = null, &$charset = ''){
 	$db = $db ?: new DB_WE();
 // look what document it is and get the className
 	$clNm = f('SELECT ClassName FROM ' . FILE_TABLE . ' WHERE ID=' . intval($id), '', $db);

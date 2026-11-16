@@ -158,12 +158,12 @@ if(permissionhandler::hasPerm('CAN_SEE_QUICKSTART')){
 				switch($aProps[0]){
 					case 'usr':
 						if(!defined('USER_TABLE')){
-							continue;
+							break;
 						}
 						break;
 					case 'msg':
 						if(!defined('MESSAGING_SYSTEM') || !defined('USER_TABLE')){
-							continue;
+							break;
 						}
 						break;
 				}

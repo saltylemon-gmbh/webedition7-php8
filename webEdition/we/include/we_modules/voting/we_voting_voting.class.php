@@ -255,7 +255,7 @@ class we_voting_voting extends we_base_model{
 		return (strpos(we_base_file::clearPath(dirname($this->Path) . '/'), '/' . $this->Text . '/') !== false);
 	}
 
-	function evalPath($id = 0, we_database_base $db = null){
+	function evalPath($id = 0, ?we_database_base $db = null){
 		$db_tmp = $db? : new DB_WE();
 		$path = '';
 		if($id == 0){

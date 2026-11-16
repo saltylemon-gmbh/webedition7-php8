@@ -2282,7 +2282,7 @@ function resetTabs(){
 			'<div id="main"><div id="headrow"><b>' . str_replace(" ", "&nbsp;", $headline1) . '&nbsp;</b><span id="h_path" class="header_small"><b id="titlePath">' . str_replace(" ", "&nbsp;", ($this->Path ?: $this->getPath($this->ParentID))) . '</b></span></div>' . $we_tabs->getHTML() . '</div>';
 	}
 
-	public static function getUsername($id, we_database_base $db = null){
+	public static function getUsername($id, ?we_database_base $db = null){
 		$db = $db ?: new DB_WE();
 		$user = f('SELECT username FROM ' . USER_TABLE . ' WHERE ID=' . intval($id), '', $db);
 		return $user ?: g_l('modules_messaging', '[userid_not_found]');

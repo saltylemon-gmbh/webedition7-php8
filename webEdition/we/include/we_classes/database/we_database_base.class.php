@@ -328,7 +328,7 @@ abstract class we_database_base{
 							} else {
 								$quotes['/*'] = true;
 								$i++;
-								continue;
+								break;
 							}
 						}
 						break;
@@ -336,7 +336,7 @@ abstract class we_database_base{
 						if($quotes['/*'] && $queryToCheck[$i + 1] === '/'){//no nested comments
 							$quotes['/*'] = false;
 							$i++;
-							continue;
+							break;
 						}
 						break;
 					case "\n":
@@ -348,14 +348,14 @@ abstract class we_database_base{
 							$quotes['#'] = true;
 							$active = true;
 							$i++;
-							continue;
+							break;
 						}
 						break;
 					case '#':
 						if(!$active){
 							$quotes['#'] = true;
 							$active = true;
-							continue;
+							break;
 						}
 						break;
 					case '"':

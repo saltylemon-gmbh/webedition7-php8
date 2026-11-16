@@ -129,9 +129,9 @@ abstract class we_util_Strings{
 	 */
 	static function version2number($version, $isApp = false){
 		if($isApp){
-			if($version{0} == 0){
+			if($version[0] == 0){
 				if(strlen($version) == 3){
-					$numberStr = '0.0' . $version{2};
+					$numberStr = '0.0' . $version[2];
 					$number = (float) $numberStr;
 				} else {
 					$numberStr = '0.' . substr($version, 2, 2);
@@ -144,7 +144,7 @@ abstract class we_util_Strings{
 			}
 		} else {
 			$count = 3;
-			if($version{0} == 6){
+			if($version[0] == 6){
 				$numberStr = str_replace('.', '', $version, $count);
 				$number = (float) $numberStr;
 			} else {

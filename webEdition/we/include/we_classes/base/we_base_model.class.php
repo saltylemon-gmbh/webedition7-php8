@@ -39,7 +39,7 @@ class we_base_model{
 	/**
 	 * Default Constructor
 	 */
-	public function __construct($table, we_database_base $db = null, $load = true, $isAdvanced = false){
+	public function __construct($table, ?we_database_base $db = null, $load = true, $isAdvanced = false){
 		$this->db = ($db ? : new DB_WE());
 		$this->table = $table;
 		$this->isAdvanced = $isAdvanced;

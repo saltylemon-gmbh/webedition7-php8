@@ -137,7 +137,7 @@ class we_customer_documentFilter extends we_customer_abstractFilter{
 	 * @param mixed $model
 	 * @return we_customer_documentFilter
 	 */
-	public static function getFilterOfDocument($model, we_database_base $db = null){
+	public static function getFilterOfDocument($model, ?we_database_base $db = null){
 		return self::getFilterByIdAndTable($model->ID, $model->Table, $db);
 	}
 
@@ -148,7 +148,7 @@ class we_customer_documentFilter extends we_customer_abstractFilter{
 	 * @param string $contentType
 	 * @return we_customer_documentFilter
 	 */
-	public static function getFilterByIdAndTable($id, $table, we_database_base $db = null){
+	public static function getFilterByIdAndTable($id, $table, ?we_database_base $db = null){
 		$db = ($db ? : new DB_WE());
 		$hash = getHash('SELECT * FROM ' . CUSTOMER_FILTER_TABLE . ' WHERE modelTable="' . $db->escape(stripTblPrefix($table)) . '" AND modelId=' . intval($id), $db);
 		return ($hash ?
@@ -316,7 +316,7 @@ class we_customer_documentFilter extends we_customer_abstractFilter{
 	 * param webeditionDocument or objectFile
 	 * @param mixed $model
 	 */
-	function deleteForModel($model, we_database_base $db = null){
+	function deleteForModel($model, ?we_database_base $db = null){
 		if($model->ID){
 			$db = ($db ? : new DB_WE());
 			$db->query('DELETE FROM ' . CUSTOMER_FILTER_TABLE . ' WHERE modelId=' . intval($model->ID) . ' AND modelTable="' . stripTblPrefix($model->Table) . '"');

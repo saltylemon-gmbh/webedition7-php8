@@ -113,7 +113,7 @@ class we_navigation_navigation extends we_base_model{
 	 * Default Constructor
 	 * Can load or create new navigation depends of parameter
 	 */
-	public function __construct($navigationID = 0, we_database_base $db = null){
+	public function __construct($navigationID = 0, ?we_database_base $db = null){
 		parent::__construct(NAVIGATION_TABLE, $db, false);
 		$this->persistent_slots = array(
 			'ID' => we_base_request::INT,

@@ -62,7 +62,7 @@ abstract class we_base_delete{
 		return true;
 	}
 
-	private static function deleteFolder($id, $table, $path = '', $delR = true, we_database_base $DB_WE = null){
+	private static function deleteFolder($id, $table, $path = '', $delR = true, ?we_database_base $DB_WE = null){
 		$isTemplateFolder = ($table == TEMPLATES_TABLE);
 
 		$DB_WE = ($DB_WE ?: new DB_WE());
@@ -116,7 +116,7 @@ abstract class we_base_delete{
 		}
 	}
 
-	private static function deleteFile($id, $table, $path = '', $contentType = '', we_database_base $DB_WE = null){
+	private static function deleteFile($id, $table, $path = '', $contentType = '', ?we_database_base $DB_WE = null){
 		$DB_WE = $DB_WE ?: new DB_WE();
 
 		$isTemplateFile = ($table == TEMPLATES_TABLE);
@@ -216,7 +216,7 @@ abstract class we_base_delete{
 		}
 	}
 
-	public static function deleteEntry($id, $table, $delR = true, $skipHook = false, we_database_base $DB_WE = null){
+	public static function deleteEntry($id, $table, $delR = true, $skipHook = false, ?we_database_base $DB_WE = null){
 		switch($table){
 			case defined('FILE_TABLE') ? FILE_TABLE : 'FILE_TABLE':
 			case defined('TEMPLATES_TABLE') ? TEMPLATES_TABLE : 'TEMPLATES_TABLE':
@@ -281,7 +281,7 @@ abstract class we_base_delete{
 	 * @param type $table
 	 * @return bool true on success, or if not in DB
 	 */
-	public static function deleteContentFromDB($id, $table, we_database_base $DB_WE = null){
+	public static function deleteContentFromDB($id, $table, ?we_database_base $DB_WE = null){
 		$DB_WE = $DB_WE ?: new DB_WE();
 
 		if(!f('SELECT 1 FROM ' . LINK_TABLE . ' WHERE DID=' . intval($id) . ' AND DocumentTable="' . $DB_WE->escape(stripTblPrefix($table)) . '" LIMIT 1', '', $DB_WE)){

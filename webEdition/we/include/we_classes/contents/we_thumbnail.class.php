@@ -656,7 +656,7 @@ class we_thumbnail{
 				switch($entry){
 					case '.':
 					case '..':
-						continue;
+						break;
 					default:
 						if(substr($entry, 0, strlen($id) + 1) == $id . '_'){
 							$filestodelete[] = $thumbsdir . '/' . $entry;

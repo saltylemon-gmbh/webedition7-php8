@@ -46,7 +46,7 @@ echo we_html_tools::getHtmlTop(''/* FIXME: missing title */, '', '', STYLESHEET 
 				);
 			}
 			break;
-		case 'selectService';
+		case 'selectService':
 			$selectedName = we_base_request::_(we_base_request::STRING, 'validationService');
 			break;
 		case 'newService':

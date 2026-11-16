@@ -38,7 +38,7 @@ class we_html_table extends we_html_baseCollection{
 	 *
 	 * @return     we_html_table
 	 */
-	function __construct(array $attribs = array(), $rows_num = 0, $cols_num = 0, array $content = null){
+	function __construct(array $attribs = array(), $rows_num = 0, $cols_num = 0, ?array $content = null){
 		parent::__construct('table', true, $attribs);
 		if($rows_num){
 			$this->addRow($rows_num);
@@ -47,7 +47,7 @@ class we_html_table extends we_html_baseCollection{
 		$this->setTableContent($content);
 	}
 
-	public function setTableContent(array $content = null){
+	public function setTableContent(?array $content = null){
 		if(!$content){
 			return;
 		}

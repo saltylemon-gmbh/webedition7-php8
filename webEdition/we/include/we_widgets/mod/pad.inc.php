@@ -130,11 +130,11 @@ we_html_tools::protect();
  * @var string
  */
 $sInitProps = substr(we_base_request::_(we_base_request::STRING, 'we_cmd', '', 0), -5); //binary data
-$bSort = $sInitProps{0};
-$bDisplay = $sInitProps{1};
-$bDate = $sInitProps{2};
-$bPrio = $sInitProps{3};
-$bValid = $sInitProps{4};
+$bSort = $sInitProps[0];
+$bDisplay = $sInitProps[1];
+$bDate = $sInitProps[2];
+$bPrio = $sInitProps[3];
+$bValid = $sInitProps[4];
 $title = base64_decode(we_base_request::_(we_base_request::RAW, 'we_cmd', '', 4));
 $command = we_base_request::_(we_base_request::STRING, 'we_cmd', '', 2);
 

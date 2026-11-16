@@ -87,13 +87,13 @@ abstract class we_helpers_jwt{
 				return self::sign($input, $key, $algo) === $signature;
 
 			case 'RS256':
-				return (boolean) openssl_verify($input, $signature, $key, OPENSSL_ALGO_SHA256);
+				return (bool) openssl_verify($input, $signature, $key, OPENSSL_ALGO_SHA256);
 
 			case 'RS384':
-				return (boolean) openssl_verify($input, $signature, $key, OPENSSL_ALGO_SHA384);
+				return (bool) openssl_verify($input, $signature, $key, OPENSSL_ALGO_SHA384);
 
 			case 'RS512':
-				return (boolean) openssl_verify($input, $signature, $key, OPENSSL_ALGO_SHA512);
+				return (bool) openssl_verify($input, $signature, $key, OPENSSL_ALGO_SHA512);
 
 			default:
 				throw new Exception("Unsupported or invalid signing algorithm.");

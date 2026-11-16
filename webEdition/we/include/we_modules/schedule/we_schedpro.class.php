@@ -731,7 +731,7 @@ function checkFooter(){
 		return false;
 	}
 
-	static function publInScheduleTable($object, we_database_base $db = null){
+	static function publInScheduleTable($object, ?we_database_base $db = null){
 		$db = $db ?: new DB_WE();
 		$db->query('DELETE FROM ' . SCHEDULE_TABLE . ' WHERE DID=' . intval($object->ID) . ' AND ClassName="' . $db->escape($object->ClassName) . '"');
 		$makeSched = array();

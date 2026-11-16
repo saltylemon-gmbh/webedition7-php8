@@ -1180,7 +1180,7 @@ function CalendarChanged(calObject) {
 
 				break;
 
-			case 'edit_order_customer'; // edit data of the saved customer.
+			case 'edit_order_customer': // edit data of the saved customer.
 				$saveBut = we_html_button::create_button(we_html_button::SAVE, 'javascript:document.we_form.submit();self.close();');
 				$cancelBut = we_html_button::create_button(we_html_button::CANCEL, 'javascript:self.close();');
 				// 1st get the customer for this order

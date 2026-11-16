@@ -250,7 +250,7 @@ class we_workflow_document extends we_workflow_base{
 	 *    return false if no workflow
 	 */
 
-	public static function find($documentID, $type = '0,1', $status = self::STATUS_UNKNOWN, we_database_base $db = null){
+	public static function find($documentID, $type = '0,1', $status = self::STATUS_UNKNOWN, ?we_database_base $db = null){
 		$db = $db? : new DB_WE();
 		$id = f('SELECT doc.ID FROM ' . WORKFLOW_DOC_TABLE . ' doc JOIN ' . WORKFLOW_TABLE . ' wf ON doc.workflowID=wf.ID' .
 				' WHERE doc.documentID=' . intval($documentID) . ' AND doc.Status IN (' . $db->escape($status) . ')' . ($type ? ' AND wf.Type IN (' . $db->escape($type) . ')' : '') . ' ORDER BY doc.ID DESC', '', $db);

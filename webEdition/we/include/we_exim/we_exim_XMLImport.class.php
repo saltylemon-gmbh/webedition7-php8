@@ -92,7 +92,7 @@ class we_exim_XMLImport extends we_exim_XMLExIm{
 								break;
 							default:
 								$save = false;
-								continue;
+								break;
 						}
 					}
 					break;
@@ -109,7 +109,7 @@ class we_exim_XMLImport extends we_exim_XMLExIm{
 								break;
 							default:
 								$save = false;
-								continue;
+								break;
 						}
 					}
 					break;
@@ -126,7 +126,7 @@ class we_exim_XMLImport extends we_exim_XMLExIm{
 								break;
 							default:
 								$save = false;
-								continue;
+								break;
 						}
 					}
 					break;

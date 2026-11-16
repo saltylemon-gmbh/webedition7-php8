@@ -636,7 +636,7 @@ function callBack(){
 					}
 					$r = $charCount[ord("\r")];
 					$n = $charCount[ord("\n")];
-					$csv_lineend = ($r > 0 && $r == $n ? 'windows' : $r > 0 ? 'mac' : 'unix');
+					$csv_lineend = ($r > 0 && $r == $n ? 'windows' : ($r > 0 ? 'mac' : 'unix'));
 					$csv_fieldnames = (strpos($line, 'Username') !== false);
 
 					//t_e($csv_delimiter, $csv_enclose, $max, $charCount, $r, $n, $csv_lineend, $csv_fieldnames,$line);

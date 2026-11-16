@@ -707,7 +707,7 @@ top.content.treeData.add(top.content.node.prototype.rootEntry(\'' . $pid . '\',\
 				case 'IsFolder':
 				case 'Path':
 				case 'Text' :
-					continue;
+					break;
 				default:
 					$custfields[$fv] = $fv;
 			}

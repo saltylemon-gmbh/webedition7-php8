@@ -31,7 +31,7 @@ $tool = we_base_request::_(we_base_request::STRING, 'tool');
 foreach($menuItems as $menuItem){
 	switch($menuItem["name"]){
 		case "weSearch":
-			continue;
+			break;
 		case 'toolfactory':
 			$text = $menuItem["text"];
 			break;

@@ -31,8 +31,8 @@ $yuiSuggest->setAutocompleteField("yuiAcInputDoc", "yuiAcContainerDoc", FILE_TAB
 
 list($sTitle, $selBinary, $sCsv) = explode(";", we_base_request::_(we_base_request::STRING, 'we_cmd', ';;', 1));
 $title = base64_decode($sTitle);
-$selection = (bool) $selBinary{0};
-$selType = (bool) $selBinary{1};
+$selection = (bool) $selBinary[0];
+$selType = (bool) $selBinary[1];
 
 $selTable = FILE_TABLE;
 

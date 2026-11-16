@@ -193,7 +193,7 @@ class we_banner_view extends we_modules_view{
 		$ID = $this->banner->bannerID;
 		if($ID){
 			switch(f('SELECT ContentType FROM ' . FILE_TABLE . ' WHERE ID=' . intval($ID), '', $this->db)){
-				case we_base_ContentTypes::IMAGE;
+				case we_base_ContentTypes::IMAGE:
 					$img = new we_imageDocument();
 					$img->initByID($ID, FILE_TABLE);
 					return $img->getHTML();

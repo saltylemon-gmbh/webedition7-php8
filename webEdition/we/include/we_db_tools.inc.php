@@ -25,12 +25,12 @@
 /**
   @param $query: SQL query; an empty query resets the cache
  */
-function getHash($query = '', we_database_base $DB_WE = NULL, $resultType = MYSQL_ASSOC){
+function getHash($query = '', ?we_database_base $DB_WE = NULL, $resultType = MYSQL_ASSOC){
 	$DB_WE = $DB_WE ? : $GLOBALS['DB_WE'];
 	return $DB_WE->getHash($query, $resultType);
 }
 
-function f($query, $field = '', we_database_base $DB_WE = NULL, $emptyValue = ''){
+function f($query, $field = '', ?we_database_base $DB_WE = NULL, $emptyValue = ''){
 	$DB_WE = $DB_WE ? : $GLOBALS['DB_WE'];
 	$h = $DB_WE->getHash($query, MYSQL_ASSOC);
 	return

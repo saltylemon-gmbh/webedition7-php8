@@ -108,7 +108,7 @@ abstract class we_workflow_utility{
 	  If workflow documnet is not defined for that document false
 	  will be returned
 	 */
-	private static function getWorkflowDocument($docID, $table, $status = we_workflow_document::STATUS_UNKNOWN, we_database_base $db = null){
+	private static function getWorkflowDocument($docID, $table, $status = we_workflow_document::STATUS_UNKNOWN, ?we_database_base $db = null){
 		return we_workflow_document::find($docID, self::getTypeForTable($table), $status, $db);
 	}
 
@@ -154,11 +154,11 @@ abstract class we_workflow_utility{
 		return array_search($workflowName, self::getAllWorkflows(we_workflow_workflow::STATE_ACTIVE, $table));
 	}
 
-	static function getAllWorkflows($status = we_workflow_workflow::STATE_ACTIVE, $table = FILE_TABLE, array $all = null){ // returns hash array with ID as key and Name as value
+	static function getAllWorkflows($status = we_workflow_workflow::STATE_ACTIVE, $table = FILE_TABLE, ?array $all = null){ // returns hash array with ID as key and Name as value
 		return we_workflow_workflow::getAllWorkflowsInfo($status, self::getTypeForTable($table), $all);
 	}
 
-	static function inWorkflow($docID, $table, we_database_base $db = null){
+	static function inWorkflow($docID, $table, ?we_database_base $db = null){
 		$doc = self::getWorkflowDocument($docID, $table, we_workflow_document::STATUS_UNKNOWN, $db);
 		return (!empty($doc->ID));
 	}

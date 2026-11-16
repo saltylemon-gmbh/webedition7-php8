@@ -195,7 +195,7 @@ if(confObject = typeof tinyMceConfObject__' . $wholename . 'default === \'object
 			$we_doc->del_user_from_field(we_base_request::_(we_base_request::STRING, 'we_cmd', '', 3), we_base_request::_(we_base_request::STRING, 'we_cmd', 0, 4));
 			reloadElement($jsGUI, $we_transaction, $we_doc, $id);
 			break;
-		case 'object_remove_image_at_class';
+		case 'object_remove_image_at_class':
 			$we_doc->remove_image(we_base_request::_(we_base_request::STRING, 'we_cmd', '', 3));
 			reloadElement($jsGUI, $we_transaction, $we_doc, $id);
 			break;

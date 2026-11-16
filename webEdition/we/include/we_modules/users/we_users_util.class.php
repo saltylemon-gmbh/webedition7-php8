@@ -55,7 +55,7 @@ abstract class we_users_util{
 		return $ret;
 	}
 
-	static function isUserInUsers($uid, $users, we_database_base $db = null){ // $users can be a csv string or an array
+	static function isUserInUsers($uid, $users, ?we_database_base $db = null){ // $users can be a csv string or an array
 		if(permissionhandler::hasPerm("ADMINISTRATOR")){
 			return true;
 		}
@@ -92,7 +92,7 @@ abstract class we_users_util{
 		return false;
 	}
 
-	static function isUserInGroup($uid, $groupID, we_database_base $db = null){
+	static function isUserInGroup($uid, $groupID, ?we_database_base $db = null){
 		$db = $db ? : new DB_WE();
 		$pid = f('SELECT ParentID FROM ' . USER_TABLE . ' WHERE ID=' . intval($uid), "ParentID", $db);
 		if($pid == $groupID){
@@ -211,7 +211,7 @@ abstract class we_users_util{
 		return ' AND ( RestrictOwners=0 OR (RestrictOwners=1 AND (' . implode(' OR ', $q) . '))) ';
 	}
 
-	public static function getAllowedClasses(we_database_base $db = null){
+	public static function getAllowedClasses(?we_database_base $db = null){
 		if(!defined('OBJECT_FILES_TABLE')){
 			return array();
 		}
@@ -244,7 +244,7 @@ abstract class we_users_util{
 		return $out;
 	}
 
-	public static function in_workspace($IDs, $wsIDs, $table = FILE_TABLE, we_database_base $db = null, $norootcheck = false){
+	public static function in_workspace($IDs, $wsIDs, $table = FILE_TABLE, ?we_database_base $db = null, $norootcheck = false){
 		$db = ($db ? : new DB_WE());
 
 		if(!is_array($IDs)){

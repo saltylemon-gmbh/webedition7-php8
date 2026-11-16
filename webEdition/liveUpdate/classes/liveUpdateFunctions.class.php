@@ -585,7 +585,7 @@ class liveUpdateFunctions{
 	 *
 	 * @param string $query
 	 */
-	function executeUpdateQuery($query, we_database_base $db = null){
+	function executeUpdateQuery($query, ?we_database_base $db = null){
 		$db = ($db ?: new DB_WE());
 
 		// when executing a create statement, try to create table,
@@ -861,7 +861,7 @@ class liveUpdateFunctions{
 				$delFiles = array();
 				foreach($all as $cur){
 					$recursive = false;
-					if($cur{0} === '!'){
+					if($cur[0] === '!'){
 						$cur = substr($cur, 1);
 					}
 					if(file_exists(WEBEDITION_PATH . $cur)){

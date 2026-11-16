@@ -32,8 +32,8 @@ if($preview){
 	);
 }
 // widget UNPUBLISHED
-$bTypeDoc = (bool) $aProps[3]{0};
-$bTypeObj = (bool) $aProps[3]{1};
+$bTypeDoc = (bool) $aProps[3][0];
+$bTypeObj = (bool) $aProps[3][1];
 $objectFilesTable = defined('OBJECT_FILES_TABLE') ? OBJECT_FILES_TABLE : "";
 $numRows = 25;
 

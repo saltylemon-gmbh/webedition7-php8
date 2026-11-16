@@ -349,10 +349,10 @@ WE' . ($no++) . 'EOS
 			switch($key){
 				case 'comment':
 				case 'cachelifetime':
-					continue;
+					break;
 				default:
 					$quotes = ((strpos($val, '$') !== FALSE) || (strpos($val, '\'') !== FALSE) ? '"' : '\'');
-					$ret[] = '\'' . $key . '\'=>' . ((is_numeric($val) && $val{0} != '+') || $val == 'true' || $val == 'false' ? $val : $quotes . $val . $quotes);
+					$ret[] = '\'' . $key . '\'=>' . ((is_numeric($val) && $val[0] != '+') || $val == 'true' || $val == 'false' ? $val : $quotes . $val . $quotes);
 			}
 		}
 		$newTag = PHP_VERSION_ID >= 50400;

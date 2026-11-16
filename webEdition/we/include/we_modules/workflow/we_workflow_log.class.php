@@ -34,7 +34,7 @@ abstract class we_workflow_log{
 	const TYPE_DOC_REMOVED = 'doc_removed';
 	const NUMBER_LOGS = 8;
 
-	static function logDocumentEvent($workflowDocID, $userID, $type, $description, we_database_base $db = null){
+	static function logDocumentEvent($workflowDocID, $userID, $type, $description, ?we_database_base $db = null){
 		$db->query('INSERT INTO ' . WORKFLOW_LOG_TABLE . ' SET ' . we_database_base::arraySetter(array(
 					'RefID' => $workflowDocID,
 					'userID' => $userID,

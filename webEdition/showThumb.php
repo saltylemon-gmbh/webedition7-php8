@@ -43,7 +43,7 @@ if(($uniqid = we_base_request::_(we_base_request::RAW, 'u')) &&
 		$thumbObj->initByThumbID($thumbid, $we_doc->ID, $we_doc->Filename, $we_doc->Path, $we_doc->Extension, $we_doc->getElement("origwidth"), $we_doc->getElement("origheight"), $we_doc->getDocument());
 
 
-		srand((double) microtime() * 1000000);
+		srand((float) microtime() * 1000000);
 		$randval = rand();
 
 

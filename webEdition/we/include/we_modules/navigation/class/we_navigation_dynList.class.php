@@ -171,7 +171,7 @@ abstract class we_navigation_dynList{
 	  return $ret;
 	  } */
 
-	public static function getFirstDynDocument($id, we_database_base $db = null){
+	public static function getFirstDynDocument($id, ?we_database_base $db = null){
 		$db = $db ? : new DB_WE();
 		return (
 			($id = f('SELECT ID FROM ' . FILE_TABLE . ' WHERE ParentID=' . intval($id) . ' AND IsFolder=0 AND IsDynamic=1 AND Published!=0', '', $db))? :

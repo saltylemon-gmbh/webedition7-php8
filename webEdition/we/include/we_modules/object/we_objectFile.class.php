@@ -209,7 +209,7 @@ class we_objectFile extends we_document{
 		return parent::we_rewrite();
 	}
 
-	private static function getObjectRootPathOfObjectWorkspace($classDir, $classId, we_database_base $db = null){
+	private static function getObjectRootPathOfObjectWorkspace($classDir, $classId, ?we_database_base $db = null){
 		$db = ($db ? : new DB_WE());
 		$classDir = rtrim($classDir, '/');
 		$rootId = $classId;
@@ -1929,7 +1929,7 @@ class we_objectFile extends we_document{
 		}
 	}
 
-	public function insertAtIndex(array $only = null, array $fieldTypes = null){
+	public function insertAtIndex(?array $only = null, ?array $fieldTypes = null){
 		if(!($this->IsSearchable && $this->Published)){
 			$this->DB_WE->query('DELETE FROM ' . INDEX_TABLE . ' WHERE ClassID=' . $this->TableID . ' AND ID=' . intval($this->ID));
 			return true;
@@ -3008,7 +3008,7 @@ class we_objectFile extends we_document{
 		return $this->DB_WE->getAll(true);
 	}
 
-	public static function getObjectHref($id, $pid, $path = '', we_database_base $DB_WE = null, $hidedirindex = false, $objectseourls = false){
+	public static function getObjectHref($id, $pid, $path = '', ?we_database_base $DB_WE = null, $hidedirindex = false, $objectseourls = false){
 		if(!$id){
 			return '';
 		}

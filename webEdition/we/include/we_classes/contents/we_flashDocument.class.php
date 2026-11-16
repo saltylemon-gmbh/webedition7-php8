@@ -91,7 +91,7 @@ class we_flashDocument extends we_document_deprecatedVideo{
 			  /* take all attribs and seperate them in attribs, params and embeds
 			  /***************************************************************************** */
 
-			$xml = (boolean) $this->getElement('xml');
+			$xml = (bool) $this->getElement('xml');
 
 			//   first we deal with alt-content
 			$alt = $this->getElement('alt');

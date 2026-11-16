@@ -783,7 +783,7 @@ class we_document extends we_root{
 			if($only){
 				return ($only === 'content' ?
 						self::getLinkContent($link, $parentID, $path, $db, $img, $xml, $useName, $oldHtmlspecialchars, $hidedirindex, $objectseourls) :
-						isset($link[$only]) ? $link[$only] : ''); // #3636
+						(isset($link[$only]) ? $link[$only] : '')); // #3636 (PHP 8: explicit parentheses)
 			}
 
 			if(($content = self::getLinkContent($link, $parentID, $path, $db, $img, $xml, $useName, $oldHtmlspecialchars, $hidedirindex, $objectseourls))){
@@ -798,7 +798,7 @@ class we_document extends we_root{
 
 //FIXME: parameter $attrib should be: array $attribs=array()
 //FIXME: check if we can rid of this function, since it causes problems every change of tags since it also uses the given attribs array!
-	public function getFieldByVal($val, $type, $attribs = '', $pathOnly = false, $parentID = 0, $path = '', we_database_base $db = null, $classID = '', $fn = 'this'){
+	public function getFieldByVal($val, $type, $attribs = '', $pathOnly = false, $parentID = 0, $path = '', ?we_database_base $db = null, $classID = '', $fn = 'this'){
 		$attribs = is_array($attribs) ? $attribs : array();
 		if(isset($attribs['_name_orig'])){
 			unset($attribs['_name_orig']);
@@ -1056,7 +1056,7 @@ class we_document extends we_root{
 					return;
 				}
 				$val = $this->getElement($attribs['name']);
-				if(isset($this->TableID) || (is_string($val) && $val && ($val{0} == 'a' || $val{0} == '{'))){// we can not use '$this instanceof we_objectFile' to identify objectFile, we have to use 'isset($this->TableID)' instead
+				if(isset($this->TableID) || (is_string($val) && $val && ($val[0] == 'a' || $val[0] == '{'))){// we can not use '$this instanceof we_objectFile' to identify objectFile, we have to use 'isset($this->TableID)' instead
 					return self::getHrefByArray(we_unserialize($val));
 				}
 				break;
@@ -1078,7 +1078,7 @@ class we_document extends we_root{
 		}
 	}
 
-	function getHref($attribs, we_database_base $db = null, $fn = 'this'){
+	function getHref($attribs, ?we_database_base $db = null, $fn = 'this'){
 		$db = $db ? : new_DB_WE();
 		$n = $attribs['name'];
 		if($this->getValFromSrc($fn, $n . we_base_link::MAGIC_INT_LINK, 'bdid')){
@@ -1096,7 +1096,7 @@ class we_document extends we_root{
 			);
 	}
 
-	protected static function getLinkHref($link, $parentID, $path, we_database_base $db = null, $hidedirindex = false, $objectseourls = false){
+	protected static function getLinkHref($link, $parentID, $path, ?we_database_base $db = null, $hidedirindex = false, $objectseourls = false){
 		$db = ($db ? : new DB_WE());
 
 // Bug Fix 8170&& 8166
@@ -1141,7 +1141,7 @@ class we_document extends we_root{
 		}
 	}
 
-	public static function getLinkContent($link, $parentID = 0, $path = '', we_database_base $db = null, $img = '', $xml = '', $useName = '', $htmlspecialchars = false, $hidedirindex = false, $objectseourls = false){
+	public static function getLinkContent($link, $parentID = 0, $path = '', ?we_database_base $db = null, $img = '', $xml = '', $useName = '', $htmlspecialchars = false, $hidedirindex = false, $objectseourls = false){
 		//$l_href = self::getLinkHref($link, $parentID, $path, $db, $hidedirindex, $objectseourls);
 
 		if(!empty($GLOBALS['we_link_not_published'])){
@@ -1192,7 +1192,7 @@ class we_document extends we_root{
 		}
 	}
 
-	public static function getLinkStartTag($link, $attribs, $parentID = 0, $path = '', we_database_base $db = null, $img = '', $useName = '', $hidedirindex = false, $objectseourls = false){
+	public static function getLinkStartTag($link, $attribs, $parentID = 0, $path = '', ?we_database_base $db = null, $img = '', $useName = '', $hidedirindex = false, $objectseourls = false){
 		if(($l_href = self::getLinkHref($link, $parentID, $path, $db, $hidedirindex, $objectseourls))){
 //    define some arrays to order the attribs to image, link or js-window ...
 			$popUpAtts = array('jswin', 'jscenter', 'jswidth', 'jsheight', 'jsposx', 'jsposy', 'jsstatus', 'jsscrollbars', 'jsmenubar', 'jstoolbar', 'jsresizable', 'jslocation');

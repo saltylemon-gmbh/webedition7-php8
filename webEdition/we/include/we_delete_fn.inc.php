@@ -50,6 +50,6 @@ function deleteThumbsByThumbID($id){
 	we_thumbnail::deleteByThumbID($id);
 }
 
-function deleteEntry($id, $table, $delR = true, $skipHook = false, we_database_base $DB_WE = null){
+function deleteEntry($id, $table, $delR = true, $skipHook = false, ?we_database_base $DB_WE = null){
 	we_base_delete::deleteEntry($id, $table, $delR, $skipHook, $DB_WE);
 }
