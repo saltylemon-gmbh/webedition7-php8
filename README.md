@@ -10,7 +10,7 @@ Das Original 7.0.4.0 läuft unter PHP 8 nicht: 41 Dateien brechen schon beim Par
 
 | | |
 |---|---|
-| Basis | webEdition 7.0.4.0, `webEdition_7040.tgz` von download.webedition.org (erster Commit = unverändertes Original) |
+| Basis | webEdition 7.0.4.0, [`webEdition_7040.tgz`](https://download.webedition.org/releases/webEdition_7040.tgz) von [download.webedition.org](https://download.webedition.org/releases/) (erster Commit = unverändertes Original, siehe [Herkunft prüfen](#herkunft-prüfen)) |
 | PHP | 7.4, 8.3, 8.4, 8.5: Lint ohne Fehler, Warnungen oder Deprecations |
 | Datenbank | MySQL 5.7/8.0, MariaDB 10.x/11.x (reserviertes Wort `Offset` behoben) |
 | Fix-Version | `WE_PHP8_FIX_VERSION` = 1.0.0 (in `webEdition/we/include/fixOldPhp.inc.php`) |
@@ -27,6 +27,23 @@ Kurzfassung. Alle Details stehen in [CHANGES.md](CHANGES.md), jede Änderung ist
 - **Neu:** `webEdition/updateDB.php` (nur für Admins) und `webEdition/cli/updateDB.php`. Sie führen nach einem manuellen Datei-Update die Datenbank-Migration aus.
 
 Die Kompatibilitätsschicht liegt zentral in `webEdition/we/include/fixOldPhp.inc.php`: `each()`-Polyfill, `we_compat_count()` (`count()` mit PHP-7-Semantik), `we_compat_filter_string()` und `mysqli_report(OFF)`.
+
+## Herkunft prüfen
+
+Grundlage ist das offizielle Release des webEdition e.V.:
+
+- Release-Verzeichnis: https://download.webedition.org/releases/
+- Original-Archiv: https://download.webedition.org/releases/webEdition_7040.tgz
+  SHA256 `9e5ddb834387e39360a150313282288653aabb069916f8bbac660c3e2eeeaa51` (Stand 2026-11-17)
+
+Der erste Commit (`37fea23`) enthält dieses Archiv unverändert: alle 5.462 Dateien sind byte-identisch. Zusätzlich gibt es dort nur eine `.gitignore`. Fünf leere Verzeichnisse des Archivs fehlen, weil Git keine leeren Ordner speichert; webEdition benötigt sie nicht. So lässt sich jede Änderung gegenüber dem Original nachvollziehen:
+
+```sh
+mkdir orig && tar -xzf webEdition_7040.tgz -C orig
+git diff --no-index --stat orig/webEdition webEdition   # bzw. vollständig: git diff 37fea23 HEAD
+```
+
+Das Komplettpaket dieses Fixes enthält alle Dateien des Originals außer `README.txt`, `INSTALL.txt` und `BUILD.txt`. Diese Texte sind veraltet (sie nennen webEdition 6.x und PHP 5.2) und werden durch diese README und [docs/UPDATE.md](docs/UPDATE.md) ersetzt.
 
 ## Installation / Update
 
