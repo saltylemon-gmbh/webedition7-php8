@@ -6,3 +6,4 @@
 /webEdition/we/include/conf/*.inc.php
 /webEdition/we/include/conf/*.php
 *.cookies
+/test/docker-compose.override.yml

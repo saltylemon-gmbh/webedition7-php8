@@ -6,7 +6,7 @@ set -e
 V="$1"
 BACKUP="$2"
 export MSYS_NO_PATHCONV=1
-SVC="php$V"; [ "$V" = 75 ] && SVC=php74fix
+SVC="php$V"; [ "$V" = 75 ] && SVC=php74fix; [ "$V" = 86 ] && SVC=php85export
 URL="http://localhost:80$V"
 mkdir -p out
 
@@ -14,7 +14,7 @@ dc() { docker compose exec -T "$@"; }
 
 echo "== [$V] reset docroot site files + config"
 dc "$SVC" sh -c 'cd /var/www/html && find . -mindepth 1 -maxdepth 1 ! -name webEdition ! -name setup.php -exec rm -rf {} + ;
-	cd webEdition/we/include/conf && rm -f we_conf.inc.php we_conf_global.inc.php we_active_integrated_modules.inc.php we_conf_language.inc.php;
+	cd webEdition/we/include/conf && rm -f we_conf.inc.php we_conf_global.inc.php we_conf_global.inc.php.restored we_active_integrated_modules.inc.php we_conf_language.inc.php;
 	cd /var/www/html/webEdition/site && find . -mindepth 1 -maxdepth 1 ! -name .htaccess -exec rm -rf {} + ;
 	rm -rf /var/www/html/webEdition/we/tmp/fragments/* /var/www/html/webEdition/we/templates/* 2>/dev/null;
 	find /var/www/html/webEdition/we/versions -mindepth 1 ! -name dummy -exec rm -rf {} + 2>/dev/null;
@@ -33,7 +33,8 @@ dc -u www-data "$SVC" php -d memory_limit=3G -d max_execution_time=0 /var/www/ht
 tail -n 3 "out/$V-recover.log"
 
 echo "== [$V] neutralize mail settings of the restored production config (never send real mails from tests)"
-dc "$SVC" sh -c "cd /var/www/html/webEdition/we/include/conf && sed -i \
+# the restored original is kept for an optional local export instance (not web-accessible: conf/ has a deny-all .htaccess)
+dc "$SVC" sh -c "cd /var/www/html/webEdition/we/include/conf && cp -p we_conf_global.inc.php we_conf_global.inc.php.restored && sed -i \
 	-e \"s/^define('WE_MAILER',.*/define('WE_MAILER', \\\"php\\\");/\" \
 	-e \"s/^define('SMTP_SERVER',.*/define('SMTP_SERVER', \\\"smtp.invalid\\\");/\" \
 	-e \"s/^define('SMTP_USERNAME',.*/define('SMTP_USERNAME', \\\"\\\");/\" \
