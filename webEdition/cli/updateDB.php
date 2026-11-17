@@ -1,5 +1,6 @@
 #!/usr/bin/php
 <?php
+// Added 2026-11 by saltylemon GmbH (webEdition 7.0.4 PHP-8-Fix 1.0.0), see CHANGES.md
 /**
  * webEdition CMS - database update after a manual file update (CLI)
  * Runs we_updater::doUpdate(true) like the LiveUpdate / backup restore does.

@@ -47,6 +47,7 @@ Fix-Version 1.0.0. Insgesamt sind 730 Dateien geändert und 2 neu. Der größte 
 - **`include_path` mit `/` statt `PATH_SEPARATOR`** (`we_autoload.inc.php`): Der Zend-Autoloader wird nicht gefunden. **Kontaktformulare (Formmail) und Mailversand schlagen fehl** (HTTP 500 unter PHP 7.4).
 - **CLI** (`cli/recoverBackup.php`, `rebuild.php`, `makeBackup.php`): `getScriptName()` wurde vor `we_global` aufgerufen, dadurch Fatal Error. `SERVER_NAME` fehlt auf der CLI.
 - **MariaDB ≥ 10.6 / MySQL 8:** `Offset` ist ein reserviertes Wort. Die Installation (`tblNewsletter`) und die Newsletter-Queries schlugen fehl.
+- **Error-Handler** (`we_error_handler.inc.php`): Im Fallback-Logging (ohne webEdition-Datenbankobjekt) überschrieb der Funktionsname `mysqli_query` die Variable `$query` mit dem SQL-Text. Statt des INSERT wurde der Funktionsname als SQL ausgeführt, der Fehler landete also nie im Fehlerlog.
 - Nach einer Neuinstallation fehlen in `we_conf_global.inc.php` die meisten Werte, bis sich jemand zum ersten Mal im Backend anmeldet. PHP 7 machte daraus stillschweigend Strings (z. B. wurden Verzeichnisse mit Modus `0000` angelegt, weil `intval('WE_NEW_FOLDER_MOD')` 0 ergab), PHP 8 bricht mit einem `Error` ab. `setup.php` vervollständigt die Konfiguration jetzt am Ende der Installation (`we_base_preferences::check_global_config()`).
 
 ## 5. Bewusste Verhaltensänderungen
@@ -63,3 +64,19 @@ PHP 7 wertete verschachtelte Ternaries links-assoziativ aus. An diesen Stellen l
 - `webEdition/cli/updateDB.php`: dasselbe für die Kommandozeile
 - `WE_PHP8_FIX_VERSION`
 - `test/`, `tools/`: Testumgebung und Werkzeuge (nicht Teil des Upload-Pakets)
+
+## 7. Lizenz und Änderungshinweise
+
+Geändert im November 2026 von der saltylemon GmbH. Jede geänderte PHP-Datei trägt direkt nach `<?php` den Hinweis
+
+```php
+// Modified 2026-11 by saltylemon GmbH for PHP 8 compatibility (webEdition 7.0.4 PHP-8-Fix 1.0.0), see CHANGES.md
+```
+
+Neue Dateien tragen `// Added 2026-11 …`. Die einzige geänderte Nicht-PHP-Datei, `webEdition/liveUpdate/sqldumps/tblNewsletter.sql`, hat keinen Hinweis in der Datei, weil webEdition Kommentare in diesen Dateien als Trennzeichen zwischen Abfragen auswertet. Die Änderung dort ist das Quoting von `Offset` (Abschnitt 4).
+
+Copyright- und Lizenzhinweise des Originals und der Fremdbibliotheken sind unverändert. Die Änderungen stehen unter derselben Lizenz wie die jeweilige Datei:
+
+- webEdition CMS: GPL v3 oder später (`LICENSE`, `webEdition/licenses/webEditionCMS/`)
+- webEdition SDK (`webEdition/lib`, soweit nicht Fremdbibliothek): LGPL 3
+- Fremdbibliotheken, u. a. Zend Framework 1 (BSD), Less (Apache 2.0), scssphp (MIT), Horde und PHPLIB (LGPL), PEAR (BSD/PHP License): siehe `webEdition/licenses/` und die Kopfzeilen der Dateien

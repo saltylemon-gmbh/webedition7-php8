@@ -1,4 +1,5 @@
 <?php
+// Modified 2026-11 by saltylemon GmbH for PHP 8 compatibility (webEdition 7.0.4 PHP-8-Fix 1.0.0), see CHANGES.md
 
 #[\AllowDynamicProperties]
 class we_base_sessionHandler{//implements SessionHandlerInterface => 5.4
