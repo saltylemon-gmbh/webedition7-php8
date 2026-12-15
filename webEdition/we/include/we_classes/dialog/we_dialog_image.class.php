@@ -1,5 +1,5 @@
 <?php
-// Modified 2026-11 by saltylemon GmbH for PHP 8 compatibility (webEdition 7.0.4 PHP-8-Fix 1.0.0), see CHANGES.md
+// Modified 2026-12 by saltylemon GmbH for PHP 8 compatibility (webEdition 7.0.4 PHP-8-Fix 1.0.1), see CHANGES.md
 
 /**
  * webEdition CMS
@@ -438,6 +438,15 @@ class we_dialog_image extends we_dialog_base{
 		return (we_base_imageEdit::gd_version() > 0 && we_base_imageEdit::is_imagetype_supported(isset(we_base_imageEdit::$GDIMAGE_TYPE[strtolower($extension)]) ? we_base_imageEdit::$GDIMAGE_TYPE[strtolower($extension)] : "") && isset($this->args["type"]) && $this->args["type"] == we_base_link::TYPE_INT) ? "block" : "none";
 	}
 
+	/**
+	 * width/height may be empty strings or contain a unit ("50%"); PHP 8 throws a TypeError when calculating with non-numeric strings
+	 */
+	private static function getRatio($a, $b){
+		$a = floatval($a);
+		$b = floatval($b);
+		return intval($a * $b) ? ($a / $b) : 0;
+	}
+
 	function cmdFunction(array $args){
 		switch(isset($this->we_cmd[0]) ? $this->we_cmd[0] : ''){
 			case 'update_editor':
@@ -461,8 +470,8 @@ try{' .
 					($this->getDisplayThumbsSel() === 'none' ? 'top.document.getElementById("selectThumbnail").setAttribute("disabled", "disabled");' : 'top.document.getElementById("selectThumbnail").removeAttribute("disabled");') . '
 } catch(err){}
 
-var rh = ' . (intval($args["width"] * $args["height"]) ? ($this->args["width"] / $args["height"]) : 0) . ';
-var rw = ' . (intval($args["width"] * $args["height"]) ? ($this->args["height"] / $args["width"]) : 0) . ';
+var rh = ' . self::getRatio($args["width"], $args["height"]) . ';
+var rw = ' . self::getRatio($args["height"], $args["width"]) . ';
 if(top.document.we_form.tinyMCEInitRatioH !== undefined){
 	top.document.we_form.tinyMCEInitRatioH.value = rh;
 }
@@ -507,8 +516,8 @@ if(top.document.we_form.tinyMCEInitRatioW !== undefined){
 		$css = !empty($this->args["cssClasses"]) ? explode(',', $this->args["cssClasses"]) : array();
 		return parent::getJs() . we_html_element::jsElement('
 var classNames=' . ($css ? '["' . implode('","', $css) . '"]' : 'top.opener.weclassNames_tinyMce') . ' ;
-var ratioh = ' . (intval($this->args["width"] * $this->args["height"]) ? ($this->args["width"] / $this->args["height"]) : 0) . ';
-var ratiow = ' . (intval($this->args["width"] * $this->args["height"]) ? ($this->args["height"] / $this->args["width"]) : 0) . ';
+var ratioh = ' . self::getRatio($this->args["width"], $this->args["height"]) . ';
+var ratiow = ' . self::getRatio($this->args["height"], $this->args["width"]) . ';
 ') .
 			we_html_element::jsScript(JS_DIR . 'dialogs/we_dialog_image.js') .
 			weSuggest::getYuiFiles();

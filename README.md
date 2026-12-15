@@ -13,7 +13,7 @@ Das Original 7.0.4.0 läuft unter PHP 8 nicht: 41 Dateien brechen schon beim Par
 | Basis | webEdition 7.0.4.0, [`webEdition_7040.tgz`](https://download.webedition.org/releases/webEdition_7040.tgz) von [download.webedition.org](https://download.webedition.org/releases/) (erster Commit = unverändertes Original, siehe [Herkunft prüfen](#herkunft-prüfen)) |
 | PHP | 7.4, 8.3, 8.4, 8.5: Lint ohne Fehler, Warnungen oder Deprecations |
 | Datenbank | MySQL 5.7/8.0, MariaDB 10.x/11.x (reserviertes Wort `Offset` behoben) |
-| Fix-Version | `WE_PHP8_FIX_VERSION` = 1.0.0 (in `webEdition/we/include/fixOldPhp.inc.php`) |
+| Fix-Version | `WE_PHP8_FIX_VERSION` = 1.0.1 (in `webEdition/we/include/fixOldPhp.inc.php`) |
 | Lizenz | GPL v3, wie webEdition (siehe [Lizenz](#lizenz)) |
 
 ## Was geändert wurde

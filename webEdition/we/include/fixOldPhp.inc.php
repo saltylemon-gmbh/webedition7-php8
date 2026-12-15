@@ -1,5 +1,5 @@
 <?php
-// Modified 2026-11 by saltylemon GmbH for PHP 8 compatibility (webEdition 7.0.4 PHP-8-Fix 1.0.0), see CHANGES.md
+// Modified 2026-12 by saltylemon GmbH for PHP 8 compatibility (webEdition 7.0.4 PHP-8-Fix 1.0.1), see CHANGES.md
 
 /**
  * webEdition CMS
@@ -42,7 +42,7 @@ if(PHP_VERSION_ID < 50400 && function_exists('get_magic_quotes_gpc') && get_magi
 
 /* PHP 8 compatibility layer (webEdition 7 PHP 8 fix) */
 if(!defined('WE_PHP8_FIX_VERSION')){
-	define('WE_PHP8_FIX_VERSION', '1.0.0'); //version of the community PHP 8 compatibility fix for webEdition 7.0.4.0
+	define('WE_PHP8_FIX_VERSION', '1.0.1'); //version of the community PHP 8 compatibility fix for webEdition 7.0.4.0
 }
 if(!function_exists('each')){
 

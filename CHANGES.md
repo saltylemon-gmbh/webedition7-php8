@@ -1,6 +1,11 @@
 # Änderungen gegenüber webEdition 7.0.4.0 (SVN 14222)
 
-Fix-Version 1.0.0. Insgesamt sind 730 Dateien geändert und 2 neu. Der größte Teil sind mechanische, verhaltensneutrale Änderungen, die mit den Werkzeugen in `tools/` erzeugt wurden.
+Fix-Version 1.0.1. Insgesamt sind 730 Dateien geändert und 2 neu. Der größte Teil sind mechanische, verhaltensneutrale Änderungen, die mit den Werkzeugen in `tools/` erzeugt wurden.
+
+## Versionen
+
+- **1.0.1** (2026-12-15): Der Dialog „Grafik einfügen/ändern“ im WYSIWYG-Editor blieb unter PHP 8 weiß, wenn Breite und Höhe leer waren (`TypeError` bei der Berechnung des Seitenverhältnisses). Geändert: `we_dialog_image.class.php`.
+- **1.0.0** (2026-11): Erste Version.
 
 ## 1. Syntax (Parse-/Compile-Fehler ab PHP 8.0)
 
@@ -30,6 +35,7 @@ Fix-Version 1.0.0. Insgesamt sind 730 Dateien geändert und 2 neu. Der größte 
 | Undefinierte Konstanten sind ein `Error` (Setup) | `setup.php` | Defaults und vorhandene Konfiguration werden vorher geladen |
 | `'' != 0` ist jetzt `true` → leeres `SMTP_ENCRYPTION` brach den SMTP-Versand ab | `we_helpers_mail.class.php` | `!empty(SMTP_ENCRYPTION)` |
 | `md5(null)`, `list()` mit fehlendem Index | `we_base_model`, Getopt, Autoloader | `(string)`-Cast bzw. `+ array(1 => null)` |
+| `'' * ''` (leere Breite/Höhe) → `TypeError`, der Dialog „Grafik einfügen/ändern“ im Editor blieb weiß | `we_dialog_image.class.php` | `floatval()` in `getRatio()` |
 | `'…' + '…'` als String-Verkettung (Less) → `TypeError` | `Less/Tree/*.php` | `.` |
 
 ## 3. Deprecations PHP 8.1–8.5 (Logs sauber halten, PHP 9 vorbereiten)
